@@ -320,3 +320,8 @@ main{flex:1}
 .lp small{color:var(--redup);font-size:12.5px}
 .lp:hover img,.lp:hover .lp-pdf{border-color:var(--kunyit)}
 .baca .cover{width:100%;aspect-ratio:16/9;object-fit:cover}
+
+.pcr{display:flex;align-items:center;gap:12px;margin:-2px 0 16px}
+.pcr img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:3px solid var(--kunyit)}
+.pcr small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--redup)}
+.pcr b{font-size:16px}
