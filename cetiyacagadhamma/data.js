@@ -5,6 +5,12 @@
    ================================================================= */
 window.CETIYA = {
 
+  /* ---------- Sambungan ke Google Sheet (admin) ----------
+     Tempel URL Web App Apps Script Cetiya (berakhiran /exec).
+     Bila sudah diisi, semua isi website diambil dari Sheet lewat halaman admin,
+     dan isi di bawah ini hanya dipakai sebagai cadangan. */
+  api: '',
+
   /* ---------- Identitas & kontak ---------- */
   nama: 'Cetiya Cagadhamma',
   slogan: 'A Home For Learning And Practicing Dhamma',
@@ -77,9 +83,9 @@ window.CETIYA = {
     ['Pembangunan', 'Perawatan dan pengembangan bangunan cetiya.'],
   ],
 
-  /* ---------- Kegiatan akan datang ----------
-     tanggal format TAHUN-BULAN-HARI. Kegiatan yang tanggalnya sudah lewat otomatis tidak tampil. */
-  kegiatan: [
+  /* ---------- Agenda ----------
+     tanggal format TAHUN-BULAN-HARI. Agenda yang tanggalnya sudah lewat otomatis tidak tampil. */
+  agenda: [
     { tanggal: '2026-12-20', jam: '08.00 – 11.00 WIB', judul: '[Puja Bakti & Dhammadesana]', kategori: 'Puja Bakti',
       tempat: '[Ruang Dhammasala Cetiya]', keterangan: '[Puja bakti bersama dilanjutkan ceramah Dhamma oleh pembicara tamu.]' },
     { tanggal: '2027-01-10', jam: '07.00 – 12.00 WIB', judul: '[Bakti Sosial Awal Tahun]', kategori: 'Sosial',
@@ -120,14 +126,18 @@ window.CETIYA = {
       ] },
   ],
 
-  /* ---------- Laporan dana ----------
-     Satu baris = satu bulan. Angka tanpa titik.
-     Selama CONTOH: true, halaman memberi tanda bahwa angka masih contoh. */
+  /* ---------- Laporan dana (contoh) ----------
+     jenis: 'Masuk' (nama = donatur) atau 'Keluar' (keterangan wajib). */
   CONTOH: true,
-  saldoAwal: 5000000,
-  laporan: [
-    { bulan: '2026-09', masuk: 4200000, keluar: 3100000, catatan: 'Listrik, air, perlengkapan puja' },
-    { bulan: '2026-10', masuk: 5650000, keluar: 2800000, catatan: 'Kegiatan Sekolah Minggu' },
-    { bulan: '2026-11', masuk: 9800000, keluar: 6400000, catatan: 'Perayaan Kathina' },
+  danaPeriode: 'Desember 2026',
+  danaKeperluan: 'operasional dan perayaan Kathina',
+  danaMulai: '', danaSelesai: '',
+  dana: [
+    { tanggal: '2026-12-01', jenis: 'Masuk', nominal: 500000, nama: 'Keluarga Bapak A', keterangan: '' },
+    { tanggal: '2026-12-02', jenis: 'Masuk', nominal: 250000, nama: 'Hamba Dhamma', keterangan: '' },
+    { tanggal: '2026-12-03', jenis: 'Keluar', nominal: 180000, nama: '', keterangan: 'Bunga dan lilin altar' },
+    { tanggal: '2026-12-05', jenis: 'Masuk', nominal: 1000000, nama: 'Ibu B', keterangan: 'Untuk dana Kathina' },
+    { tanggal: '2026-12-06', jenis: 'Keluar', nominal: 350000, nama: '', keterangan: 'Pembayaran listrik' },
   ],
+  lampiran: [],
 };

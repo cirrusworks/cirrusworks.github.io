@@ -175,7 +175,7 @@ main{flex:1}
 @media (prefers-reduced-motion:reduce){.muncul{animation:none}}
 
 /* watermark pengembangan */
-.wm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.15;overflow:hidden}
+.wm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.3;overflow:hidden}
 .wm i{position:absolute;left:50%;top:50%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background-repeat:repeat;background-position:center;transform:rotate(-28deg)}
 @media print{.wm{display:none}}
 
@@ -273,3 +273,50 @@ main{flex:1}
 
 .contoh-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FFE5E5;color:#B02525;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
 .ar-contoh{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:#FFF0F0;color:#B02525;font-size:14px;margin-bottom:20px;border:1px solid #FFD0D0;font-style:normal;text-align:left}
+
+/* ---------- memuat ---------- */
+.memuat{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px 0;color:var(--redup)}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--garis);border-top-color:var(--coklat);animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.kaki .gembok{display:inline-flex;align-items:center;opacity:.55}
+.kaki .gembok svg{width:16px;height:16px}
+.kaki .gembok:hover{opacity:1}
+
+/* ---------- agenda: bagikan ---------- */
+.aksi-ac{display:flex;gap:10px;flex-wrap:wrap}
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(30,15,5,.6);display:grid;place-items:center;padding:16px}
+.modal{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:18px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-hd b{font-family:"Lora",Georgia,serif;font-size:20px;color:var(--coklat-tua)}
+.tutup{width:36px;height:36px;border-radius:50%;border:0;background:var(--latar);cursor:pointer;font-size:16px}
+.prev{border-radius:12px;overflow:hidden;background:var(--latar);min-height:200px;display:grid;place-items:center}
+.prev img{width:100%}
+.modal-btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.modal-btn .btn{flex:1;justify-content:center}
+
+/* ---------- artikel: video ---------- */
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:6px 0 22px;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cv-wrap{position:relative;display:block}
+.cv-wrap .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px}
+
+/* ---------- laporan dana ---------- */
+.terkumpul{text-align:center;padding:30px 24px;margin-bottom:18px;border-radius:var(--r);background:linear-gradient(135deg,#8E3200,#B4541A);color:#fff;box-shadow:var(--bayang)}
+.terkumpul small{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.terkumpul b{display:block;font-family:"Lora",Georgia,serif;font-size:clamp(34px,6vw,52px);margin:6px 0 4px}
+.terkumpul p{margin:0;font-size:15.5px;opacity:.92}
+.terkumpul p b{display:inline;font-family:inherit;font-size:inherit;margin:0;color:#FFE7B0}
+.grid-dana{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid-dana > *{min-width:0}
+@media (max-width:820px){.grid-dana{grid-template-columns:1fr}}
+.tgl-c{white-space:nowrap;color:var(--redup);font-size:13.5px}
+.ket-kosong{color:var(--redup);margin:0;font-size:14.5px}
+.semua{margin-top:12px}
+.lamp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lp{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--tinta)}
+.lp img,.lp-pdf{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--garis);background:var(--latar)}
+.lp-pdf{display:grid;place-items:center;font-weight:800;font-size:22px;color:#D93A3A;letter-spacing:.08em}
+.lp b{font-size:14px;line-height:1.35;margin-top:4px}
+.lp small{color:var(--redup);font-size:12.5px}
+.lp:hover img,.lp:hover .lp-pdf{border-color:var(--kunyit)}
+.baca .cover{width:100%;aspect-ratio:16/9;object-fit:cover}
