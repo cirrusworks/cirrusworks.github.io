@@ -79,6 +79,24 @@ h1 span{background:linear-gradient(90deg,var(--c),var(--m) 55%,var(--y));-webkit
 @keyframes fd{from{opacity:0}}
 @keyframes up{from{transform:translateY(16px) scale(.96);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bub,.bub::before,.go svg{transition:none}.ov,.pop{animation:none}}
+
+/* login */
+.hide{display:none!important}
+.lg-card{max-width:400px;margin:0 auto 50px;display:grid;gap:14px;padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.lg-info{margin:0;text-align:center;color:#c3c7d6;font-weight:600;font-size:14px}
+.lg-card label span{display:block;font-size:13px;font-weight:700;color:#c3c7d6;margin-bottom:6px}
+.lg-card .in{width:100%;border-radius:10px;padding:12px 14px;outline:none;font:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#fff}
+.lg-card .in:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(4,210,230,.25);background:rgba(255,255,255,.1)}
+.lg-btn{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer;color:#fff;margin-top:4px;background:linear-gradient(90deg,#04b9cc,var(--m));box-shadow:0 10px 26px rgba(255,14,130,.3)}
+.lg-btn:disabled{opacity:.6;cursor:default}
+.lg-err{margin:0;background:rgba(208,48,80,.18);border:1px solid rgba(208,48,80,.5);color:#ffd2dc;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;text-align:center}
+.cek{display:flex;align-items:center;justify-content:center;gap:10px;color:#aeb3c5;font-weight:600;padding:20px 0 60px}
+.spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--c);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.keluar{text-align:center;margin:-30px 0 30px}
+.keluar button{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#c3c7d6;font-weight:700;padding:8px 16px;border-radius:10px;cursor:pointer}
+.keluar button:hover{background:rgba(255,255,255,.12);color:#fff}
 </style>
 </head>
 <body>
@@ -97,7 +115,18 @@ h1 span{background:linear-gradient(90deg,var(--c),var(--m) 55%,var(--y));-webkit
     <p class="sub" id="sapa">Pilih halaman yang ingin dibuka</p>
   </header>
 
-  <nav class="menu" id="menu"></nav>
+  <!-- login (ID & password sama dengan Tabungan) -->
+  <form class="lg-card hide" id="fLogin" autocomplete="on">
+    <p class="lg-info">Masuk untuk membuka halaman admin</p>
+    <label><span>ID</span><input class="in" id="lId" autocomplete="username" required></label>
+    <label><span>Password</span><input class="in" id="lPw" type="password" autocomplete="current-password" required></label>
+    <button class="lg-btn" id="lBtn" type="submit">Masuk</button>
+    <p class="lg-err hide" id="lErr"></p>
+  </form>
+  <div class="cek" id="cek"><span class="spin"></span>Memeriksa sesi…</div>
+
+  <nav class="menu hide" id="menu"></nav>
+  <p class="keluar hide" id="keluarBox"><button type="button" id="btnKeluar">Keluar</button></p>
   <p class="foot">© <span id="th"></span> Cirrus Works · Khusus pengelola</p>
 </div>
 
@@ -156,7 +185,7 @@ function segeraHadir(judul) {
 // sapaan & jam
 (function () {
   var h = new Date().getHours();
-  document.getElementById('sapa').textContent = (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + ' 👋 Pilih halaman yang ingin dibuka';
+  document.getElementById('sapa').textContent = (h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam') + ' 👋';
   document.getElementById('th').textContent = new Date().getFullYear();
   function jam() {
     var d = new Date();
@@ -166,6 +195,51 @@ function segeraHadir(judul) {
   jam(); setInterval(jam, 30000);
 })();
 
+
+/* =================================================================
+   LOGIN ADMIN — memakai ID & password yang sama dengan Tabungan
+   (Apps Script Tabungan → Properti skrip ADMIN_ID & ADMIN_PASS).
+   Sesi dipakai bersama, jadi Saving Management langsung terbuka tanpa login lagi.
+   ================================================================= */
+var API_TB = 'https://script.google.com/macros/s/AKfycbxIUSkhk94XdHD6KAnf54tD3bwDXRAE0T9etsKhzM1n0Sys4FLffxp-ghQraQfzRfuY/exec';
+var TOKEN_KEY = 'cirrus_tabungan_token';
+function apiTB(name, args) {
+  return fetch(API_TB, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: name, args: args || {} }) })
+    .then(function (r) { return r.json(); }, function () { throw new Error('Tidak bisa terhubung ke server. Cek internet.'); })
+    .then(function (r) { if (!r.ok) throw new Error(r.error || 'Gagal'); return JSON.parse(r.data); });
+}
+function ambilToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+function tampilMenu(on) {
+  document.getElementById('cek').classList.add('hide');
+  document.getElementById('fLogin').classList.toggle('hide', on);
+  document.getElementById('menu').classList.toggle('hide', !on);
+  document.getElementById('keluarBox').classList.toggle('hide', !on);
+  if (!on) setTimeout(function () { document.getElementById('lId').focus(); }, 50);
+}
+(function () {
+  var t = ambilToken();
+  if (!t) return tampilMenu(false);
+  apiTB('data', { token: t }).then(function () { tampilMenu(true); })
+    .catch(function () { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} tampilMenu(false); });
+})();
+document.getElementById('fLogin').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var b = document.getElementById('lBtn'), er = document.getElementById('lErr');
+  b.disabled = true; b.textContent = 'Memeriksa…'; er.classList.add('hide');
+  apiTB('login', { id: document.getElementById('lId').value.trim(), password: document.getElementById('lPw').value })
+    .then(function (r) {
+      try { localStorage.setItem(TOKEN_KEY, r.token); } catch (x) {}
+      document.getElementById('lPw').value = ''; tampilMenu(true);
+    })
+    .catch(function (x) { er.textContent = x.message; er.classList.remove('hide'); })
+    .then(function () { b.disabled = false; b.textContent = 'Masuk'; });
+});
+document.getElementById('btnKeluar').addEventListener('click', function () {
+  var t = ambilToken();
+  if (t) apiTB('logout', { token: t }).catch(function () {});
+  try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  tampilMenu(false);
+});
 </script>
 </body>
 </html>
