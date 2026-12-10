@@ -220,3 +220,56 @@ main{flex:1}
 .baca .cover{border-radius:12px;margin-bottom:22px}
 .baca p{margin:0 0 18px;text-align:justify}
 .baca .btn{margin-top:10px}
+
+/* ---------- paritta ---------- */
+.pr-intro{color:var(--redup);margin:0 0 18px;font-size:15px}
+.pr{display:grid;gap:12px}
+.pr-g{background:#fff;border:1px solid var(--garis);border-radius:16px;box-shadow:var(--bayang);scroll-margin-top:88px;overflow:hidden}
+.pr-gh,.pr-ih{width:100%;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.pr-gh{padding:18px 20px}
+.pr-gh:hover{background:#FFFBF3}
+.pr-no{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--kunyit-soft);color:var(--coklat);font-weight:800}
+.pr-g.buka .pr-no{background:var(--coklat);color:#fff}
+.pr-gt{flex:1;min-width:0}
+.pr-gt b{display:block;font-family:"Gentium Book Plus","Gentium Plus",Georgia,serif;font-size:21px;color:var(--coklat-tua);font-weight:600}
+.pr-gt small{color:var(--redup);font-size:13px}
+.pr-ch{flex-shrink:0;width:10px;height:10px;border-right:2px solid var(--redup);border-bottom:2px solid var(--redup);transform:rotate(45deg);margin:0 6px 4px;transition:transform .2s}
+.buka > button > .pr-ch{transform:rotate(-135deg);margin-bottom:-4px}
+.pr-gb{display:none;border-top:1px solid var(--garis);padding:8px 14px 14px;background:#FFFCF7}
+.pr-g.buka .pr-gb{display:block}
+.pr-i{border-bottom:1px solid var(--garis);scroll-margin-top:88px}
+.pr-i:last-child{border-bottom:0}
+.pr-ih{padding:13px 8px}
+.pr-ih:hover .pr-it b{color:var(--coklat)}
+.pr-in{flex-shrink:0;width:26px;font-size:13px;font-weight:700;color:var(--redup);text-align:right}
+.pr-it{flex:1;min-width:0}
+.pr-it b{display:block;font-family:"Gentium Book Plus","Gentium Plus",Georgia,serif;font-weight:700;font-size:17.5px;color:var(--tinta)}
+.pr-it small{display:block;color:var(--redup);font-size:13px}
+.pr-i.buka .pr-it b{color:var(--coklat)}
+.pr-ib{display:none;padding:6px 12px 22px 48px}
+.pr-i.buka .pr-ib{display:block}
+.pr-ib p{margin:0}
+.pr-lbl{display:inline-block;margin:14px 0 6px;padding:3px 10px;border-radius:999px;background:var(--daun-soft);color:#3F6B10;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pr-sub{margin:18px 0 6px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--coklat)}
+.pr-pali{margin:8px 0;font-family:"Gentium Book Plus","Gentium Plus",Georgia,serif;font-size:19px;line-height:1.75;color:#3A1A06}
+.pr-tr{margin:8px 0 14px;padding-left:14px;border-left:3px solid #F2DDB7;font-family:"Gentium Book Plus","Gentium Plus",Georgia,serif;font-style:italic;font-size:17px;line-height:1.7;color:#6B5848}
+.pr-ins{margin:8px 0;font-size:14px;line-height:1.6;color:var(--redup)}
+.pr-ib .tengah{text-align:center}
+.pr-ib .tengah.pr-tr{border-left:0;padding-left:0}
+.pr-ib p.no{display:flex;gap:8px}
+.pr-ib p.ik{padding-left:32px}
+.pr-ib p.no b{flex-shrink:0;min-width:24px;font-weight:600;color:var(--redup);font-style:normal;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;padding-top:4px}
+.pr-li{margin:6px 0 10px;padding-left:20px;font-size:15px}
+.pr-li li{margin:4px 0}
+.pr-li .br{display:block;color:var(--redup);font-size:14px}
+.pr-next b{font-family:"Gentium Book Plus","Gentium Plus",Georgia,serif;font-size:16px}
+.pr-next{display:block;width:100%;margin-top:18px;padding:12px 16px;border-radius:12px;border:1.5px dashed #EBCB95;background:#FFF8EA;color:var(--coklat);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.pr-next:hover{background:var(--kunyit-soft);border-style:solid}
+.pr-next small{color:var(--redup)}
+.pr-src{margin-top:22px;padding:18px 20px;border-radius:14px;background:#fff;border:1px solid var(--garis);font-size:13.5px;color:var(--redup)}
+.pr-src b{display:block;color:var(--coklat);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.pr-src p{margin:0 0 6px}
+@media (max-width:560px){.pr-ib{padding:4px 4px 18px 4px}.pr-gh{padding:15px 14px}.pr-gt b{font-size:17px}.pr-pali{font-size:16.5px}}
+
+.contoh-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#FFE5E5;color:#B02525;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.ar-contoh{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:#FFF0F0;color:#B02525;font-size:14px;margin-bottom:20px;border:1px solid #FFD0D0;font-style:normal;text-align:left}

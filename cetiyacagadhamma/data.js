@@ -88,16 +88,36 @@ window.CETIYA = {
 
   /* ---------- Artikel ----------
      id = alamat artikel (huruf kecil, tanpa spasi). isi = daftar paragraf.
-     gambar boleh dikosongkan, atau isi nama file gambar di folder ini. */
+     gambar boleh dikosongkan, atau isi nama file gambar di folder ini.
+     contoh: true menandai artikel sebagai contoh; hapus baris contoh bila artikel asli. */
   artikel: [
-    { id: 'contoh-artikel-1', tanggal: '2026-12-01', kategori: 'Renungan', penulis: '[Nama Penulis]', gambar: '',
-      judul: '[Judul Artikel Pertama]',
-      ringkas: '[Ringkasan singkat artikel, satu sampai dua kalimat, tampil di daftar artikel.]',
-      isi: ['[Paragraf pertama artikel.]', '[Paragraf kedua artikel.]'] },
-    { id: 'contoh-artikel-2', tanggal: '2026-11-15', kategori: 'Kegiatan', penulis: '[Nama Penulis]', gambar: '',
-      judul: '[Judul Artikel Kedua]',
-      ringkas: '[Ringkasan singkat artikel kedua.]',
-      isi: ['[Paragraf pertama artikel.]', '[Paragraf kedua artikel.]'] },
+    { id: 'mengenal-puja-bakti', contoh: true, tanggal: '2026-12-08', kategori: 'Dasar Dhamma', penulis: 'Tim Cetiya Cagadhamma', gambar: '',
+      judul: 'Mengenal Puja Bakti: Lebih dari Sekadar Ritual',
+      ringkas: 'Puja bakti bukan permohonan kepada sosok yang disembah, melainkan latihan batin untuk mengingat kebajikan Buddha, Dhamma, dan Saṅgha.',
+      isi: [
+        'Bagi banyak orang, puja bakti terlihat seperti rangkaian bacaan dan sikap hormat di depan altar. Namun dalam tradisi Buddhis, puja bakti adalah sarana melatih batin: menenangkan pikiran, menumbuhkan rasa hormat, dan mengingat kembali tujuan kita menjalani kehidupan yang baik.',
+        'Persembahan lilin, dupa, dan bunga memiliki makna perenungan. Lilin melambangkan cahaya kebijaksanaan yang mengusir kegelapan batin. Harum dupa mengingatkan pada keharuman sīla, perilaku yang baik. Bunga yang segar lalu layu mengingatkan bahwa segala sesuatu yang berkondisi tidaklah kekal.',
+        'Ketika membaca Tisaraṇa, kita menegaskan kembali perlindungan kepada Buddha sebagai guru, Dhamma sebagai ajaran, dan Saṅgha sebagai teladan. Ketika membaca Pañcasīla, kita memperbarui tekad untuk menjaga ucapan dan perbuatan.',
+        'Karena itu, puja bakti paling bermanfaat bila dilakukan dengan penuh perhatian, bukan sekadar diucapkan. Bacalah perlahan, pahami terjemahannya, dan bawalah semangatnya ke dalam kehidupan sehari-hari.',
+      ] },
+    { id: 'makna-berdana', contoh: true, tanggal: '2026-11-24', kategori: 'Renungan', penulis: 'Tim Cetiya Cagadhamma', gambar: '',
+      judul: 'Cāga: Belajar Melepas Melalui Berdana',
+      ringkas: 'Berdana bukan soal besar kecilnya pemberian, tetapi tentang ketulusan hati dan latihan untuk melepaskan kemelekatan.',
+      isi: [
+        'Cāga berarti kemurahan hati atau kerelaan untuk melepas. Dalam ajaran Buddha, berdana (dāna) adalah langkah pertama dalam berbuat kebajikan karena dapat dilakukan oleh siapa saja, kapan saja.',
+        'Nilai sebuah dana tidak diukur dari jumlahnya. Pemberian kecil yang diberikan dengan hati gembira sebelum, saat, dan sesudah memberi jauh lebih bermakna daripada pemberian besar yang disertai rasa berat hati.',
+        'Dana juga tidak selalu berupa uang. Waktu, tenaga, perhatian, ilmu, dan senyuman yang tulus adalah bentuk dana yang tak kalah berharga. Ketika kita membantu membersihkan tempat ibadah atau menemani teman yang sedang kesulitan, kita sedang berlatih cāga.',
+        'Semakin sering kita berlatih memberi, semakin ringan batin kita dari keserakahan. Inilah buah sejati dari berdana: hati yang lapang dan bahagia.',
+      ] },
+    { id: 'meditasi-cinta-kasih', contoh: true, tanggal: '2026-11-10', kategori: 'Meditasi', penulis: 'Tim Cetiya Cagadhamma', gambar: '',
+      judul: 'Memulai Meditasi Cinta Kasih (Mettā Bhāvanā)',
+      ringkas: 'Panduan singkat bagi pemula untuk mengembangkan cinta kasih, dimulai dari diri sendiri lalu meluas kepada semua makhluk.',
+      isi: [
+        'Mettā bhāvanā adalah latihan mengembangkan cinta kasih, yaitu harapan tulus agar diri sendiri dan makhluk lain hidup bahagia dan bebas dari penderitaan. Latihan ini cocok bagi pemula karena sederhana dan langsung terasa manfaatnya.',
+        'Duduklah dengan nyaman dan tegak, pejamkan mata, lalu sadari napas beberapa saat hingga pikiran lebih tenang. Kemudian ucapkan dalam hati kalimat seperti: "Semoga aku berbahagia, semoga aku bebas dari kebencian dan penderitaan."',
+        'Setelah itu, pancarkan harapan yang sama kepada orang yang kita hormati, orang yang kita sayangi, orang yang netral bagi kita, orang yang sulit kita terima, dan akhirnya kepada semua makhluk tanpa terkecuali: "Sabbe sattā bhavantu sukhitattā, semoga semua makhluk berbahagia."',
+        'Mulailah dengan lima sampai sepuluh menit setiap hari. Jangan khawatir bila perasaan hangat belum muncul; yang terpenting adalah niat baik yang terus dilatih. Seiring waktu, cinta kasih akan tumbuh secara alami.',
+      ] },
   ],
 
   /* ---------- Laporan dana ----------

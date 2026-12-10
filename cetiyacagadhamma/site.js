@@ -177,19 +177,79 @@
         $('.judul .kicker').textContent = (a.kategori || 'Artikel') + ' · ' + tg(a.tanggal);
         $('.judul h1').innerHTML = t(a.judul);
         $('.judul p').innerHTML = a.penulis ? 'Oleh ' + t(a.penulis) : '';
-        isi.innerHTML = '<article class="kartu baca muncul">' + (a.gambar ? '<img class="cover" src="' + B + esc(a.gambar) + '" alt="">' : '') + (a.isi || []).map(function (p) { return '<p>' + t(p) + '</p>'; }).join('') +
+        isi.innerHTML = '<article class="kartu baca muncul">' + (a.contoh ? '<div class="ar-contoh"><b>Contoh artikel.</b>&nbsp;Artikel ini hanya contoh untuk menampilkan tata letak halaman.</div>' : '') + (a.gambar ? '<img class="cover" src="' + B + esc(a.gambar) + '" alt="">' : '') + (a.isi || []).map(function (p) { return '<p>' + t(p) + '</p>'; }).join('') +
           '<a class="btn btn-2" href="./">← Semua Artikel</a></article>';
         return;
       }
       if (!A.length) { isi.innerHTML = '<div class="kosong muncul">' + svg('artikel') + '<h2>Belum Ada Artikel</h2><p>Artikel dan renungan Dhamma akan segera hadir.</p></div>'; return; }
       isi.innerHTML = '<div class="artikel">' + A.map(function (x, i) {
         return '<a class="kartu ar muncul" style="animation-delay:' + (i * 70) + 'ms" href="?baca=' + encodeURIComponent(x.id) + '">' + (x.gambar ? '<img class="cover" src="' + B + esc(x.gambar) + '" alt="">' : '<div class="cover kosongan">' + svg('artikel') + '</div>') +
-          '<span class="kat">' + esc(x.kategori || 'Artikel') + ' · ' + tg(x.tanggal) + '</span><h3>' + t(x.judul) + '</h3><p>' + t(x.ringkas || '') + '</p><span class="lanjut">Baca selengkapnya →</span></a>';
+          '<span class="kat">' + esc(x.kategori || 'Artikel') + ' · ' + tg(x.tanggal) + (x.contoh ? '<span class="contoh-tag">Contoh</span>' : '') + '</span><h3>' + t(x.judul) + '</h3><p>' + t(x.ringkas || '') + '</p><span class="lanjut">Baca selengkapnya →</span></a>';
       }).join('') + '</div>';
     },
     paritta: function () {
-      isi.innerHTML = '<div class="kosong riset muncul">' + svg('paritta') + '<span class="lencana">Sedang Dalam Riset</span><h2>Kumpulan Paritta Sedang Disiapkan</h2>' +
-        '<p>Kami sedang meneliti dan menyusun teks paritta beserta terjemahannya dengan cermat agar sesuai dengan sumber aslinya. Halaman ini akan diperbarui setelah penyusunan selesai.</p></div>';
+      var P = window.PARITTA;
+      if (!P) { isi.innerHTML = '<div class="kosong">' + svg('paritta') + '<h2>Data paritta belum dimuat</h2></div>'; return; }
+      var LBL = { pali: '', tr: '', ins: '' };
+      function blok(b) {
+        var tipe = b[0], L = b[1], c = b[2] ? ' tengah' : '';
+        if (tipe === 'lbl') return '<div class="pr-lbl">' + esc(L[0]) + '</div>';
+        if (tipe === 'sub') return '<h4 class="pr-sub">' + esc(L.join(' ')) + '</h4>';
+        if (tipe === 'li') return '<li>' + L.map(function (x, i) { return i ? '<span class="br">' + esc(x) + '</span>' : esc(x); }).join('') + '</li>';
+        var dlmNo = false;
+        return '<div class="pr-' + tipe + c + '">' + L.map(function (x) {
+          var m = x.match(/^(\d+\)|[a-z]\)|\*\))\s+(.*)$/);
+          if (m) { dlmNo = true; return '<p class="no"><b>' + esc(m[1]) + '</b><span>' + esc(m[2]) + '</span></p>'; }
+          return '<p' + (dlmNo && !c ? ' class="ik"' : '') + '>' + esc(x) + '</p>';
+        }).join('') + '</div>';
+      }
+      function badan(it, gi, ii, n) {
+        var h = '', ul = false;
+        it.b.forEach(function (b) {
+          if (b[0] === 'li') { if (!ul) { h += '<ul class="pr-li">'; ul = true; } }
+          else if (ul) { h += '</ul>'; ul = false; }
+          h += blok(b);
+        });
+        if (ul) h += '</ul>';
+        var nx = P.kelompok[gi].item[ii + 1];
+        if (nx) h += '<button type="button" class="pr-next" data-g="' + gi + '" data-i="' + (ii + 1) + '">Selanjutnya: <b>' + esc(nx.j) + '</b>' + (nx.s ? ' <small>' + esc(nx.s) + '</small>' : '') + ' →</button>';
+        return h;
+      }
+      isi.innerHTML = '<p class="pr-intro muncul">Pilih kegiatan puja untuk membuka paritta. Teks Pāli dicetak tegak, terjemahan dicetak miring, dan petunjuk dicetak kecil.</p>' +
+        '<div class="pr muncul">' + P.kelompok.map(function (g, gi) {
+          return '<section class="pr-g" id="g' + gi + '"><button type="button" class="pr-gh" data-g="' + gi + '" aria-expanded="false"><span class="pr-no">' + (gi + 1) + '</span><span class="pr-gt"><b>' + esc(g.judul) + '</b><small>' + esc(g.ket) + ' · ' + g.item.length + ' bacaan</small></span><span class="pr-ch" aria-hidden="true"></span></button>' +
+            '<div class="pr-gb">' + g.item.map(function (it, ii) {
+              return '<article class="pr-i" id="g' + gi + 'i' + ii + '"><button type="button" class="pr-ih" data-g="' + gi + '" data-i="' + ii + '" aria-expanded="false"><span class="pr-in">' + (ii + 1) + '</span><span class="pr-it"><b>' + esc(it.j) + '</b>' + (it.s ? '<small>' + esc(it.s) + '</small>' : '') + '</span><span class="pr-ch" aria-hidden="true"></span></button><div class="pr-ib"></div></article>';
+            }).join('') + '</div></section>';
+        }).join('') + '</div>' +
+        '<aside class="pr-src"><b>Sumber</b><p><i>' + esc(P.sumber.judul) + '</i>. ' + esc(P.sumber.susun) + '. ' + esc(P.sumber.terbit) + '. ' + esc(P.sumber.hak) + '.</p><p>Teks paritta ditampilkan untuk keperluan puja bakti dan pembelajaran Dhamma, tidak untuk diperjualbelikan. Hak cipta terjemahan dan susunan tetap milik penerbit.</p></aside>';
+      function tutupSemua(sel, kecuali) { isi.querySelectorAll(sel).forEach(function (el) { if (el !== kecuali) { el.classList.remove('buka'); var b = el.querySelector(':scope > button'); if (b) b.setAttribute('aria-expanded', 'false'); } }); }
+      function bukaItem(gi, ii, gulir) {
+        var el = $('#g' + gi + 'i' + ii); if (!el) return;
+        var bd = el.querySelector('.pr-ib');
+        if (!bd.innerHTML) bd.innerHTML = badan(P.kelompok[gi].item[ii], gi, ii);
+        tutupSemua('.pr-i', el);
+        el.classList.add('buka'); el.querySelector('.pr-ih').setAttribute('aria-expanded', 'true');
+        if (gulir) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      }
+      function bukaGrup(gi) {
+        var g = $('#g' + gi);
+        tutupSemua('.pr-g', g); tutupSemua('.pr-i');
+        g.classList.add('buka'); g.querySelector('.pr-gh').setAttribute('aria-expanded', 'true');
+        bukaItem(gi, 0, false);
+        setTimeout(function () { g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      }
+      isi.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var gi = +b.getAttribute('data-g');
+        if (b.classList.contains('pr-gh')) {
+          var g = $('#g' + gi);
+          if (g.classList.contains('buka')) { g.classList.remove('buka'); b.setAttribute('aria-expanded', 'false'); } else bukaGrup(gi);
+        } else if (b.classList.contains('pr-ih')) {
+          var el = b.parentNode;
+          if (el.classList.contains('buka')) { el.classList.remove('buka'); b.setAttribute('aria-expanded', 'false'); } else bukaItem(gi, +b.getAttribute('data-i'), true);
+        } else if (b.classList.contains('pr-next')) bukaItem(gi, +b.getAttribute('data-i'), true);
+      });
     },
   };
   (R[HAL] || function () {})();
