@@ -7,9 +7,12 @@
 
   var MENU = [
     ['beranda', 'Beranda', ''],
-    ['profil', 'Profil', 'profil/'],
-    ['visi-misi', 'Visi & Misi', 'visi-misi/'],
-    ['struktur', 'Struktur', 'struktur/'],
+    ['profil', 'Profil', 'profil/', 'tentang'],
+    ['visi-misi', 'Visi & Misi', 'visi-misi/', 'tentang'],
+    ['struktur', 'Struktur', 'struktur/', 'tentang'],
+    ['kegiatan', 'Kegiatan', 'kegiatan/'],
+    ['artikel', 'Artikel', 'artikel/'],
+    ['paritta', 'Paritta', 'paritta/'],
     ['laporan-dana', 'Laporan Dana', 'laporan-dana/'],
     ['donasi', 'Donasi', 'donasi/'],
   ];
@@ -19,6 +22,11 @@
     struktur: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
     donasi: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
     'laporan-dana': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    kegiatan: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    artikel: '<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/>',
+    paritta: '<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',
+    jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     wa: '<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21z"/>',
     salin: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
   };
@@ -33,15 +41,30 @@
   function waLink(pesan) { return D.whatsapp ? 'https://wa.me/' + D.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(pesan) : ''; }
 
   /* ---------- header & footer ---------- */
+  function link(m) { return '<a href="' + B + m[2] + '" class="' + (m[0] === HAL ? 'on ' : '') + (m[0] === 'donasi' ? 'don' : '') + '"' + (m[0] === HAL ? ' aria-current="page"' : '') + '>' + m[1] + '</a>'; }
+  function menuHTML() {
+    var out = '', grupDone = false;
+    MENU.forEach(function (m) {
+      if (m[3] !== 'tentang') { out += link(m); return; }
+      if (grupDone) return; grupDone = true;
+      var anak = MENU.filter(function (x) { return x[3] === 'tentang'; }), aktif = anak.some(function (x) { return x[0] === HAL; });
+      out += '<div class="grup"><button type="button" class="' + (aktif ? 'on' : '') + '" aria-expanded="false">Tentang Kami<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="sub">' + anak.map(link).join('') + '</div></div>';
+    });
+    return out;
+  }
   var head = document.createElement('header'); head.className = 'top';
   head.innerHTML = '<div class="wrap"><a class="brand" href="' + B + '"><img src="' + B + 'logo-cetiya-icon.png" alt=""><span><b>' + esc(D.nama) + '</b><small>' + esc(D.slogan) + '</small></span></a>' +
     '<button class="burger" type="button" aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>' +
-    '<nav class="nav" aria-label="Menu utama">' + MENU.map(function (m) {
-      return '<a href="' + B + m[2] + '" class="' + (m[0] === HAL ? 'on ' : '') + (m[0] === 'donasi' ? 'don' : '') + '"' + (m[0] === HAL ? ' aria-current="page"' : '') + '>' + m[1] + '</a>';
-    }).join('') + '</nav></div>';
+    '<nav class="nav" aria-label="Menu utama">' + menuHTML() + '</nav></div>';
   document.body.insertBefore(head, document.body.firstChild);
   var nav = head.querySelector('.nav'), bg = head.querySelector('.burger');
   bg.addEventListener('click', function () { var b = nav.classList.toggle('buka'); bg.setAttribute('aria-expanded', String(b)); });
+  var grup = head.querySelector('.grup');
+  if (grup) {
+    var gb = grup.querySelector('button');
+    gb.addEventListener('click', function (e) { e.stopPropagation(); var b = grup.classList.toggle('buka'); gb.setAttribute('aria-expanded', String(b)); });
+    document.addEventListener('click', function (e) { if (!grup.contains(e.target)) { grup.classList.remove('buka'); gb.setAttribute('aria-expanded', 'false'); } });
+  }
 
   var sos = [];
   if (D.whatsapp) sos.push('<a href="' + waLink('Namo Buddhaya, saya ingin bertanya tentang ' + D.nama + '.') + '" target="_blank" rel="noopener">WhatsApp</a>');
@@ -67,8 +90,8 @@
   var R = {
     beranda: function () {
       $('#sambut').innerHTML = t(D.sambutan);
-      var ket = { profil: 'Sejarah, kegiatan, dan jadwal', 'visi-misi': 'Arah dan tujuan kami', struktur: 'Pengurus periode ini', 'laporan-dana': 'Transparansi keuangan', donasi: 'Dukung kegiatan Dhamma' };
-      var warna = { profil: ['#FFF3D6', '#8E3200'], 'visi-misi': ['#EEF6E4', '#4F7F17'], struktur: ['#FFE9E2', '#C2410C'], 'laporan-dana': ['#E8F1FF', '#2B5BB5'], donasi: ['#FFE5E5', '#D93A3A'] };
+      var ket = { profil: 'Sejarah, kegiatan, dan jadwal', 'visi-misi': 'Arah dan tujuan kami', struktur: 'Pengurus periode ini', kegiatan: 'Acara yang akan datang', artikel: 'Bacaan dan renungan Dhamma', paritta: 'Kumpulan paritta', 'laporan-dana': 'Transparansi keuangan', donasi: 'Dukung kegiatan Dhamma' };
+      var warna = { profil: ['#FFF3D6', '#8E3200'], 'visi-misi': ['#EEF6E4', '#4F7F17'], struktur: ['#FFE9E2', '#C2410C'], kegiatan: ['#F3E8FF', '#7A3DB8'], artikel: ['#E6F6F4', '#0F7A6C'], paritta: ['#FFF0E0', '#B4541A'], 'laporan-dana': ['#E8F1FF', '#2B5BB5'], donasi: ['#FFE5E5', '#D93A3A'] };
       isi.innerHTML = MENU.slice(1).map(function (m, i) {
         return '<a class="muncul" style="animation-delay:' + (i * 60) + 'ms" href="' + B + m[2] + '"><span class="ik" style="background:' + warna[m[0]][0] + ';color:' + warna[m[0]][1] + '">' + svg(m[0]) + '</span><b>' + m[1] + '</b><small>' + ket[m[0]] + '</small></a>';
       }).join('');
@@ -128,6 +151,45 @@
             '<td class="n" style="color:#4F7F17">' + rp(r.masuk || 0) + '</td><td class="n" style="color:#D93A3A">' + rp(r.keluar || 0) + '</td><td class="n"><b>' + (r.akhir < 0 ? '−' : '') + rp(r.akhir) + '</b></td></tr>';
         }).join('') : '<tr><td colspan="4" class="ket" style="text-align:center;padding:30px">Belum ada laporan.</td></tr>') +
         '</tbody></table></div></div>';
+    },
+    kegiatan: function () {
+      var hari = new Date(); hari.setHours(0, 0, 0, 0);
+      var HR = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      var K = (D.kegiatan || []).filter(function (k) { return new Date(k.tanggal + 'T00:00:00') >= hari; })
+        .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; });
+      if (!K.length) { isi.innerHTML = '<div class="kosong muncul">' + svg('kegiatan') + '<h2>Belum Ada Kegiatan Terjadwal</h2><p>Jadwal kegiatan berikutnya akan diumumkan di halaman ini.</p></div>'; return; }
+      isi.innerHTML = '<div class="acara">' + K.map(function (k, i) {
+        var d = new Date(k.tanggal + 'T00:00:00');
+        var wa = waLink('Namo Buddhaya, saya ingin mendaftar/bertanya tentang kegiatan "' + k.judul + '" (' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear() + ').');
+        return '<article class="kartu ac muncul" style="animation-delay:' + (i * 70) + 'ms"><div class="tgl"><small>' + BLN[d.getMonth()].slice(0, 3) + '</small><b>' + d.getDate() + '</b><small>' + d.getFullYear() + '</small></div>' +
+          '<div class="ad"><span class="kat">' + esc(k.kategori || 'Kegiatan') + '</span><h3>' + t(k.judul) + '</h3><p>' + t(k.keterangan || '') + '</p>' +
+          '<div class="meta"><span>' + svg('kegiatan') + HR[d.getDay()] + ', ' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear() + '</span>' + (k.jam ? '<span>' + svg('jam') + t(k.jam) + '</span>' : '') + (k.tempat ? '<span>' + svg('pin') + t(k.tempat) + '</span>' : '') + '</div>' +
+          (wa ? '<a class="btn btn-2 kecil" href="' + wa + '" target="_blank" rel="noopener">' + svg('wa') + 'Daftar / Tanya</a>' : '') + '</div></article>';
+      }).join('') + '</div>';
+    },
+    artikel: function () {
+      var A = (D.artikel || []).slice().sort(function (a, b) { return a.tanggal < b.tanggal ? 1 : -1; });
+      var tg = function (s) { var d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); };
+      var id = new URLSearchParams(location.search).get('baca');
+      var a = id && A.filter(function (x) { return x.id === id; })[0];
+      if (a) {
+        document.title = t(a.judul).replace(/<[^>]+>/g, '') + ' — ' + D.nama;
+        $('.judul .kicker').textContent = (a.kategori || 'Artikel') + ' · ' + tg(a.tanggal);
+        $('.judul h1').innerHTML = t(a.judul);
+        $('.judul p').innerHTML = a.penulis ? 'Oleh ' + t(a.penulis) : '';
+        isi.innerHTML = '<article class="kartu baca muncul">' + (a.gambar ? '<img class="cover" src="' + B + esc(a.gambar) + '" alt="">' : '') + (a.isi || []).map(function (p) { return '<p>' + t(p) + '</p>'; }).join('') +
+          '<a class="btn btn-2" href="./">← Semua Artikel</a></article>';
+        return;
+      }
+      if (!A.length) { isi.innerHTML = '<div class="kosong muncul">' + svg('artikel') + '<h2>Belum Ada Artikel</h2><p>Artikel dan renungan Dhamma akan segera hadir.</p></div>'; return; }
+      isi.innerHTML = '<div class="artikel">' + A.map(function (x, i) {
+        return '<a class="kartu ar muncul" style="animation-delay:' + (i * 70) + 'ms" href="?baca=' + encodeURIComponent(x.id) + '">' + (x.gambar ? '<img class="cover" src="' + B + esc(x.gambar) + '" alt="">' : '<div class="cover kosongan">' + svg('artikel') + '</div>') +
+          '<span class="kat">' + esc(x.kategori || 'Artikel') + ' · ' + tg(x.tanggal) + '</span><h3>' + t(x.judul) + '</h3><p>' + t(x.ringkas || '') + '</p><span class="lanjut">Baca selengkapnya →</span></a>';
+      }).join('') + '</div>';
+    },
+    paritta: function () {
+      isi.innerHTML = '<div class="kosong riset muncul">' + svg('paritta') + '<span class="lencana">Sedang Dalam Riset</span><h2>Kumpulan Paritta Sedang Disiapkan</h2>' +
+        '<p>Kami sedang meneliti dan menyusun teks paritta beserta terjemahannya dengan cermat agar sesuai dengan sumber aslinya. Halaman ini akan diperbarui setelah penyusunan selesai.</p></div>';
     },
   };
   (R[HAL] || function () {})();

@@ -77,6 +77,29 @@ window.CETIYA = {
     ['Pembangunan', 'Perawatan dan pengembangan bangunan cetiya.'],
   ],
 
+  /* ---------- Kegiatan akan datang ----------
+     tanggal format TAHUN-BULAN-HARI. Kegiatan yang tanggalnya sudah lewat otomatis tidak tampil. */
+  kegiatan: [
+    { tanggal: '2026-12-20', jam: '08.00 – 11.00 WIB', judul: '[Puja Bakti & Dhammadesana]', kategori: 'Puja Bakti',
+      tempat: '[Ruang Dhammasala Cetiya]', keterangan: '[Puja bakti bersama dilanjutkan ceramah Dhamma oleh pembicara tamu.]' },
+    { tanggal: '2027-01-10', jam: '07.00 – 12.00 WIB', judul: '[Bakti Sosial Awal Tahun]', kategori: 'Sosial',
+      tempat: '[Lingkungan sekitar cetiya]', keterangan: '[Pembagian sembako untuk warga sekitar. Terbuka bagi relawan.]' },
+  ],
+
+  /* ---------- Artikel ----------
+     id = alamat artikel (huruf kecil, tanpa spasi). isi = daftar paragraf.
+     gambar boleh dikosongkan, atau isi nama file gambar di folder ini. */
+  artikel: [
+    { id: 'contoh-artikel-1', tanggal: '2026-12-01', kategori: 'Renungan', penulis: '[Nama Penulis]', gambar: '',
+      judul: '[Judul Artikel Pertama]',
+      ringkas: '[Ringkasan singkat artikel, satu sampai dua kalimat, tampil di daftar artikel.]',
+      isi: ['[Paragraf pertama artikel.]', '[Paragraf kedua artikel.]'] },
+    { id: 'contoh-artikel-2', tanggal: '2026-11-15', kategori: 'Kegiatan', penulis: '[Nama Penulis]', gambar: '',
+      judul: '[Judul Artikel Kedua]',
+      ringkas: '[Ringkasan singkat artikel kedua.]',
+      isi: ['[Paragraf pertama artikel.]', '[Paragraf kedua artikel.]'] },
+  ],
+
   /* ---------- Laporan dana ----------
      Satu baris = satu bulan. Angka tanpa titik.
      Selama CONTOH: true, halaman memberi tanda bahwa angka masih contoh. */
