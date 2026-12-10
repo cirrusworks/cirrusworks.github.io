@@ -9,7 +9,7 @@ window.CETIYA = {
      Tempel URL Web App Apps Script Cetiya (berakhiran /exec).
      Bila sudah diisi, semua isi website diambil dari Sheet lewat halaman admin,
      dan isi di bawah ini hanya dipakai sebagai cadangan. */
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbyH6m9SYmj70YSREleiRW6fbmrncfKLUBvyAn46TypWvtT3M2KnpNUeXg-fKtCGyy4/exec',
 
   /* ---------- Identitas & kontak ---------- */
   nama: 'Cetiya Cagadhamma',
