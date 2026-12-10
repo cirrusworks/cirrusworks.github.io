@@ -175,7 +175,7 @@ main{flex:1}
 @media (prefers-reduced-motion:reduce){.muncul{animation:none}}
 
 /* watermark pengembangan */
-.wm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.3;overflow:hidden}
+.wm{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.15;overflow:hidden}
 .wm i{position:absolute;left:50%;top:50%;width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;background-repeat:repeat;background-position:center;transform:rotate(-28deg)}
 @media print{.wm{display:none}}
 
