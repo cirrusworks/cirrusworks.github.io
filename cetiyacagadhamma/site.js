@@ -36,6 +36,7 @@
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[k] || '') + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // teks dalam [ ... ] ditandai sebagai contoh yang perlu diganti
+  function polos(s) { return String(s == null ? '' : s).replace(/\[([^\]]*)\]/g, '$1'); }
   function t(s) { return esc(s).replace(/\[([^\]]*)\]/g, '$1'); }
   function rp(n) { return 'Rp ' + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function $(s) { return document.querySelector(s); }
@@ -109,8 +110,16 @@
     ctx.beginPath();
     if (jenis === 'tgl') { ctx.rect(x, y + 4, 30, 26); ctx.moveTo(x, y + 13); ctx.lineTo(x + 30, y + 13); ctx.moveTo(x + 8, y); ctx.lineTo(x + 8, y + 7); ctx.moveTo(x + 22, y); ctx.lineTo(x + 22, y + 7); }
     else if (jenis === 'jam') { ctx.arc(x + 15, y + 16, 14, 0, 7); ctx.moveTo(x + 15, y + 8); ctx.lineTo(x + 15, y + 16); ctx.lineTo(x + 21, y + 20); }
+    else if (jenis === 'org') { ctx.arc(x + 15, y + 9, 8, 0, 7); ctx.moveTo(x + 1, y + 32); ctx.bezierCurveTo(x + 1, y + 17, x + 29, y + 17, x + 29, y + 32); }
     else { ctx.moveTo(x + 15, y + 31); ctx.bezierCurveTo(x - 6, y + 12, x + 1, y - 2, x + 15, y); ctx.bezierCurveTo(x + 29, y - 2, x + 36, y + 12, x + 15, y + 31); ctx.moveTo(x + 20, y + 12); ctx.arc(x + 15, y + 12, 5, 0, 7); }
     ctx.stroke(); ctx.restore();
+  }
+  function muatFoto(k) {
+    if (!k.foto) return Promise.resolve(null);
+    var src = driveId(k.foto)
+      ? (D.api ? fetch(D.api + '?fn=foto&id=' + encodeURIComponent(k.foto)).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; var d = JSON.parse(j.data); return 'data:' + d.mime + ';base64,' + d.b64; }) : Promise.reject())
+      : Promise.resolve(B + k.foto);
+    return src.then(function (s) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = s; }); }).catch(function () { return null; });
   }
   function gambarAgenda(k, lengkap) {
     var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -119,8 +128,9 @@
     return Promise.all([
       document.fonts ? Promise.race([Promise.all(['600 60px "Lora"', '700 30px "Plus Jakarta Sans"', '500 30px "Plus Jakarta Sans"', '800 30px "Plus Jakarta Sans"', '700 30px "Cinzel"'].map(function (f) { return document.fonts.load(f); })), new Promise(function (r) { setTimeout(r, 2500); })]) : null,
       new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = B + 'logo-cetiya-icon.png'; }),
+      muatFoto(k),
     ]).then(function (r) {
-      var logo = r[1];
+      var logo = r[1], foto = r[2];
       // latar
       ctx.fillStyle = '#FFFAF2'; ctx.fillRect(0, 0, W, H);
       var g = ctx.createRadialGradient(W - 120, 160, 20, W - 120, 160, 620); g.addColorStop(0, 'rgba(255,203,82,.75)'); g.addColorStop(1, 'rgba(255,203,82,0)');
@@ -153,7 +163,7 @@
       // judul
       y = 330;
       var size = 74, baris;
-      for (; size >= 46; size -= 4) { ctx.font = '600 ' + size + 'px ' + serif; baris = bungkus(ctx, t(k.judul).replace(/<[^>]+>/g, ''), W - P * 2 - 230); if (baris.length <= 3) break; }
+      for (; size >= 46; size -= 4) { ctx.font = '600 ' + size + 'px ' + serif; baris = bungkus(ctx, polos(k.judul), W - P * 2 - 230); if (baris.length <= 3) break; }
       baris = potong(baris, 4);
       ctx.fillStyle = '#5C2000';
       baris.forEach(function (b) { y += size * 1.18; ctx.fillText(b, P, y); });
@@ -161,18 +171,31 @@
       ctx.fillStyle = '#FFCB52'; ctx.fillRect(P, y, 120, 6); y += 64;
       // info
       var info = [['tgl', lengkap(d)]]; if (k.jam) info.push(['jam', k.jam]); if (k.tempat) info.push(['pin', k.tempat]);
+      if (k.penceramah && !foto) info.push(['org', k.penceramah]);
       ctx.font = '700 34px ' + sans;
       info.forEach(function (x) {
         ikonKanvas(ctx, x[0], P, y - 28);
-        var bs = potong(bungkus(ctx, t(x[1]).replace(/<[^>]+>/g, ''), W - P * 2 - 60), 2);
+        var bs = potong(bungkus(ctx, polos(x[1]), W - P * 2 - 60), 2);
         ctx.fillStyle = '#2E1A0E'; bs.forEach(function (b, i) { ctx.fillText(b, P + 56, y + i * 44); });
         y += 44 * bs.length + 26;
       });
+      // foto penceramah
+      if (foto) {
+        var r0 = 72, cx = P + r0, cy = y + r0 - 4;
+        ctx.save(); ctx.shadowColor = 'rgba(94,40,0,.25)'; ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(cx, cy, r0 + 7, 0, 7); ctx.fillStyle = '#FFCB52'; ctx.fill(); ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r0, 0, 7); ctx.clip();
+        var sc = Math.max(2 * r0 / foto.width, 2 * r0 / foto.height), sw = 2 * r0 / sc, sh = 2 * r0 / sc;
+        ctx.drawImage(foto, (foto.width - sw) / 2, Math.max(0, (foto.height - sh) * 0.35), sw, sh, cx - r0, cy - r0, 2 * r0, 2 * r0); ctx.restore();
+        ctx.fillStyle = '#7A6656'; ctx.font = '800 22px ' + sans; if ('letterSpacing' in ctx) ctx.letterSpacing = '4px'; ctx.fillText('PENCERAMAH', P + 2 * r0 + 34, cy - 10); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+        ctx.fillStyle = '#2E1A0E'; ctx.font = '800 36px ' + sans;
+        potong(bungkus(ctx, k.penceramah || '', W - P * 2 - 2 * r0 - 40), 2).forEach(function (b, i) { ctx.fillText(b, P + 2 * r0 + 34, cy + 34 + i * 42); });
+        y += 2 * r0 + 30;
+      }
       // keterangan
       if (k.keterangan) {
         y += 18; ctx.font = '500 31px ' + sans; ctx.fillStyle = '#5A4636';
         var sisa = Math.max(2, Math.floor((H - 250 - y) / 46));
-        potong(bungkus(ctx, t(k.keterangan).replace(/<[^>]+>/g, ''), W - P * 2), sisa).forEach(function (b) { ctx.fillText(b, P, y); y += 46; });
+        potong(bungkus(ctx, polos(k.keterangan), W - P * 2), sisa).forEach(function (b) { ctx.fillText(b, P, y); y += 46; });
       }
       // kaki
       ctx.fillStyle = '#8E3200'; ctx.fillRect(0, H - 150, W, 150);
@@ -330,7 +353,8 @@
         var wa = waLink('Namo Buddhaya, saya ingin mendaftar/bertanya tentang agenda "' + k.judul + '" (' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear() + ').');
         return '<article class="kartu ac muncul" style="animation-delay:' + (i * 70) + 'ms"><div class="tgl"><small>' + BLN[d.getMonth()].slice(0, 3) + '</small><b>' + d.getDate() + '</b><small>' + d.getFullYear() + '</small></div>' +
           '<div class="ad"><span class="kat">' + esc(k.kategori || 'Agenda') + '</span><h3>' + t(k.judul) + '</h3>' + (k.keterangan ? '<p>' + t(k.keterangan) + '</p>' : '') +
-          '<div class="meta"><span>' + svg('agenda') + lengkap(d) + '</span>' + (k.jam ? '<span>' + svg('jam') + t(k.jam) + '</span>' : '') + (k.tempat ? '<span>' + svg('pin') + t(k.tempat) + '</span>' : '') + '</div>' +
+          '<div class="meta"><span>' + svg('agenda') + lengkap(d) + '</span>' + (k.jam ? '<span>' + svg('jam') + t(k.jam) + '</span>' : '') + (k.tempat ? '<span>' + svg('pin') + t(k.tempat) + '</span>' : '') + (k.penceramah && !k.foto ? '<span>' + svg('profil') + 'Penceramah: ' + t(k.penceramah) + '</span>' : '') + '</div>' +
+          (k.foto ? '<div class="pcr"><img src="' + esc(gambar(k.foto, 200)) + '" alt="" loading="lazy"><span><small>Penceramah</small><b>' + t(k.penceramah || '') + '</b></span></div>' : '') +
           '<div class="aksi-ac"><button type="button" class="btn btn-1 kecil" data-bagi="' + i + '">' + svg('bagi') + 'Bagikan Agenda</button>' +
           (wa ? '<a class="btn btn-2 kecil" href="' + wa + '" target="_blank" rel="noopener">' + svg('wa') + 'Daftar / Tanya</a>' : '') + '</div></div></article>';
       }).join('') + '</div>';
@@ -346,7 +370,7 @@
       var id = new URLSearchParams(location.search).get('baca');
       var a = id && A.filter(function (x) { return x.id === id; })[0];
       if (a) {
-        document.title = t(a.judul).replace(/<[^>]+>/g, '') + ' — ' + D.nama;
+        document.title = polos(a.judul) + ' — ' + D.nama;
         $('.judul .kicker').textContent = (a.kategori || 'Artikel') + ' · ' + tg(a.tanggal);
         $('.judul h1').innerHTML = t(a.judul);
         $('.judul p').innerHTML = a.penulis ? 'Oleh ' + t(a.penulis) : '';
