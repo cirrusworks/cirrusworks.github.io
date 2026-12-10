@@ -45,6 +45,9 @@ header.scrolled{border-color:var(--line);box-shadow:0 6px 20px rgba(16,20,43,.05
 .menu{display:flex;gap:4px;margin-left:auto}
 .menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink2);padding:9px 14px;border-radius:10px;transition:background .15s,color .15s}
 .menu a:hover{background:var(--bg);color:var(--ink)}
+.menu a.adm{display:inline-flex;align-items:center;gap:6px;background:#f1f3f8;color:var(--ink2);margin-left:6px}
+.menu a.adm svg{width:15px;height:15px}
+.menu a.adm:hover{background:var(--ink);color:#fff}
 .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;place-items:center}
 .burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:background .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,top .25s}
@@ -174,6 +177,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line);margin-top:90px}
   .menu{position:absolute;left:0;right:0;top:74px;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 22px 18px;box-shadow:0 20px 30px rgba(16,20,43,.08);display:none}
   .buka .menu{display:flex}
   .menu a{padding:12px 10px}
+  .menu a.adm{margin:6px 0 0;justify-content:center}
   .burger{display:grid}
   .nav>.btn{display:none}
   .produk{grid-template-columns:1fr}
@@ -203,6 +207,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line);margin-top:90px}
       <a href="#produk">Produk</a>
       <a href="#proses">Cara Kerja</a>
       <a href="#kontak">Kontak</a>
+      <a href="/admin/" class="adm" title="Halaman admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a>
     </nav>
     <a class="btn pri sm wa" href="#" target="_blank" rel="noopener">Konsultasi Gratis</a>
     <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><span></span></button>
@@ -333,7 +338,7 @@ footer{padding:60px 0 30px;border-top:1px solid var(--line);margin-top:90px}
       <div><img src="/logo-works.png" alt="Cirrus Works"><p>Jasa pembuatan website, aplikasi, dan percetakan. Kabupaten Tangerang, Banten.</p></div>
       <div><h5>Layanan</h5><a href="#layanan">Pembuatan Website</a><a href="#layanan">Pembuatan Aplikasi</a><a href="#layanan">Percetakan</a></div>
       <div><h5>Produk</h5><div id="ftProduk"></div></div>
-      <div><h5>Kontak</h5><a class="wa" href="#" target="_blank" rel="noopener" id="ftWa">WhatsApp</a><a class="ig" href="#" target="_blank" rel="noopener" id="ftIg">Instagram</a></div>
+      <div><h5>Kontak</h5><a class="wa" href="#" target="_blank" rel="noopener" id="ftWa">WhatsApp</a><a class="ig" href="#" target="_blank" rel="noopener" id="ftIg">Instagram</a><a href="/admin/">Admin</a></div>
     </div>
     <div class="copy"><span>© <span id="thn">2026</span> Cirrus Works. All rights reserved.</span><span class="cmyk"></span></div>
   </div>
