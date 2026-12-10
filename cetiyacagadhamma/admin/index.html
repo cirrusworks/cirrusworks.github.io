@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../logo-cetiya-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
 body{background:#F6F1E9}
@@ -92,6 +92,25 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
   .dd{flex-wrap:wrap}.dd .tx{min-width:calc(100% - 70px)}.dd .ak{width:100%;justify-content:flex-end}
   .mf{padding:20px 16px}
 }
+/* cetak poster */
+.ps{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
+@media (max-width:900px){.ps{grid-template-columns:1fr}}
+.jenis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px}
+@media (max-width:700px){.jenis{grid-template-columns:repeat(3,1fr)}}
+.jenis button{padding:12px 6px;border-radius:12px;border:1.5px solid var(--garis);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--redup);cursor:pointer;line-height:1.25}
+.jenis button.on{border-color:var(--coklat);background:var(--coklat);color:#fff}
+.jenis button span{display:block;font-size:22px;margin-bottom:4px}
+.rasio{display:flex;gap:8px;margin-bottom:16px}
+.rasio button{flex:1;padding:10px;border-radius:11px;border:1.5px solid var(--garis);background:#fff;font:inherit;font-size:13.5px;font-weight:700;color:var(--redup);cursor:pointer}
+.rasio button.on{border-color:var(--coklat);color:var(--coklat);background:var(--kunyit-soft)}
+.pratinjau{position:sticky;top:132px}
+.pratinjau .bingkai{background:#E9E2D6;border-radius:16px;padding:14px;display:grid;place-items:center}
+.pratinjau img{max-width:100%;max-height:62vh;border-radius:8px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35)}
+.pratinjau .tombol{display:flex;gap:8px;margin:12px 0}
+.pratinjau .tombol .btn{flex:1;justify-content:center}
+.cek{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;margin:-4px 0 14px}
+.cek input{width:auto}
+.cap textarea{min-height:200px;font-size:14px}
 .muat-penuh{position:fixed;inset:0;z-index:150;background:rgba(255,250,242,.7);display:grid;place-items:center}
 </style>
 </head>
@@ -124,12 +143,14 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
     <button type="button" data-t="artikel">Artikel</button>
     <button type="button" data-t="agenda">Agenda</button>
     <button type="button" data-t="dana">Laporan Dana</button>
+    <button type="button" data-t="poster">Cetak Poster</button>
   </div></nav>
   <main class="panel"><div class="wrap" id="panel"></div></main>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="../data.js"></script>
+<script src="poster.js"></script>
 <script>
 (function () {
 'use strict';
@@ -254,10 +275,11 @@ function tampil() {
   }
   else if (TAB === 'agenda') {
     var now = hariIni(), A = S.agenda || [], dt = A.filter(function (a) { return a.tanggal >= now; }), lw = A.filter(function (a) { return a.tanggal < now; }).reverse();
-    var row = function (a) { return '<div class="dd"><span class="th" style="font-size:13px;text-align:center;line-height:1.1">' + esc(tg(a.tanggal).split(' ').slice(0, 2).join('\n')) + '</span><div class="tx"><b>' + esc(a.judul) + '</b><small>' + tg(a.tanggal) + (a.jam ? ' · ' + esc(a.jam) : '') + (a.tempat ? ' · ' + esc(a.tempat) : '') + '</small></div><div class="ak"><button type="button" data-ubah="AGENDA" data-id="' + a.id + '">Ubah</button><button type="button" class="h" data-hapus="AGENDA" data-id="' + a.id + '">Hapus</button></div></div>'; };
+    var row = function (a) { return '<div class="dd">' + (a.foto ? '<img class="th" src="' + esc(gambar(a.foto, 160)) + '" alt="">' : '<span class="th" style="font-size:13px;text-align:center;line-height:1.1">' + esc(tg(a.tanggal).split(' ').slice(0, 2).join('\n')) + '</span>') + '<div class="tx"><b>' + esc(a.judul) + '</b><small>' + tg(a.tanggal) + (a.jam ? ' · ' + esc(a.jam) : '') + (a.penceramah ? ' · ' + esc(a.penceramah) : '') + (a.tempat ? ' · ' + esc(a.tempat) : '') + '</small></div><div class="ak"><button type="button" data-ubah="AGENDA" data-id="' + a.id + '">Ubah</button><button type="button" class="h" data-hapus="AGENDA" data-id="' + a.id + '">Hapus</button></div></div>'; };
     P.innerHTML = '<section class="kartu"><h2>Agenda Mendatang <button class="btn btn-1 kecil" type="button" data-baru="AGENDA">+ Tambah Agenda</button></h2><div class="daftar-data">' + (dt.length ? dt.map(row).join('') : '<p class="kosong-k">Belum ada agenda mendatang.</p>') + '</div></section>' +
       (lw.length ? '<section class="kartu"><h2>Agenda yang Sudah Lewat</h2><p class="kosong-k" style="padding-top:0">Tidak tampil di website. Boleh dihapus.</p><div class="daftar-data">' + lw.map(row).join('') + '</div></section>' : '');
   }
+  else if (TAB === 'poster') { tampilPoster(P, K); }
   else if (TAB === 'dana') {
     var D = S.dana || [], mulai = K.danaMulai || '', selesai = K.danaSelesai || '';
     var per = D.filter(function (x) { return (!mulai || x.tanggal >= mulai) && (!selesai || x.tanggal <= selesai); });
@@ -316,7 +338,9 @@ var FORM = {
   AGENDA: { judul: 'Agenda', f: [
     { k: 'judul', l: 'Nama agenda', w: 1 }, { k: 'tanggal', l: 'Tanggal', t: 'date', w: 1 }, { k: 'jam', l: 'Jam', ph: 'mis. 08.00 – 11.00 WIB' },
     { k: 'kategori', l: 'Kategori', ph: 'mis. Puja Bakti, Sosial, Meditasi' }, { k: 'tempat', l: 'Tempat' },
-    { k: 'keterangan', l: 'Deskripsi', t: 'area', rows: 4, h: 'Tampil di website dan di gambar "Bagikan Agenda".' } ] },
+    { k: 'keterangan', l: 'Deskripsi', t: 'area', rows: 4, h: 'Tampil di website dan di gambar "Bagikan Agenda".' },
+    { k: 'penceramah', l: 'Nama penceramah (opsional)', ph: 'mis. Bhikkhu ...' },
+    { k: 'foto', l: 'Foto penceramah (opsional)', t: 'file', acc: 'image/jpeg,image/png,image/webp', maks: 800, h: 'Bila ada, foto ikut tampil di website dan di gambar bagikan.' } ] },
   DANA: { judul: 'Dana', f: [] },
   LAMPIRAN: { judul: 'Lampiran Pertanggungjawaban', f: [
     { k: 'judul', l: 'Judul dokumen', w: 1, ph: 'mis. Nota pembelian perlengkapan puja' }, { k: 'tanggal', l: 'Tanggal', t: 'date', w: 1 },
@@ -406,6 +430,83 @@ document.addEventListener('click', function (e) {
     if (!confirm('Hapus "' + nm + '"?' + (tab === 'LAMPIRAN' || x && (x.foto || x.sampul) ? '\nBerkas terkait juga ikut dihapus.' : '') + '\nTindakan ini tidak dapat dibatalkan.')) return;
     kirim('hapus', { tabel: tab, id: x.id }, 'Terhapus.');
   }
+});
+
+
+/* ---------- cetak poster ---------- */
+var PS = { jenis: 'kebaktian', rasio: '9:16', data: {}, logo: null };
+var FPOSTER = {
+  kebaktian: [['judul', 'Judul', 'text', 'Kebaktian Umum'], ['tema', 'Tema', 'text'], ['tanggal', 'Hari & tanggal', 'date'], ['jam', 'Jam', 'text', '', 'mis. 08.00 – 10.00 WIB'], ['penceramah', 'Nama penceramah', 'text'], ['tempat', 'Tempat (opsional)', 'text', '', 'Bila kosong: nama cetiya'], ['foto', 'Foto penceramah', 'file']],
+  duka: [['foto', 'Foto mendiang', 'file'], ['tanpaFoto', 'Tanpa foto (nama mendiang diperbesar)', 'cek'], ['nama', 'Nama mendiang', 'text'], ['keterangan', 'Keterangan', 'area', '', 'mis. Ibu dari Bapak ...']],
+  donor: [['tanggal', 'Tanggal pelaksanaan', 'date'], ['jam', 'Jam pelaksanaan', 'text', '', 'mis. 08.00 – 12.00 WIB'], ['tempat', 'Tempat pelaksanaan', 'text']],
+  bazar: [['tanggal', 'Tanggal', 'date']],
+  smb: [['judul', 'Judul kegiatan', 'text'], ['tema', 'Tema', 'text'], ['tanggal', 'Hari & tanggal', 'date'], ['jam', 'Jam', 'text'], ['penceramah', 'Nama pembicara', 'text'], ['tempat', 'Tempat (opsional)', 'text', '', 'Bila kosong: nama cetiya'], ['foto', 'Foto pembicara', 'file']],
+};
+var IKON_P = { kebaktian: '🙏', duka: '🕯️', donor: '🩸', bazar: '🎪', smb: '🌈' };
+function asetPoster(K) {
+  var wa = String(K.whatsapp || '').replace(/^62/, '0');
+  return { logo: PS.logo, nama: K.nama || 'Cetiya Cagadhamma', slogan: K.slogan || '', ig: K.instagram || '', wa: wa, web: location.host + location.pathname.replace(/\/admin\/.*$/, '').replace(/\/$/, '') };
+}
+function tampilPoster(P, K) {
+  var d = PS.data[PS.jenis] = PS.data[PS.jenis] || {};
+  FPOSTER[PS.jenis].forEach(function (f) { if (d[f[0]] == null && f[3]) d[f[0]] = f[3]; });
+  var form = FPOSTER[PS.jenis].map(function (f) {
+    var k = f[0], id = 'p_' + k;
+    if (f[2] === 'file') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="file" accept="image/jpeg,image/png,image/webp">' + (d[k] ? '<div class="pv"><img src="' + d[k].src + '" alt=""><label><input type="checkbox" id="p_hapusFoto"> Hapus foto</label></div>' : '') + '</div>';
+    if (f[2] === 'cek') return '<label class="cek"><input type="checkbox" id="' + id + '"' + (d[k] ? ' checked' : '') + '> ' + f[1] + '</label>';
+    if (f[2] === 'area') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><textarea id="' + id + '" rows="3" placeholder="' + esc(f[4] || '') + '">' + esc(d[k] || '') + '</textarea></div>';
+    return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="' + f[2] + '" value="' + esc(d[k] || '') + '" placeholder="' + esc(f[4] || '') + '"></div>';
+  }).join('');
+  if (PS.jenis === 'bazar') form += '<p class="kosong-k" style="padding-top:0">Catatan tetap di poster: "Wajib membawa alat makan (botol, kotak makan, dan sendok), serta Absensi untuk penukaran kupon".</p>';
+  P.innerHTML = '<div class="ps"><div>' +
+    '<section class="kartu"><h2>Pilih Poster</h2><div class="jenis">' + Object.keys(Poster.JENIS).map(function (j) { return '<button type="button" data-pj="' + j + '" class="' + (PS.jenis === j ? 'on' : '') + '"><span>' + IKON_P[j] + '</span>' + Poster.JENIS[j].nama + '</button>'; }).join('') + '</div>' +
+    '<div class="rasio">' + [['9:16', 'Story / Status 9:16'], ['3:4', 'Feed 3:4']].map(function (r) { return '<button type="button" data-pr="' + r[0] + '" class="' + (PS.rasio === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+    '<div id="pForm">' + form + '</div></section>' +
+    '<section class="kartu cap"><h2>Caption <button type="button" class="btn btn-2 kecil" id="pSalin">Salin Caption</button></h2><textarea id="pCap"></textarea><small class="kosong-k">Caption dibuat otomatis dari isian, boleh diubah sebelum disalin.</small></section>' +
+    '</div><aside class="pratinjau"><div class="bingkai"><img id="pImg" alt="Pratinjau poster"></div><div class="tombol"><button type="button" class="btn btn-1" id="pUnduh">Unduh Poster</button><button type="button" class="btn btn-2 hidden" id="pBagi">Bagikan</button></div></aside></div>';
+  gambarPoster(true);
+}
+function bacaPosterForm() {
+  var d = PS.data[PS.jenis];
+  FPOSTER[PS.jenis].forEach(function (f) {
+    var el = document.getElementById('p_' + f[0]); if (!el || f[2] === 'file') return;
+    d[f[0]] = f[2] === 'cek' ? el.checked : el.value;
+  });
+  var hf = document.getElementById('p_hapusFoto'); if (hf && hf.checked) { delete d.foto; tampil(); }
+}
+var tPoster;
+function gambarPoster(capBaru) {
+  clearTimeout(tPoster);
+  tPoster = setTimeout(function () {
+    var muatLogo = PS.logo ? Promise.resolve() : new Promise(function (r) { var i = new Image(); i.onload = function () { PS.logo = i; r(); }; i.onerror = r; i.src = '../logo-cetiya-icon.png'; });
+    var huruf = document.fonts ? Promise.race([Promise.all(['700 40px "Cinzel"', '700 60px "Lora"', 'italic 500 40px "Lora"', '800 40px "Plus Jakarta Sans"', '500 30px "Plus Jakarta Sans"'].map(function (f) { return document.fonts.load(f); })), new Promise(function (r) { setTimeout(r, 2500); })]) : null;
+    Promise.all([muatLogo, huruf]).then(function () {
+      var A = asetPoster(S.konten || {}), d = PS.data[PS.jenis], img = $('#pImg'); if (!img) return;
+      var cv = Poster.render(PS.jenis, d, PS.rasio, A);
+      PS.cv = cv; img.src = cv.toDataURL('image/jpeg', 0.9);
+      if (capBaru || !PS.capUbah) { $('#pCap').value = Poster.caption(PS.jenis, d, A); PS.capUbah = false; }
+      cv.toBlob(function (b) { PS.blob = b; var f = new File([b], namaPoster(), { type: 'image/png' }); $('#pBagi').classList.toggle('hidden', !(navigator.canShare && navigator.canShare({ files: [f] }))); }, 'image/png');
+    });
+  }, 200);
+}
+function namaPoster() { var d = PS.data[PS.jenis] || {}; return 'poster-' + PS.jenis + '-' + (d.tanggal || d.nama || 'cetiya').toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30) + '-' + PS.rasio.replace(':', 'x') + '.png'; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-pj]'); if (b) { bacaPosterForm(); PS.jenis = b.getAttribute('data-pj'); PS.capUbah = false; tampil(); return; }
+  b = e.target.closest('[data-pr]'); if (b) { PS.rasio = b.getAttribute('data-pr'); document.querySelectorAll('[data-pr]').forEach(function (x) { x.classList.toggle('on', x === b); }); gambarPoster(false); return; }
+  if (e.target.closest('#pUnduh') && PS.blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(PS.blob); a.download = namaPoster(); document.body.appendChild(a); a.click(); a.remove(); toast('Poster diunduh.'); return; }
+  if (e.target.closest('#pBagi') && PS.blob) { navigator.share({ files: [new File([PS.blob], namaPoster(), { type: 'image/png' })], text: $('#pCap').value }).catch(function () { }); return; }
+  if (e.target.closest('#pSalin')) { var t = $('#pCap'); (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { toast('Caption disalin.'); }, function () { t.select(); document.execCommand('copy'); toast('Caption disalin.'); }); }
+});
+document.addEventListener('input', function (e) {
+  if (e.target.id === 'pCap') { PS.capUbah = true; return; }
+  if (e.target.closest && e.target.closest('#pForm') && e.target.type !== 'file') { bacaPosterForm(); gambarPoster(false); }
+});
+document.addEventListener('change', function (e) {
+  if (e.target.id === 'p_hapusFoto' || e.target.id === 'p_tanpaFoto') { bacaPosterForm(); gambarPoster(false); return; }
+  if (!e.target.id || e.target.id !== 'p_foto') return;
+  var file = e.target.files[0]; if (!file) return;
+  if (!/^image\//.test(file.type)) { toast('Pilih berkas gambar (JPG/PNG).', true); return; }
+  var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () { bacaPosterForm(); PS.data[PS.jenis].foto = im; tampil(); }; im.src = rd.result; }; rd.readAsDataURL(file);
 });
 
 /* ---------- mulai ---------- */
