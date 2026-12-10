@@ -8,6 +8,7 @@ window.CETIYA = {
   /* ---------- Identitas & kontak ---------- */
   nama: 'Cetiya Cagadhamma',
   slogan: 'A Home For Learning And Practicing Dhamma',
+  watermark: 'Website Masih Dalam Proses Pengembangan',   // kosongkan ('') bila website sudah resmi
   alamat: '[Alamat lengkap cetiya, Kelurahan, Kecamatan, Kota/Kabupaten]',
   linkMaps: '',                       // tempel link Google Maps, kosongkan bila belum ada
   whatsapp: '',                       // format 628xxxxxxxxxx, kosongkan bila belum ada

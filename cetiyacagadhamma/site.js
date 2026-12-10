@@ -25,7 +25,7 @@
   function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IK[k] || '') + '</svg>'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // teks dalam [ ... ] ditandai sebagai contoh yang perlu diganti
-  function t(s) { return esc(s).replace(/\[([^\]]*)\]/g, '<span class="placeholder">$1</span>'); }
+  function t(s) { return esc(s).replace(/\[([^\]]*)\]/g, '$1'); }
   function rp(n) { return 'Rp ' + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function $(s) { return document.querySelector(s); }
   var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -50,6 +50,17 @@
   var foot = document.createElement('footer'); foot.className = 'kaki';
   foot.innerHTML = '<div class="wrap"><span>© ' + new Date().getFullYear() + ' ' + esc(D.nama) + ' · Sabbe sattā bhavantu sukhitattā</span><span class="sos">' + sos.join('') + '<a href="https://cirrusworks.my.id/" target="_blank" rel="noopener">Dibuat oleh Cirrus Works</a></span></div>';
   document.body.appendChild(foot);
+
+  /* ---------- watermark diagonal berulang ---------- */
+  if (D.watermark) {
+    var w = 920, h = 240, tx = esc(D.watermark);
+    var tt = function (x, y) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="1.5" fill="#8E3200">' + tx + '</text>'; };
+    var sv = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' + tt(w / 2, h / 4) + tt(0, h * 3 / 4) + tt(w, h * 3 / 4) + '</svg>';
+    var wm = document.createElement('div'); wm.className = 'wm'; wm.setAttribute('aria-hidden', 'true');
+    var lap = document.createElement('i');
+    lap.style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv) + '")';
+    wm.appendChild(lap); document.body.appendChild(wm);
+  }
 
   /* ---------- isi tiap halaman ---------- */
   var isi = $('#isi'); if (!isi) return;
