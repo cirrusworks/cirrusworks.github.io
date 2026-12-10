@@ -354,11 +354,11 @@ var INFO = {
 // logo: file di repo ini, atau alamat gambar lengkap. bulat: true untuk logo persegi/ikon.
 var PRODUK = [
   { nama: 'STNK Alert', ket: 'Aplikasi Android pengingat bayar pajak kendaraan tahunan dan 5 tahunan. Alarm otomatis, tanpa internet.',
-    logo: 'https://cirrusprinting.store/STNK-Alert/logo-stnk.png', bulat: true, status: 'new', url: 'https://cirrusprinting.store/STNK-Alert/', tombol: 'Lihat Aplikasi' },
+    logo: '/STNK-Alert/logo-stnk.png', bulat: true, status: 'new', url: '/STNK-Alert/', tombol: 'Lihat Aplikasi' },
   { nama: 'Hitung Kathina', ket: 'Sistem pencatatan penjualan paket, donasi, dan pembagian dana Kathina yang terhubung ke Google Sheets.',
-    logo: '/logo-kathina.png', status: 'live', url: 'https://cirrusprinting.store/kathina/', tombol: 'Buka Halaman' },
+    logo: '/logo-kathina.png', status: 'live', url: '/kathina/', tombol: 'Buka Halaman' },
   { nama: 'Cirrus Sport', ket: 'Platform informasi dan kegiatan olahraga dari Cirrus. Saat ini sedang dalam pengembangan.',
-    logo: '/logo-sport.png', status: 'dev', url: 'https://cirrusprinting.store/Cirrus-Sport/', tombol: 'Lihat Halaman' },
+    logo: '/logo-sport.png', status: 'dev', url: '/Cirrus-Sport/', tombol: 'Lihat Halaman' },
   { nama: 'Cirrus Digital Printing', ket: 'Website percetakan dengan order online, lacak pesanan, pembayaran, dan sistem admin keuangan.',
     logo: 'https://cirrusprinting.store/logo.png', status: 'live', url: 'https://cirrusprinting.store/', tombol: 'Kunjungi Website' }
 ];
@@ -370,13 +370,13 @@ var PANAH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 document.getElementById('listProduk').innerHTML = PRODUK.map(function (p) {
   var lb = LABEL[p.status] || LABEL.live;
-  return '<a class="prd muncul" href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+  return '<a class="prd muncul" href="' + esc(p.url) + '"' + (/^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : '') + '>' +
     '<div class="lg' + (p.bulat ? ' sq' : '') + '"><img src="' + esc(p.logo) + '" alt="' + esc(p.nama) + '"></div>' +
     '<div class="bd"><div class="row"><h3>' + esc(p.nama) + '</h3><span class="badge ' + lb[1] + '">' + lb[0] + '</span></div>' +
     '<p>' + esc(p.ket) + '</p><span class="go">' + esc(p.tombol || 'Lihat') + PANAH + '</span></div></a>';
 }).join('');
 document.getElementById('ftProduk').innerHTML = PRODUK.map(function (p) {
-  return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.nama) + '</a>';
+  return '<a href="' + esc(p.url) + '"' + (/^https?:/.test(p.url) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.nama) + '</a>';
 }).join('');
 
 // tautan WhatsApp & Instagram
