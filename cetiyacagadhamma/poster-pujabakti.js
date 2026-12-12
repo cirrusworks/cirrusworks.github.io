@@ -105,30 +105,7 @@
       T.b.forEach(function (b, i) { c.fillText(b, L, y + off + T.s * 0.9 + i * lh); });
       temaH = off + T.b.length * lh;
     }
-    var nmH = 0;
-    if (foto) {
-      var fcy = midTop + fr;
-      c.save(); c.shadowColor = 'rgba(27,75,110,.30)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(fx, fcy, fr + 10, 0, 7); c.fill(); c.restore();
-      c.save(); c.beginPath(); c.arc(fx, fcy, fr, 0, 7); c.clip(); cover(c, foto, fx - fr, fcy - fr, fr * 2, fr * 2); c.restore();
-      if (d.penceramah) {
-        var P = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, fr * 2 + 60, 2, tall ? 44 : (pendek ? 34 : 38), 22);
-        c.save(); c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 16; c.fillStyle = PJ.zaitun; c.font = '800 ' + P.s + 'px ' + SANS; c.textAlign = 'center';
-        for (var rep = 0; rep < 2; rep++) P.b.forEach(function (b, i) { c.fillText(b, fx, fcy + fr + 22 + P.s + i * P.s * 1.15); });
-        c.restore();
-        nmH = 22 + P.b.length * P.s * 1.15 + 10;
-      }
-      y = midTop + Math.max(temaH, fr * 2 + nmH);
-    } else {
-      y = midTop + temaH;
-      if (d.penceramah) {
-        var o2 = temaH ? 40 : 0;
-        c.fillStyle = PJ.biru; c.font = '700 ' + (tall ? 26 : 22) + 'px ' + SANS; spasi(c, 3); c.fillText('BERSAMA', L, y + o2 + 22); spasi(c, 0);
-        var P2 = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, W - L * 2, 2, tall ? 52 : 44, 26);
-        c.fillStyle = PJ.zaitun; c.font = '800 ' + P2.s + 'px ' + SANS; P2.b.forEach(function (b, i) { c.fillText(b, L, y + o2 + 34 + P2.s + i * P2.s * 1.12); });
-        y += o2 + 34 + P2.b.length * P2.s * 1.12;
-      }
-    }
-    // kartu info
+    // ukuran kartu info dihitung dulu, supaya sinopsis tahu sisa ruang
     var tempat = nilai(d, 'tempat');
     var baris = [
       ['tgl', 'HARI & TANGGAL', tglPanjang(d.tanggal) || '[Pilih tanggal]', ''],
@@ -143,7 +120,61 @@
     var tinggi = function (r) { return Math.max(ir * 2, lz + 8 + vz * 1.15 + (r[3] ? sz * 1.25 : 0)); };
     var rowH = sel.map(function (row) { return Math.max.apply(null, row.map(function (i) { return tinggi(baris[i]); })); });
     var gapR = tall ? 26 : (pendek ? 14 : 18), cardH = pad * 2 + rowH.reduce(function (a, b) { return a + b; }, 0) + gapR * (sel.length - 1);
-    var cardT = Math.max(y + (tall ? 50 : 26), cardB - cardH);
+    var cardIdeal = cardB - cardH, batasIsi = cardIdeal - (tall ? 44 : 24);
+
+    // foto + nama (kanan)
+    var nmH = 0, fotoBawah = midTop;
+    if (foto) {
+      var fcy = midTop + fr;
+      c.save(); c.shadowColor = 'rgba(27,75,110,.30)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(fx, fcy, fr + 10, 0, 7); c.fill(); c.restore();
+      c.save(); c.beginPath(); c.arc(fx, fcy, fr, 0, 7); c.clip(); cover(c, foto, fx - fr, fcy - fr, fr * 2, fr * 2); c.restore();
+      if (d.penceramah) {
+        var P = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, fr * 2 + 60, 2, tall ? 44 : (pendek ? 34 : 38), 22);
+        c.save(); c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 16; c.fillStyle = PJ.zaitun; c.font = '800 ' + P.s + 'px ' + SANS; c.textAlign = 'center';
+        for (var rep = 0; rep < 2; rep++) P.b.forEach(function (b, i) { c.fillText(b, fx, fcy + fr + 22 + P.s + i * P.s * 1.15); });
+        c.restore();
+        nmH = 22 + P.b.length * P.s * 1.15 + 10;
+      }
+      fotoBawah = midTop + fr * 2 + nmH;
+    }
+    // blok "BERSAMA" (tanpa foto) disiapkan dulu agar sinopsis menyisakan tempat untuknya
+    var P2 = null, bersamaH = 0;
+    if (!foto && d.penceramah) {
+      P2 = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, W - L * 2, 2, tall ? 52 : 44, 26);
+      bersamaH = 34 + 34 + P2.b.length * P2.s * 1.12;
+    }
+    // sinopsis: mengalir di kolom kiri (samping foto), lalu melebar penuh di bawah foto
+    var yTeks = midTop + temaH;
+    if (d.sinopsis) {
+      var ys = yTeks + (temaH ? (tall ? 30 : 20) : 0), yMaks = batasIsi - bersamaH, wS = kolKiri, wL = W - L * 2;
+      var alir = function (s) {
+        c.font = '500 ' + s + 'px ' + SANS; var lh = s * 1.42, out = [], yy = ys;
+        String(d.sinopsis).split('\n').forEach(function (par, pi) {
+          var kata = par.split(/\s+/).filter(Boolean), kini = '';
+          var lebar = function () { return (foto && yy < fotoBawah) ? wS : wL; };
+          kata.forEach(function (w) { var u = kini ? kini + ' ' + w : w; if (c.measureText(u).width <= lebar() || !kini) kini = u; else { out.push([kini, yy]); yy += lh; kini = w; } });
+          if (kini) { out.push([kini, yy]); yy += lh; }
+          if (pi >= 0) yy += s * 0.35;
+        });
+        return { s: s, lh: lh, b: out, akhir: yy };
+      };
+      var bs = tall ? 34 : (pendek ? 28 : 30), ks = tall ? 27 : (pendek ? 23 : 24), A1 = null;
+      for (var s1 = bs; s1 >= ks; s1 -= 1) { A1 = alir(s1); if (A1.akhir <= yMaks) break; }
+      // tetap kepanjangan di ukuran terkecil: potong dengan elipsis
+      var tampil = A1.b.filter(function (r) { return r[1] + A1.s <= yMaks; });
+      if (tampil.length < A1.b.length && tampil.length) { var t0 = tampil[tampil.length - 1]; c.font = '500 ' + A1.s + 'px ' + SANS; var tx0 = t0[0] + '…'; var wmax = (foto && t0[1] < fotoBawah) ? wS : wL; while (tx0.length > 1 && c.measureText(tx0).width > wmax) tx0 = tx0.replace(/\s*\S+…$/, '…'); t0[0] = tx0; }
+      c.fillStyle = PJ.tinta; c.font = '500 ' + A1.s + 'px ' + SANS;
+      tampil.forEach(function (r) { c.fillText(r[0], L, r[1] + A1.s * 0.95); });
+      if (tampil.length) yTeks = tampil[tampil.length - 1][1] + A1.lh;
+    }
+    if (P2) {
+      var o2 = (temaH || d.sinopsis) ? 34 : 0;
+      c.fillStyle = PJ.biru; c.font = '700 ' + (tall ? 26 : 22) + 'px ' + SANS; spasi(c, 3); c.fillText('BERSAMA', L, yTeks + o2 + 22); spasi(c, 0);
+      c.fillStyle = PJ.zaitun; c.font = '800 ' + P2.s + 'px ' + SANS; P2.b.forEach(function (b, i) { c.fillText(b, L, yTeks + o2 + 34 + P2.s + i * P2.s * 1.12); });
+      yTeks += o2 + 34 + P2.b.length * P2.s * 1.12;
+    }
+    y = Math.max(yTeks, fotoBawah);
+    var cardT = Math.max(y + (tall ? 50 : 26), cardIdeal);
     c.save(); c.fillStyle = 'rgba(255,255,255,.86)'; c.shadowColor = 'rgba(27,75,110,.16)'; c.shadowBlur = 30; c.shadowOffsetY = 8; rr(c, L - 10, cardT, W - L * 2 + 20, cardH, 30); c.fill(); c.restore();
     var ry = cardT + pad, cw = W - L * 2 - pad * 2 + 20;
     sel.forEach(function (row, ri) {
@@ -178,6 +209,7 @@
     if (d.penceramah) s.push('🎙️ Bersama: ' + d.penceramah);
     s.push('📍 ' + tempat + (d.patokan ? ' (' + d.patokan + ')' : ''));
     if (d.tema && d.temaKecil) s.push('', d.tema);
+    if (d.sinopsis) s.push('', String(d.sinopsis).trim());
     s.push('', 'Ajak keluarga dan sahabat untuk bersama-sama mendengarkan Dhamma dan menanam kebajikan.', '');
     s.push('📞 Informasi: ' + nilai(d, 'kontak') + ' (' + nilai(d, 'kontakNama') + ')');
     s.push('🪷 Berdana melalui ' + nilai(d, 'rekening') + ' a.n ' + nilai(d, 'rekNama'));

@@ -127,7 +127,7 @@
     return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = B + 'poster-pujabakti.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   }
   function dataPosterAgenda(k) {
-    return { judul: polos(k.judul), tema: k.keterangan ? polos(k.keterangan) : '', labelTema: '', temaKecil: true, tanggal: k.tanggal, jam: k.jam, tempat: k.tempat, penceramah: k.penceramah };
+    return { judul: polos(k.judul), sinopsis: k.keterangan ? polos(k.keterangan) : '', tanggal: k.tanggal, jam: k.jam, tempat: k.tempat, penceramah: k.penceramah };
   }
   function gambarAgenda(k, lengkap) {
     var W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
