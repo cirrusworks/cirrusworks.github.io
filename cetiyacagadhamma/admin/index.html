@@ -150,7 +150,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="../data.js"></script>
-<script src="../poster-pujabakti.js"></script>
+<script src="../poster-pujabakti.js?v=4"></script>
 <script>
 /* =================================================================
    Cetak Poster — Cetiya Cagadhamma
@@ -184,9 +184,15 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
   }
   function tulis(c, baris, x, y, lh, align) { c.textAlign = align || 'center'; baris.forEach(function (b, i) { c.fillText(b, x, y + i * lh); }); c.textAlign = 'left'; }
   function spasi(c, px) { if ('letterSpacing' in c) c.letterSpacing = px + 'px'; }
+  // posisi foto bisa diatur dari admin: img._atur = { x: -1..1 (geser kanan +), y: -1..1 (geser bawah +), z: 1..3 (perbesar) }
+  function potongFoto(img, w, h, fy) {
+    var a = img._atur || {}, z = Math.max(1, +a.z || 1), ax = Math.max(-1, Math.min(1, +a.x || 0)), ay = Math.max(-1, Math.min(1, +a.y || 0));
+    var s = Math.max(w / img.width, h / img.height) * z, sw = w / s, sh = h / s;
+    var fx = 0.5 - ax * 0.5, fyy = ay >= 0 ? fy * (1 - ay) : fy + (1 - fy) * (-ay);
+    return [(img.width - sw) * fx, (img.height - sh) * fyy, sw, sh];
+  }
   function cover(c, img, x, y, w, h) {
-    var s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s;
-    c.drawImage(img, (img.width - sw) / 2, Math.max(0, (img.height - sh) / 2 - (img.height - sh) * 0.15), sw, sh, x, y, w, h);
+    var p = potongFoto(img, w, h, 0.35); c.drawImage(img, p[0], p[1], p[2], p[3], x, y, w, h);
   }
   function fotoBulat(c, img, cx, cy, r, cincin, tebal) {
     c.save(); c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
@@ -879,7 +885,10 @@ function tampilPoster(P, K) {
   FPOSTER[PS.jenis].forEach(function (f) { if (d[f[0]] == null && f[3]) d[f[0]] = f[3]; });
   var form = FPOSTER[PS.jenis].map(function (f) {
     var k = f[0], id = 'p_' + k;
-    if (f[2] === 'file') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="file" accept="image/jpeg,image/png,image/webp">' + (d[k] ? '<div class="pv"><img src="' + d[k].src + '" alt=""><label><input type="checkbox" id="p_hapusFoto"> Hapus foto</label></div>' : '') + '</div>';
+    if (f[2] === 'file') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="file" accept="image/jpeg,image/png,image/webp">' + (d[k] ? '<div class="pv"><img src="' + d[k].src + '" alt=""><label><input type="checkbox" id="p_hapusFoto"> Hapus foto</label></div>' +
+      '<div class="atur-foto" style="margin-top:10px;padding:12px 14px;border:1px solid rgba(142,50,0,.18);border-radius:14px;background:rgba(255,255,255,.6)"><b style="display:block;margin-bottom:6px">Atur posisi foto</b>' +
+      [['p_fz', 'Perbesar', 100, 300, Math.round((d.fotoZoom || 1) * 100)], ['p_fx', 'Geser kiri ↔ kanan', -100, 100, Math.round((d.fotoX || 0) * 100)], ['p_fy', 'Geser atas ↕ bawah', -100, 100, Math.round((d.fotoY || 0) * 100)]].map(function (r) { return '<label for="' + r[0] + '" style="display:block;font-size:13px;margin-top:6px">' + r[1] + '</label><input id="' + r[0] + '" type="range" min="' + r[2] + '" max="' + r[3] + '" value="' + r[4] + '" style="width:100%">'; }).join('') +
+      '<button type="button" class="btn btn-2 kecil" data-freset style="margin-top:8px">Kembalikan posisi awal</button><small style="display:block;margin-top:6px">Tips: perbesar dulu, lalu geser agar wajah pas di tengah.</small></div>' : '') + '</div>';
     if (f[2] === 'versi') return '<div class="fld"><label>' + f[1] + '</label><div class="rasio" style="margin-bottom:4px">' + [['1', 'Klasik'], ['2', 'Pita Navy'], ['3', 'Malam Teduh']].map(function (v) { return '<button type="button" data-pv="' + v[0] + '" class="' + (String(d.versi || '1') === v[0] ? 'on' : '') + '">' + v[0] + ' · ' + v[1] + '</button>'; }).join('') + '</div><small>Tanpa foto, nama dan teks otomatis diperbesar agar memenuhi poster.</small></div>';
     if (f[2] === 'judulpilih') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><div class="rasio" style="flex-wrap:wrap;margin-bottom:8px">' + PosterPuja.JUDUL.map(function (j) { return '<button type="button" data-pjudul="' + esc(j) + '" class="' + (d[k] === j ? 'on' : '') + '" style="flex:1 1 auto">' + esc(j) + '</button>'; }).join('') + '</div><input id="' + id + '" type="text" value="' + esc(d[k] || '') + '" placeholder="Atau ketik judul lain"></div>';
     if (f[2] === 'cek') return '<label class="cek"><input type="checkbox" id="' + id + '"' + (d[k] ? ' checked' : '') + '> ' + f[1] + '</label>';
@@ -901,6 +910,7 @@ function bacaPosterForm() {
     var el = document.getElementById('p_' + f[0]); if (!el || f[2] === 'file' || f[2] === 'versi') return;
     d[f[0]] = f[2] === 'cek' ? el.checked : el.value;
   });
+  var fz = document.getElementById('p_fz'); if (fz) { d.fotoZoom = (+fz.value || 100) / 100; d.fotoX = (+document.getElementById('p_fx').value || 0) / 100; d.fotoY = (+document.getElementById('p_fy').value || 0) / 100; }
   var hf = document.getElementById('p_hapusFoto'); if (hf && hf.checked) { delete d.foto; tampil(); }
 }
 var tPoster;
@@ -912,6 +922,7 @@ function gambarPoster(capBaru) {
     var huruf = document.fonts ? Promise.race([Promise.all(['700 40px "Cinzel"', '700 60px "Lora"', 'italic 500 40px "Lora"', '800 40px "Plus Jakarta Sans"', '500 30px "Plus Jakarta Sans"', '700 30px "Plus Jakarta Sans"', '800 40px "Cinzel"', 'italic 600 40px "Lora"', 'italic 700 40px "Lora"', '600 34px "Lora"', '500 26px "Roboto Condensed"'].map(function (f) { return document.fonts.load(f); })), new Promise(function (r) { setTimeout(r, 2500); })]) : null;
     Promise.all([muatLogo, huruf]).then(function () {
       var A = asetPoster(S.konten || {}), d = PS.data[PS.jenis], img = $('#pImg'); if (!img) return;
+      if (d.foto) d.foto._atur = { x: d.fotoX || 0, y: d.fotoY || 0, z: d.fotoZoom || 1 };
       var cv = Poster.render(PS.jenis, d, PS.rasio, A);
       PS.cv = cv; img.src = cv.toDataURL('image/jpeg', 0.9);
       if (capBaru || !PS.capUbah) { $('#pCap').value = Poster.caption(PS.jenis, d, A); PS.capUbah = false; }
@@ -923,6 +934,7 @@ function namaPoster() { var d = PS.data[PS.jenis] || {}; return 'poster-' + PS.j
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-pj]'); if (b) { bacaPosterForm(); PS.jenis = b.getAttribute('data-pj'); if (PS.jenis === 'donor') PS.rasio = '4:5'; PS.capUbah = false; tampil(); return; }
   b = e.target.closest('[data-pjudul]'); if (b) { var ij = document.getElementById('p_judul'); ij.value = b.getAttribute('data-pjudul'); document.querySelectorAll('[data-pjudul]').forEach(function (x) { x.classList.toggle('on', x === b); }); bacaPosterForm(); gambarPoster(false); return; }
+  b = e.target.closest('[data-freset]'); if (b) { var dd = PS.data[PS.jenis]; dd.fotoX = 0; dd.fotoY = 0; dd.fotoZoom = 1; ['p_fx', 'p_fy'].forEach(function (i) { document.getElementById(i).value = 0; }); document.getElementById('p_fz').value = 100; gambarPoster(false); return; }
   b = e.target.closest('[data-pv]'); if (b) { bacaPosterForm(); PS.data[PS.jenis].versi = b.getAttribute('data-pv'); document.querySelectorAll('[data-pv]').forEach(function (x) { x.classList.toggle('on', x === b); }); gambarPoster(false); return; }
   b = e.target.closest('[data-pr]'); if (b) { PS.rasio = b.getAttribute('data-pr'); document.querySelectorAll('[data-pr]').forEach(function (x) { x.classList.toggle('on', x === b); }); gambarPoster(false); return; }
   if (e.target.closest('#pUnduh') && PS.blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(PS.blob); a.download = namaPoster(); document.body.appendChild(a); a.click(); a.remove(); toast('Poster diunduh.'); return; }
@@ -939,7 +951,7 @@ document.addEventListener('change', function (e) {
   if (!e.target.id || e.target.id !== 'p_foto') return;
   var file = e.target.files[0]; if (!file) return;
   if (!/^image\//.test(file.type)) { toast('Pilih berkas gambar (JPG/PNG).', true); return; }
-  var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () { bacaPosterForm(); PS.data[PS.jenis].foto = im; tampil(); }; im.src = rd.result; }; rd.readAsDataURL(file);
+  var rd = new FileReader(); rd.onload = function () { var im = new Image(); im.onload = function () { bacaPosterForm(); var dd = PS.data[PS.jenis]; dd.foto = im; dd.fotoX = 0; dd.fotoY = 0; dd.fotoZoom = 1; tampil(); }; im.src = rd.result; }; rd.readAsDataURL(file);
 });
 
 /* ---------- mulai ---------- */

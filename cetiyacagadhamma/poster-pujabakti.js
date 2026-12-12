@@ -33,9 +33,15 @@
     c.font = font(kecil); return { s: kecil, b: potong(c, bungkus(c, t, maks), n, maks) };
   }
   function muat1(c, t, berat, besar, kecil, maks) { var s = besar; for (; s > kecil; s -= 0.5) { c.font = berat + ' ' + s + 'px ' + SANS; if (c.measureText(t).width <= maks) break; } c.font = berat + ' ' + s + 'px ' + SANS; }
+  // posisi foto bisa diatur dari admin: img._atur = { x: -1..1 (geser kanan +), y: -1..1 (geser bawah +), z: 1..3 (perbesar) }
+  function potongFoto(img, w, h, fy) {
+    var a = img._atur || {}, z = Math.max(1, +a.z || 1), ax = Math.max(-1, Math.min(1, +a.x || 0)), ay = Math.max(-1, Math.min(1, +a.y || 0));
+    var s = Math.max(w / img.width, h / img.height) * z, sw = w / s, sh = h / s;
+    var fx = 0.5 - ax * 0.5, fyy = ay >= 0 ? fy * (1 - ay) : fy + (1 - fy) * (-ay);
+    return [(img.width - sw) * fx, (img.height - sh) * fyy, sw, sh];
+  }
   function cover(c, img, x, y, w, h) {
-    var sc = Math.max(w / img.width, h / img.height), sw = w / sc, sh = h / sc;
-    c.drawImage(img, (img.width - sw) / 2, Math.max(0, (img.height - sh) * 0.3), sw, sh, x, y, w, h);
+    var p = potongFoto(img, w, h, 0.3); c.drawImage(img, p[0], p[1], p[2], p[3], x, y, w, h);
   }
   function ikon(c, jenis, cx, cy, r) {
     c.save(); c.fillStyle = PJ.biru; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
@@ -129,7 +135,7 @@
       c.save(); c.shadowColor = 'rgba(27,75,110,.30)'; c.shadowBlur = 40; c.shadowOffsetY = 14; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(fx, fcy, fr + 10, 0, 7); c.fill(); c.restore();
       c.save(); c.beginPath(); c.arc(fx, fcy, fr, 0, 7); c.clip(); cover(c, foto, fx - fr, fcy - fr, fr * 2, fr * 2); c.restore();
       if (d.penceramah) {
-        var P = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, fr * 2 + 60, 2, tall ? 44 : (pendek ? 34 : 38), 22);
+        var P = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, fr * 2 + 60, 2, tall ? 37 : (pendek ? 28 : 32), 20);
         c.save(); c.shadowColor = 'rgba(255,255,255,.95)'; c.shadowBlur = 16; c.fillStyle = PJ.zaitun; c.font = '800 ' + P.s + 'px ' + SANS; c.textAlign = 'center';
         for (var rep = 0; rep < 2; rep++) P.b.forEach(function (b, i) { c.fillText(b, fx, fcy + fr + 22 + P.s + i * P.s * 1.15); });
         c.restore();
@@ -140,7 +146,7 @@
     // blok "BERSAMA" (tanpa foto) disiapkan dulu agar sinopsis menyisakan tempat untuknya
     var P2 = null, bersamaH = 0;
     if (!foto && d.penceramah) {
-      P2 = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, W - L * 2, 2, tall ? 52 : 44, 26);
+      P2 = pas(c, d.penceramah, function (s) { return '800 ' + s + 'px ' + SANS; }, W - L * 2, 2, tall ? 44 : 38, 24);
       bersamaH = 34 + 34 + P2.b.length * P2.s * 1.12;
     }
     // sinopsis: mengalir di kolom kiri (samping foto), lalu melebar penuh di bawah foto

@@ -124,7 +124,7 @@
   // Gambar "Bagikan Agenda" memakai template Puja Bakti & Kegiatan yang sama dengan admin (poster-pujabakti.js)
   function muatSkripPoster() {
     if (window.PosterPuja) return Promise.resolve();
-    return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = B + 'poster-pujabakti.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+    return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = B + 'poster-pujabakti.js?v=4'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
   }
   function dataPosterAgenda(k) {
     return { judul: polos(k.judul), sinopsis: k.keterangan ? polos(k.keterangan) : '', tanggal: k.tanggal, jam: k.jam, tempat: k.tempat, penceramah: k.penceramah };
