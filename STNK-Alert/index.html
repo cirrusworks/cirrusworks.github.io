@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STNK Alert: Aplikasi Pengingat Bayar Pajak Kendaraan</title>
+<meta name="description" content="STNK Alert adalah aplikasi Android yang mengingatkan Anda membayar pajak kendaraan tepat waktu, baik pajak tahunan maupun pajak 5 tahunan. Dibuat oleh Cirrus Works.">
+<meta property="og:title" content="STNK Alert: Aplikasi Pengingat Bayar Pajak Kendaraan">
+<meta property="og:description" content="Alarm dan notifikasi otomatis menjelang jatuh tempo pajak kendaraan. Tanpa login, tanpa internet.">
+<meta property="og:image" content="https://cirrusworks.my.id/STNK-Alert/logo-stnk.png">
+<meta name="theme-color" content="#0b2a8f">
+<link rel="icon" type="image/png" href="/STNK-Alert/logo-stnk.png?v=2">
+<link rel="shortcut icon" href="/STNK-Alert/logo-stnk.png?v=2">
+<link rel="apple-touch-icon" href="/STNK-Alert/logo-stnk.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f6b; --blue:#1450e0; --blue2:#2f6bff; --sky:#e8efff; --gold:#f5b400; --gold2:#ffd84d;
+  --bg:#f3f5fb; --card:#fff; --ink:#121a33; --ink2:#47506b; --mute:#8790a8; --line:#e2e7f2;
+  --red:#d63a4a; --redbg:#fdecee; --orange:#e07a00; --orangebg:#fff3e0; --green:#14915f; --greenbg:#e5f6ee;
+  --r:16px; --sh:0 1px 2px rgba(18,26,51,.05),0 10px 30px rgba(18,26,51,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.brand img{width:40px;height:40px}
+.brand small{display:block;font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:-3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 16px;font-weight:700;text-decoration:none;white-space:nowrap;transition:.15s}
+.btn svg{width:17px;height:17px}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:#e0a400;color:#2a1d00;box-shadow:0 6px 18px rgba(245,180,0,.35)}
+.btn.gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--navy)}
+.btn.line:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.btn.off{background:#eef1f7;border-color:#e2e7f2;color:var(--mute);box-shadow:none;cursor:not-allowed;transform:none;filter:none}
+.top .btn{margin-left:auto}
+.home{font-size:13px;font-weight:700;color:var(--mute);text-decoration:none}
+.home:hover{color:var(--blue)}
+
+/* tab subpage */
+nav.tabs{background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;padding:12px 14px;font-weight:700;font-size:14px;color:var(--ink2);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav.tabs a:hover{color:var(--blue)}
+nav.tabs a.on{color:var(--blue);border-color:var(--blue)}
+
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#2f6bff 0,transparent 60%),linear-gradient(135deg,#071a5e 0%,#0b2a8f 55%,#1450e0 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:46px 18px 100px;position:relative;z-index:1}
+.hero h1{margin:0 0 12px;font-size:38px;line-height:1.15;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{margin:0 0 18px;color:#d7e2ff;font-size:16.5px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700}
+.chip svg{width:14px;height:14px;color:var(--gold2)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.cta .btn.line:hover{background:rgba(255,255,255,.1);color:#fff}
+.ver{font-size:12.5px;color:#b9c8f5;margin-top:10px}
+
+/* umum */
+main{padding:26px 0 40px}
+.page{display:none;animation:muncul .25s ease}
+.page.on{display:block}
+@keyframes muncul{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kepala{margin:6px 0 20px}
+.kepala .lbl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--sky);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.kepala h2{margin:0 0 6px;font-size:28px;letter-spacing:-.02em;line-height:1.2}
+.kepala p{margin:0;color:var(--ink2);max-width:720px}
+h3{font-size:19px;margin:28px 0 12px;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.ic.gold{background:#fff4d1;color:#b07d00}
+b,strong{font-weight:800}
+
+/* beranda */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:-58px;position:relative;z-index:2}
+.intro .card p{margin:0 0 10px;color:var(--ink2)}
+.intro .card p:last-child{margin:0}
+.intro h3{margin:0 0 8px}
+.menu-cepat{margin-top:14px}
+.mc{display:flex;gap:14px;align-items:flex-start;text-decoration:none;transition:.15s}
+.mc:hover{border-color:var(--blue);transform:translateY(-2px)}
+.mc h4{margin:0 0 3px;font-size:16px}
+.mc p{margin:0;font-size:13.5px;color:var(--ink2)}
+.mc .panah{margin-left:auto;color:var(--mute);align-self:center}
+.mc .panah svg{width:18px;height:18px}
+
+/* fitur */
+.fitur{display:flex;gap:14px;align-items:flex-start}
+.fitur h4{margin:0 0 4px;font-size:16px}
+.fitur p{margin:0;font-size:14.5px;color:var(--ink2)}
+.status{display:inline-flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.st{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px}
+.st.r{background:var(--redbg);color:var(--red)}.st.o{background:var(--orangebg);color:var(--orange)}.st.g{background:var(--greenbg);color:var(--green)}
+
+/* cara kerja */
+.siklus{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.langkah{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;position:relative}
+.langkah .no{width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:800;display:grid;place-items:center;margin:0 auto 8px}
+.langkah h4{margin:0 0 4px;font-size:15px}
+.langkah p{margin:0;font-size:13px;color:var(--ink2);line-height:1.5}
+.langkah.utama{border-color:var(--blue);background:#eef3ff}
+.langkah.utama .no{background:var(--blue);color:#fff}
+.langkah:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:10px;height:10px;border-top:2px solid #b8c3dc;border-right:2px solid #b8c3dc;transform:translateY(-50%) rotate(45deg)}
+.ulang{margin-top:12px;display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;font-weight:700;color:var(--blue);background:var(--sky);border-radius:12px;padding:10px 14px;text-align:center}
+.ulang svg{width:18px;height:18px;flex:none}
+.privasi li{margin-bottom:8px}
+.privasi ul{margin:12px 0 0;padding-left:20px;color:var(--ink2)}
+.catatan{display:flex;gap:12px;background:#fff8e6;border:1px solid #f3dc9b;border-radius:14px;padding:14px 16px;color:#5f4700;font-size:14.5px;margin-top:14px}
+.catatan svg{width:20px;height:20px;flex:none;color:#b07d00;margin-top:2px}
+
+/* tabel */
+.tabel{width:100%;border-collapse:collapse;font-size:14.5px}
+.tabel th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:800;padding:10px 14px;background:#f7f9fd;border-bottom:1px solid var(--line)}
+.tabel td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabel tr:last-child td{border-bottom:0}
+.tabel td:first-child{font-weight:700;width:38%}
+.tbl-box{padding:0;overflow:hidden}
+
+/* instal */
+.unduh{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#0b2a8f,#1450e0);color:#fff;border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.unduh img{width:74px;height:74px;flex:none}
+.unduh h4{margin:0 0 2px;font-size:18px}
+.unduh p{margin:0;color:#cfdcff;font-size:13.5px}
+.unduh>.btn{margin-left:auto}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink2)}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:14px}
+.steps li b{color:var(--ink)}
+
+/* pengaturan hp */
+.merek{display:flex;gap:14px;align-items:flex-start}
+.merek .nm{font-weight:800;font-size:16px;margin:0 0 6px}
+.merek ol{margin:0;padding-left:18px;color:var(--ink2);font-size:14.5px}
+.merek .ic{font-weight:800;font-size:15px}
+
+/* faq */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:800;display:flex;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:.2s;flex:none}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details[open]{border-color:#c9d6f7}
+.faq .isi{padding:0 18px 16px 18px;color:var(--ink2)}
+.tentang{display:flex;gap:18px;align-items:center;margin-top:22px}
+.tentang img{height:56px;width:auto;flex:none}
+.tentang p{margin:0;color:var(--ink2)}
+
+/* navigasi bawah */
+.lanjut{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.lanjut a{text-decoration:none}
+.lanjut .k{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.lanjut .n{font-weight:800;color:var(--blue)}
+.lanjut .nx{text-align:right;margin-left:auto}
+
+/* footer */
+footer{background:#0b1430;color:#c3cbe2;padding:30px 0 26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.made{display:flex;align-items:center;gap:12px;text-decoration:none}
+.made .lb{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a94b6;font-weight:700}
+.made .nm{display:block;color:#fff;font-weight:800;font-size:16px}
+.made .lg{background:#fff;border-radius:10px;padding:6px 10px;display:grid;place-items:center}
+.made img{height:34px;width:auto;display:block}
+footer small{font-size:12.5px;color:#8a94b6}
+
+@media(max-width:860px){
+  .siklus{grid-template-columns:1fr}
+  .langkah{display:grid;grid-template-columns:auto 1fr;gap:0 12px;text-align:left;align-items:center}
+  .langkah .no{margin:0;grid-row:span 2}
+  .langkah:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-11px;transform:rotate(135deg)}
+}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding:30px 18px 96px}
+  .hero h1{font-size:28px}
+  .hero p{margin-left:auto;margin-right:auto;font-size:15.5px}
+  .chips,.cta{justify-content:center}
+  .intro,.g2,.g3{grid-template-columns:1fr}
+  .kepala h2{font-size:23px}
+  .unduh{flex-wrap:wrap;text-align:left}
+  .unduh .btn{margin-left:0;width:100%}
+  .tabel td:first-child{width:42%}
+  .top .home{display:none}
+  .tentang{flex-direction:column;align-items:flex-start;gap:12px}.tentang img{height:44px}
+}
+@media(max-width:420px){
+  .brand{font-size:15.5px}.brand img{width:34px;height:34px}
+  .top .btn{padding:7px 10px;font-size:12.5px}
+  .tabel{font-size:13.5px}.tabel td,.tabel th{padding:9px 10px}
+}
+/* slider preview UI */
+.hp{justify-self:center;position:relative;width:250px;padding:10px;border-radius:38px;background:linear-gradient(160deg,#2b3a6e,#0c1433);box-shadow:0 0 0 2px rgba(255,255,255,.12),0 24px 50px rgba(0,0,0,.4)}
+.layar{position:relative;aspect-ratio:9/19.5;border-radius:29px;overflow:hidden;background:#0d1a4d;cursor:zoom-in}
+.layar img,.layar .kosong{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.layar .on{opacity:1}
+.layar>*{pointer-events:none}.layar>.on{pointer-events:auto;z-index:1}
+.layar .kosong{display:grid;place-items:center;text-align:center;color:#9fb3ee;font-weight:700;font-size:14px;background:linear-gradient(160deg,#122a7a,#0a1a55);padding:20px}
+.geser{position:absolute;top:45%;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.geser svg{width:16px;height:16px}
+.geser.kiri{left:-16px}.geser.kanan{right:-16px}
+.titik{position:absolute;left:0;right:0;bottom:-26px;display:flex;justify-content:center;gap:7px}
+.titik button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.4);transition:.3s}
+.titik button.on{width:22px;background:var(--gold2)}
+.petunjuk{position:absolute;left:0;right:0;bottom:-50px;text-align:center;font-size:12px;color:#b9c8f5;font-weight:600}
+
+.vslide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;background:#0a1440;pointer-events:none}
+.vslide.on{opacity:1;pointer-events:auto}
+.vslide video{width:100%;height:100%;object-fit:cover;display:block;background:#0a1440}
+.vslide.main video{object-fit:contain}
+.putar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:none;color:#fff;font-weight:800;font-size:14.5px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.putar .pic{width:64px;height:64px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1d00;display:grid;place-items:center;box-shadow:0 0 0 7px rgba(255,216,77,.28),0 10px 24px rgba(0,0,0,.35);transition:.15s}
+.putar .pic svg{width:28px;height:28px;margin-left:4px}
+.putar:hover .pic{transform:scale(1.07)}
+.putar span:last-child{white-space:nowrap;background:rgba(10,20,64,.75);padding:5px 12px;border-radius:99px}
+.vslide.main .putar{display:none}
+.vslide.gagal .putar .pic{background:#56627f;color:#cfd6ea;box-shadow:none}
+.zoom video{max-width:100%;max-height:100%;border-radius:18px;background:#000}
+
+/* banner aman */
+.aman{grid-column:1/-1;display:flex;gap:16px;align-items:center;margin-top:34px;background:linear-gradient(135deg,#00c46a,#00a35a);color:#fff;border:2px solid #7dffb8;border-radius:18px;padding:16px 20px;box-shadow:0 0 0 4px rgba(0,196,106,.25),0 14px 34px rgba(0,0,0,.3)}
+.aman-ic{width:52px;height:52px;border-radius:14px;background:#fff;color:#00a35a;display:grid;place-items:center;flex:none}
+.aman-ic svg{width:30px;height:30px}
+.aman b{display:block;font-size:18px;line-height:1.35;margin-bottom:3px}
+.aman p{margin:0;color:#eafff3;font-size:14.5px;max-width:none}
+.aman u{text-decoration-color:#ffe066;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:700;color:#fff}
+
+/* lightbox */
+.zoom{position:fixed;inset:0;z-index:100;background:rgba(5,10,30,.94);display:flex;align-items:center;justify-content:center;padding:56px 60px 44px;animation:muncul .2s ease}
+.zoom img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain}
+.lb-x{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.lb-x svg,.lb-n svg{width:20px;height:20px}
+.lb-n{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.lb-n.kiri{left:10px}.lb-n.kanan{right:10px}
+.lb-x:hover,.lb-n:hover{background:rgba(255,255,255,.28)}
+.lb-k{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#c3cbe2;font-size:13px;font-weight:700}
+body.kunci{overflow:hidden}
+@media(max-width:760px){
+  .hp{width:210px;margin-bottom:56px}
+  .aman{flex-direction:column;text-align:center;margin-top:4px;padding:16px}
+  .aman b{font-size:16.5px}
+  .zoom{padding:56px 8px 44px}
+  .lb-n{top:auto;bottom:6px;transform:none}
+  .lb-n.kiri{left:calc(50% - 110px)}.lb-n.kanan{right:calc(50% - 110px)}
+}
+
+/* jumlah download */
+.jml-dl{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,216,77,.16);border:1px solid rgba(255,216,77,.45);padding:5px 12px;border-radius:99px}
+.jml-dl svg{width:14px;height:14px;color:var(--gold2)}
+.jml-dl b{color:var(--gold2);font-size:15px}
+.dl-kol{margin-left:auto;display:flex;flex-direction:column;align-items:center}
+.dl-kol .jml-dl{margin-top:8px;font-size:12.5px}
+.hero .jml-dl+.ver{margin-top:8px}
+@media(max-width:760px){.dl-kol{margin-left:0;width:100%}.dl-kol .btn{width:100%}}
+/* popup whatsapp */
+.popwa{position:fixed;inset:0;z-index:110;background:rgba(5,10,30,.7);display:flex;align-items:center;justify-content:center;padding:20px;animation:muncul .2s ease}
+.popwa-kotak{position:relative;background:#fff;border-radius:20px;max-width:380px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.popwa-kotak img{width:84px;height:84px;margin:0 auto 8px;display:block}
+.popwa-kotak h3{margin:0 0 6px;font-size:20px}
+.popwa-kotak p{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+.popwa-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f3f8;color:var(--ink2);display:grid;place-items:center}
+.popwa-x svg{width:16px;height:16px}
+.btn.wa{width:100%;background:#25d366;border-color:#1fb859;color:#fff;font-size:16px;padding:13px 16px;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.btn.wa:hover{background:#1fb859}
+.btn.wa svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#beranda"><img src="/STNK-Alert/logo-stnk.png" alt="STNK Alert"><span>STNK Alert<small>by Cirrus Works</small></span></a>
+    <a class="btn gold sm dl" href="#unduh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download</span></a>
+  </div>
+  <nav class="tabs" aria-label="Halaman">
+    <div class="wrap" id="tabs">
+      <a href="#beranda" data-p="beranda">Beranda</a>
+      <a href="#fitur" data-p="fitur">Fitur</a>
+      <a href="#cara-kerja" data-p="cara-kerja">Cara Kerja &amp; Privasi</a>
+      <a href="#download" data-p="download">Download &amp; Instal</a>
+      <a href="#pengaturan" data-p="pengaturan">Agar Alarm Berbunyi</a>
+      <a href="#faq" data-p="faq">FAQ</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ BERANDA ============ -->
+<section class="page" id="p-beranda">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Jangan Sampai Telat Bayar <em>Pajak Kendaraan</em> Lagi</h1>
+        <p>STNK Alert adalah aplikasi Android yang mengingatkan Anda membayar pajak kendaraan tepat waktu, baik pajak tahunan maupun pajak 5 tahunan (Ganti Plat dan STNK).</p>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Tanpa Login</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Tanpa Internet</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Huruf Besar, Mudah Dipakai</span>
+        </div>
+        <div class="cta">
+          <a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a>
+          <a class="btn line" href="#fitur">Lihat Fitur</a>
+        </div>
+        <div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div>
+        <div class="ver">Versi 1.0 · Android 7.0 ke Atas · ±52 MB</div>
+      </div>
+      <div class="hp" id="slider" aria-label="Preview Tampilan Aplikasi">
+        <div class="layar" id="slides"></div>
+        <button class="geser kiri" id="sPrev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="geser kanan" id="sNext" aria-label="Selanjutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="titik" id="dots"></div>
+        <div class="petunjuk">Ketuk Foto untuk Memperbesar</div>
+      </div>
+      <div class="aman">
+        <span class="aman-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6.2c0 4.7-3.4 8.7-8 9.8-4.6-1.1-8-5.1-8-9.8V5.5z"/><path d="M8.3 12.2l2.6 2.6 4.9-5.4"/></svg></span>
+        <div>
+          <b>100% Aman: Aplikasi Ini Tidak Mengambil Data Apa Pun dari HP Anda</b>
+          <p>Semua data disimpan di <u>memori internal HP Anda sendiri</u>. STNK Alert tidak tersambung ke server, tidak memakai akun online, dan tidak mengirim data apa pun ke internet maupun ke pihak lain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="intro">
+      <div class="card">
+        <h3>Kenapa Perlu STNK Alert?</h3>
+        <p>Telat bayar pajak kendaraan berarti denda, dan tanggal jatuh tempo mudah terlupa, apalagi kalau kendaraannya lebih dari satu.</p>
+        <p>Cukup catat tanggal jatuh temponya sekali, lalu aplikasi akan membunyikan alarm dan mengirim notifikasi menjelang tanggal tersebut.</p>
+      </div>
+      <div class="card">
+        <h3>Untuk Siapa?</h3>
+        <p>Pemilik kendaraan pribadi, keluarga, hingga usaha kecil yang mengelola beberapa kendaraan operasional sekaligus.</p>
+        <p>Tampilannya sederhana, hurufnya besar, dan informasinya disusun poin per poin, sehingga mudah dipakai oleh siapa saja, termasuk orang tua.</p>
+      </div>
+    </div>
+
+    <div class="grid g2 menu-cepat">
+      <a class="card mc" href="#fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span><h4>Fitur Unggulan</h4><p>Alarm otomatis, hitung mundur, tombol Sudah Bayar, dan lainnya.</p></span><span class="panah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
+      <a class="card mc" href="#cara-kerja"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><span><h4>Cara Kerja &amp; Privasi</h4><p>Sekali dicatat, pengingat berulang otomatis. Data tetap di HP Anda.</p></span><span class="panah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
+      <a class="card mc" href="#download"><span class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span><h4>Download &amp; Instal</h4><p>Spesifikasi minimum, izin yang digunakan, dan langkah pemasangan.</p></span><span class="panah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
+      <a class="card mc" href="#faq"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></svg></span><span><h4>Pertanyaan Umum</h4><p>Jawaban untuk pertanyaan yang sering diajukan.</p></span><span class="panah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- ============ FITUR ============ -->
+<section class="page" id="p-fitur">
+  <div class="kepala"><span class="lbl">Fitur</span><h2>Fitur Unggulan</h2><p>Semua yang Anda butuhkan agar pajak kendaraan selalu dibayar tepat waktu.</p></div>
+  <div class="grid g2">
+    <div class="card fitur"><span class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><h4>Alarm Otomatis Menjelang Jatuh Tempo</h4><p>Alarm berbunyi setiap hari pada jam pilihan Anda, mulai 1 bulan, 3 minggu, atau 1 minggu sebelum jatuh tempo, sampai pajak ditandai lunas. Nada bisa dipilih dari nada alarm bawaan HP, berbunyi lewat volume alarm, disertai getar, dan tampil walau layar HP terkunci. Tersedia tombol <b>Matikan</b> dan <b>Tunda 10 Menit</b>.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 6h4M9 11h6M9 15h4"/></svg></span><div><h4>Notifikasi per Kendaraan</h4><p>Pesan "Segera Bayar Pajak Kendaraan dengan Plat ..." lengkap dengan sisa hari dan nominal pajaknya. Ketuk notifikasi untuk langsung membuka data kendaraan tersebut.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><div><h4>Hitung Mundur yang Jelas</h4><p>Setiap kendaraan menampilkan "Bayar Pajak dalam ... tahun ... bulan ... hari lagi", atau "Telat bayar pajak ..." bila sudah lewat. Warna membedakan statusnya:</p><div class="status"><span class="st r">Telat</span><span class="st o">Segera</span><span class="st g">Aman</span></div></div></div>
+    <div class="card fitur"><span class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><div><h4>Tombol Sudah Bayar</h4><p>Muncul mulai 1 bulan sebelum jatuh tempo. Sekali ketuk, tanggal pajak tahunan otomatis maju 1 tahun, dan pajak 5 tahunan maju 5 tahun. Alarm untuk tanggal lama langsung berhenti.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/></svg></span><div><h4>Beberapa Akun dalam Satu HP</h4><p>Buat akun cukup dengan nama, misalnya Andi dengan 5 kendaraan dan Anto dengan 6 kendaraan. Pindah akun cukup dengan mengetuk nama.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4h-2M5 17H3v-4h18"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></span><div><h4>Data Kendaraan Lengkap</h4><p>Plat nomor (huruf, angka, huruf), nama pemilik, jenis kendaraan (Motor, Mobil, Roda 3, Truck, Elf, Bus, atau tulis sendiri), warna, tanggal pajak tahunan dan 5 tahunan, nominal pajak (opsional), serta catatan seperti "Mobil Operasional Toko".</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h4>Foto Kendaraan</h4><p>Ambil langsung dari kamera atau pilih dari galeri. Tanpa foto, aplikasi menampilkan gambar animasi sesuai jenis kendaraan.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><h4>Daftar Ringkas dan Pencarian</h4><p>Beranda menampilkan plat, warna, dan tanggal bayar pajak terdekat. Ketuk panah bawah untuk melihat detail lengkap. Cari kendaraan berdasarkan plat atau nama pemilik.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h4>Ringkasan Status</h4><p>Di bagian atas beranda terlihat jumlah kendaraan yang Telat, Segera, dan Aman.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h4>Izin Dipandu Langkah demi Langkah</h4><p>Tombol "Izinkan Semua" membuka setiap pengaturan yang diperlukan secara berurutan, termasuk pengaturan khusus HP vivo, Xiaomi, dan Oppo, lengkap dengan penjelasan apa yang perlu diketuk.</p></div></div>
+    <div class="card fitur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></svg></span><div><h4>Tetap Jalan Setelah HP Dinyalakan Ulang</h4><p>Pengingat otomatis terpasang kembali tanpa perlu membuka aplikasi.</p></div></div>
+    <div class="card fitur"><span class="ic gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span><div><h4>Tombol Tes Alarm</h4><p>Pastikan alarm dan notifikasi berfungsi di HP Anda dalam 10 detik.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ CARA KERJA & PRIVASI ============ -->
+<section class="page" id="p-cara-kerja">
+  <div class="kepala"><span class="lbl">Cara Kerja</span><h2>Sekali Dicatat, Pengingat Berulang Otomatis</h2><p>Anda cukup mencatat kendaraan sekali. Setelah itu, STNK Alert mengingatkan dan memperbarui tanggal pajak secara otomatis setiap periode.</p></div>
+  <div class="siklus">
+    <div class="langkah"><div class="no">1</div><h4>Catat Kendaraan</h4><p>Plat, pemilik, tanggal pajak tahunan dan 5 tahunan</p></div>
+    <div class="langkah"><div class="no">2</div><h4>Pengingat Mulai</h4><p>1 bulan, 3 minggu, atau 1 minggu sebelum jatuh tempo</p></div>
+    <div class="langkah"><div class="no">3</div><h4>Alarm dan Notifikasi</h4><p>Setiap hari di jam pilihan, juga saat layar terkunci</p></div>
+    <div class="langkah utama"><div class="no">4</div><h4>Ketuk Sudah Bayar</h4><p>Setelah bayar di Samsat, tandai lunas di aplikasi</p></div>
+    <div class="langkah"><div class="no">5</div><h4>Tanggal Otomatis Maju</h4><p>Maju 1 atau 5 tahun, lalu alarm berhenti</p></div>
+  </div>
+  <div class="ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Periode Berikutnya Kembali ke Langkah 2, Tanpa Perlu Mengisi Ulang Data</div>
+
+  <h3>Privasi: Data Anda Tetap di HP Anda</h3>
+  <div class="card privasi">
+    <p style="margin:0;color:var(--ink2)">Semua data akun, kendaraan, foto, dan pengaturan disimpan di memori HP Anda sendiri. Tidak ada server, tidak ada akun online, dan tidak ada data yang dikirim ke internet.</p>
+    <ul>
+      <li><b>Tanpa login dan password.</b> Akun hanya berupa nama untuk memisahkan daftar kendaraan.</li>
+      <li><b>Tidak butuh internet</b> untuk mencatat kendaraan, menerima alarm, maupun notifikasi.</li>
+    </ul>
+  </div>
+  <div class="catatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5h.01"/></svg><div><b>Perlu diingat:</b> karena data hanya ada di HP, menghapus aplikasi atau mengganti HP akan ikut menghapus datanya. Update aplikasi tidak menghapus data.</div></div>
+</section>
+
+<!-- ============ DOWNLOAD & INSTAL ============ -->
+<section class="page" id="p-download">
+  <div class="kepala"><span class="lbl">Download</span><h2>Download dan Instal</h2><p>STNK Alert dibagikan langsung sebagai file .apk, tidak melalui Play Store.</p></div>
+
+  <div class="unduh" id="unduh">
+    <img src="/STNK-Alert/logo-stnk.png" alt="">
+    <div><h4>STNK-Alert.apk</h4><p>Versi 1.0 · Android 7.0 ke Atas · ±52 MB</p></div>
+    <div class="dl-kol"><a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a><div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div></div>
+  </div>
+
+  <h3>Langkah Pemasangan</h3>
+  <ol class="steps">
+    <li><div>Unduh file <b>STNK-Alert.apk</b> dari tombol Download di atas (link resmi).</div></li>
+    <li><div>Buka file yang sudah terunduh. Jika muncul peringatan "File ini dapat membahayakan perangkat", ketuk <b>Tetap download</b>. Peringatan ini normal untuk semua aplikasi di luar Play Store.</div></li>
+    <li><div>Jika diminta, izinkan <b>"Instal dari sumber ini"</b> untuk aplikasi yang Anda pakai membuka file (Chrome, WhatsApp, atau File Manager).</div></li>
+    <li><div>Jika muncul "Diblokir oleh Play Protect", ketuk <b>Detail lainnya</b>, lalu <b>Tetap instal</b>.</div></li>
+    <li><div>Buka STNK Alert, ketuk <b>Izinkan Semua</b>, dan ikuti langkah yang dipandu.</div></li>
+    <li><div>Buat akun dengan nama Anda, lalu tambahkan kendaraan pertama.</div></li>
+  </ol>
+
+  <h3>Cara Update ke Versi Baru</h3>
+  <div class="card"><p style="margin:0;color:var(--ink2)">Unduh file versi terbaru dari link yang sama, lalu buka dan ketuk <b>Perbarui</b>. <b style="color:var(--red)">Jangan hapus aplikasi lama terlebih dahulu.</b> Dengan begitu, semua akun, kendaraan, dan pengaturan Anda tetap tersimpan.</p></div>
+
+  <h3>Spesifikasi Minimum</h3>
+  <p style="margin:-4px 0 12px;color:var(--ink2)">STNK Alert berjalan di hampir semua HP Android yang masih dipakai saat ini.</p>
+  <div class="card tbl-box">
+    <table class="tabel">
+      <thead><tr><th>Kebutuhan</th><th>Minimum</th></tr></thead>
+      <tbody>
+        <tr><td>Sistem Operasi</td><td>Android 7.0 (Nougat) ke atas</td></tr>
+        <tr><td>Prosesor</td><td>ARM 32-bit atau 64-bit (hampir semua HP Android)</td></tr>
+        <tr><td>RAM</td><td>2 GB (disarankan)</td></tr>
+        <tr><td>Ruang Penyimpanan</td><td>±150 MB kosong (aplikasi + foto kendaraan)</td></tr>
+        <tr><td>Ukuran File Unduhan</td><td>±52 MB</td></tr>
+        <tr><td>Internet</td><td>Hanya untuk mengunduh aplikasi</td></tr>
+        <tr><td>Merek HP</td><td>Semua merek Android, termasuk Samsung, vivo, Xiaomi, Oppo, Realme</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Izin yang Digunakan</h3>
+  <div class="card tbl-box">
+    <table class="tabel">
+      <thead><tr><th>Izin</th><th>Kegunaan</th></tr></thead>
+      <tbody>
+        <tr><td>Notifikasi</td><td>Mengirim pesan "Segera Bayar Pajak Kendaraan"</td></tr>
+        <tr><td>Alarm &amp; Pengingat</td><td>Membunyikan alarm tepat pada jam yang dipilih</td></tr>
+        <tr><td>Tampil di Layar Kunci</td><td>Menampilkan layar alarm saat HP terkunci</td></tr>
+        <tr><td>Bebas Penghemat Baterai</td><td>Menjaga alarm agar tidak dimatikan sistem</td></tr>
+        <tr><td>Mulai Otomatis (vivo/Xiaomi/Oppo)</td><td>Memasang ulang pengingat setelah HP dinyalakan</td></tr>
+        <tr><td>Kamera &amp; Galeri</td><td>Foto kendaraan (opsional, hanya saat Anda memilih)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ PENGATURAN HP ============ -->
+<section class="page" id="p-pengaturan">
+  <div class="kepala"><span class="lbl">Pengaturan HP</span><h2>Agar Alarm Selalu Berbunyi</h2><p>Beberapa merek HP punya penghemat baterai yang ketat dan bisa menghentikan aplikasi di latar belakang. Atur sekali saja sesuai merek HP Anda (nama menu bisa sedikit berbeda).</p></div>
+  <div class="grid g2">
+    <div class="card merek"><span class="ic">V</span><div><p class="nm">vivo / iQOO</p><ol><li>Baterai → izinkan berjalan di latar belakang</li><li>i Manager → Mulai otomatis</li></ol></div></div>
+    <div class="card merek"><span class="ic">X</span><div><p class="nm">Xiaomi / Redmi / POCO</p><ol><li>Info aplikasi → Mulai otomatis aktif</li><li>Penghemat baterai → Tanpa batasan</li></ol></div></div>
+    <div class="card merek"><span class="ic">O</span><div><p class="nm">Oppo / Realme</p><ol><li>Info aplikasi → Penggunaan baterai</li><li>Izinkan aktivitas latar belakang dan mulai otomatis</li></ol></div></div>
+    <div class="card merek"><span class="ic">S</span><div><p class="nm">Samsung</p><ol><li>Baterai → Batas penggunaan latar belakang</li><li>Masukkan STNK Alert ke "Aplikasi yang tidak pernah tidur"</li></ol></div></div>
+  </div>
+  <h3>Lalu Tes Alarm</h3>
+  <ol class="steps">
+    <li><div>Pastikan <b>volume alarm</b> HP tidak dalam posisi nol.</div></li>
+    <li><div>Buka <b>Pengaturan → Tes Alarm &amp; Notifikasi</b> di aplikasi.</div></li>
+    <li><div>Kunci layar dan tunggu 10 detik. Jika alarm berbunyi, semua sudah siap.</div></li>
+  </ol>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="page" id="p-faq">
+  <div class="kepala"><span class="lbl">FAQ</span><h2>Pertanyaan yang Sering Diajukan</h2><p>Ketuk pertanyaan untuk melihat jawabannya.</p></div>
+  <div class="faq">
+    <details open><summary>Apakah STNK Alert Bisa Membayar Pajak secara Online?</summary><div class="isi">Tidak. STNK Alert adalah pengingat. Pembayaran tetap dilakukan melalui Samsat atau layanan pembayaran pajak resmi di daerah Anda.</div></details>
+    <details><summary>Berapa Banyak Kendaraan yang Bisa Dicatat?</summary><div class="isi">Tidak dibatasi. Anda juga bisa membuat beberapa akun, misalnya per anggota keluarga atau per cabang usaha.</div></details>
+    <details><summary>Apakah Alarm Tetap Berbunyi Jika Aplikasi Ditutup?</summary><div class="isi">Ya. Alarm dan notifikasi dijalankan oleh sistem Android, termasuk setelah HP dinyalakan ulang, selama izin sudah diatur.</div></details>
+    <details><summary>Apakah Nominal Pajak Wajib Diisi?</summary><div class="isi">Tidak. Nominal bersifat opsional dan hanya ditampilkan sebagai informasi di daftar kendaraan, notifikasi, dan alarm.</div></details>
+    <details><summary>Kenapa Tidak Ada di Play Store?</summary><div class="isi">Untuk saat ini STNK Alert dibagikan langsung sebagai file .apk. Pemasangannya aman selama Anda mengunduh dari link resmi.</div></details>
+  </div>
+
+  <h3>Tentang Pembuat</h3>
+  <div class="card tentang">
+    <img src="/logo-works.png" alt="Cirrus Works">
+    <p>STNK Alert dikembangkan oleh <b>Cirrus Works</b> untuk membantu masyarakat tertib membayar pajak kendaraan tanpa harus mengingat tanggal jatuh tempo sendiri.</p>
+  </div>
+  <div class="unduh" style="margin-top:14px">
+    <img src="/STNK-Alert/logo-stnk.png" alt="">
+    <div><h4>Jangan Biarkan Denda Pajak Datang karena Lupa</h4><p>Unduh STNK Alert, catat kendaraan Anda dalam beberapa menit, dan biarkan alarm yang mengingatkan.</p></div>
+    <div class="dl-kol"><a class="btn gold dl" href="#unduh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download APK</span></a><div class="jml-dl hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Sudah Diunduh <b class="jml-n">0</b> Kali</span></div></div>
+  </div>
+</section>
+
+<div class="lanjut" id="lanjut"></div>
+</main>
+
+<div class="popwa hide" id="popWa" role="dialog" aria-modal="true" aria-labelledby="popWaJudul">
+  <div class="popwa-kotak">
+    <button class="popwa-x" id="popWaX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <img src="/STNK-Alert/logo-stnk.png" alt="">
+    <h3 id="popWaJudul">Download STNK Alert</h3>
+    <p>Untuk saat ini, file STNK Alert dibagikan melalui WhatsApp. Hubungi kami dan file akan segera dikirimkan.</p>
+    <a class="btn wa" id="popWaBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01zm-7.01 15.24h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Hubungi WhatsApp</a>
+  </div>
+</div>
+
+<div class="zoom hide" id="lb" role="dialog" aria-modal="true" aria-label="Preview Tampilan Aplikasi">
+  <button class="lb-x" id="lbX" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-n kiri" id="lbP" aria-label="Sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lbImg" alt="">
+  <video id="lbVid" class="hide" controls playsinline preload="metadata"></video>
+  <button class="lb-n kanan" id="lbN" aria-label="Selanjutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-k" id="lbK"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a class="made" href="/" title="Cirrus Works">
+      <span class="lg"><img src="/logo-works.png" alt="Cirrus Works"></span>
+      <span><span class="lb">Created by</span><span class="nm">Cirrus Works</span></span>
+    </a>
+    <small>STNK Alert Versi 1.0 · © <span id="thn">2026</span> Cirrus Works</small>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   LINK DOWNLOAD APK
+   Isi dengan link file STNK-Alert.apk, contoh:
+   'https://cirrusprinting.store/STNK-Alert/STNK-Alert.apk'
+   atau link Google Drive / GitHub Releases.
+   Kalau dikosongkan, tombol tampil "Segera Tersedia".
+   ========================================================= */
+var LINK_DOWNLOAD = 'https://github.com/cirrusprinting/cirrusprinting.github.io/releases/latest/download/STNK-Alert.apk';
+
+/* KUNCI DOWNLOAD
+   true  = tombol Download memunculkan popup "Hubungi WhatsApp" (APK tidak langsung terunduh)
+   false = tombol Download langsung mengunduh APK dari LINK_DOWNLOAD */
+var KUNCI_DOWNLOAD = true;
+var NOMOR_WA = '62881080007701';
+var PESAN_WA = 'Halo saya mau download STNK Alert..';
+
+/* TEKS JUMLAH DOWNLOAD
+   Isi teks di bawah agar yang tampil teks tetap (tidak mengambil angka dari GitHub).
+   Kosongkan ('') untuk menampilkan angka asli dari GitHub Releases. */
+var TEKS_DOWNLOAD_MANUAL = 'Lebih dari 100x Didownload';
+
+var HAL = [
+  ['beranda', 'Beranda'],
+  ['fitur', 'Fitur'],
+  ['cara-kerja', 'Cara Kerja & Privasi'],
+  ['download', 'Download & Instal'],
+  ['pengaturan', 'Agar Alarm Berbunyi'],
+  ['faq', 'FAQ']
+];
+var mainEl = document.querySelector('main');
+
+function buka() {
+  var h = (location.hash || '#beranda').slice(1), scrollKe = null;
+  if (h === 'unduh') { h = 'download'; scrollKe = 'unduh'; }
+  var idx = HAL.findIndex(function (x) { return x[0] === h; });
+  if (idx < 0) { h = 'beranda'; idx = 0; }
+  document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + h); });
+  document.querySelectorAll('#tabs a').forEach(function (a) {
+    var on = a.dataset.p === h; a.classList.toggle('on', on);
+    if (on && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+  // beranda punya hero sendiri di luar <main>, main tetap tampil untuk navigasi bawah
+  mainEl.style.paddingTop = h === 'beranda' ? '0' : '';
+  var nav = '', s = HAL[idx - 1], n = HAL[idx + 1];
+  if (s) nav += '<a href="#' + s[0] + '"><span class="k">Sebelumnya</span><span class="n">&larr; ' + s[1] + '</span></a>';
+  if (n) nav += '<a class="nx" href="#' + n[0] + '"><span class="k">Selanjutnya</span><span class="n">' + n[1] + ' &rarr;</span></a>';
+  document.getElementById('lanjut').innerHTML = nav;
+  var t = scrollKe && document.getElementById(scrollKe);
+  if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  else window.scrollTo(0, 0);
+  document.title = (h === 'beranda' ? '' : HAL[idx][1] + ' · ') + 'STNK Alert: Aplikasi Pengingat Bayar Pajak Kendaraan';
+}
+
+var IKON_KUNCI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function pasangDownload() {
+  var pop = document.getElementById('popWa');
+  document.getElementById('popWaBtn').href = 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(PESAN_WA);
+  function tutup() { pop.classList.add('hide'); document.body.classList.remove('kunci'); }
+  document.getElementById('popWaX').onclick = tutup;
+  document.getElementById('popWaBtn').addEventListener('click', function () { setTimeout(tutup, 300); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) tutup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.classList.contains('hide')) tutup(); });
+  document.querySelectorAll('.dl').forEach(function (a) {
+    if (KUNCI_DOWNLOAD) {
+      var ik = a.querySelector('svg'); if (ik) ik.outerHTML = IKON_KUNCI;
+      a.addEventListener('click', function (e) { e.preventDefault(); pop.classList.remove('hide'); document.body.classList.add('kunci'); });
+      return;
+    }
+    var dalamHalDownload = a.closest('#p-download') || a.closest('#p-faq');
+    if (LINK_DOWNLOAD) {
+      if (dalamHalDownload) { a.href = LINK_DOWNLOAD; a.setAttribute('download', ''); a.setAttribute('rel', 'noopener'); }
+    } else if (dalamHalDownload) {
+      a.classList.add('off'); a.removeAttribute('href');
+      a.querySelector('span').textContent = 'Segera Tersedia';
+    }
+  });
+}
+
+document.getElementById('thn').textContent = new Date().getFullYear();
+pasangDownload();
+/* ===== Preview UI =====
+   Urutan: videoui.mp4 (tidak otomatis main), lalu fotoui1.png s/d fotoui5.png.
+   Semua file ditaruh di folder STNK-Alert. Sampul video opsional: videoui-sampul.png */
+var VIDEO_UI = 'videoui.mp4';
+var SAMPUL_VIDEO = 'videoui-sampul.png';
+var FOTO_UI = ['fotoui1.png', 'fotoui2.png', 'fotoui3.png', 'fotoui4.png', 'fotoui5.png'];
+var JEDA = 4000;
+(function () {
+  var DIR = '/STNK-Alert/';
+  var wadah = document.getElementById('slides'), dots = document.getElementById('dots');
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbVid = document.getElementById('lbVid'), lbK = document.getElementById('lbK');
+  var el = [], ke = 0, timer = null, lbBuka = false, habisGeser = false, videoMain = false, vid = null;
+
+  function titik(i) {
+    var b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i + 1));
+    b.onclick = function () { ke = i; tampil(); mulai(); }; dots.appendChild(b);
+  }
+
+  /* slide video */
+  if (VIDEO_UI) {
+    var box = document.createElement('div'); box.className = 'vslide'; box.dataset.video = '1';
+    vid = document.createElement('video');
+    vid.src = DIR + VIDEO_UI + '#t=0.1'; vid.preload = 'metadata'; vid.playsInline = true; vid.setAttribute('playsinline', '');
+    var sampul = new Image(); sampul.onload = function () { vid.poster = sampul.src; }; sampul.src = DIR + SAMPUL_VIDEO;
+    var tbl = document.createElement('button'); tbl.className = 'putar'; tbl.type = 'button';
+    tbl.innerHTML = '<span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span>Putar Video</span>';
+    tbl.onclick = function (e) { e.stopPropagation(); putar(); };
+    vid.onerror = function () { box.classList.add('gagal'); tbl.querySelector('span:last-child').textContent = 'Video Belum Tersedia'; tbl.disabled = true; };
+    vid.onended = function () { berhenti(); geser(1); mulai(); };
+    vid.onpause = function () { if (videoMain && !vid.ended) { videoMain = false; box.classList.remove('main'); mulai(); } };
+    box.appendChild(vid); box.appendChild(tbl);
+    wadah.appendChild(box); el.push(box); titik(0);
+  }
+  function putar() {
+    videoMain = true; clearInterval(timer);
+    vid.controls = true; box.classList.add('main');
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function berhenti() {
+    if (!vid) return;
+    videoMain = false; if (!vid.paused) vid.pause();
+    vid.controls = false; box.classList.remove('main');
+  }
+
+  /* slide foto */
+  FOTO_UI.forEach(function (f) {
+    var i = el.length, img = new Image(); img.src = DIR + f; img.alt = 'Preview Tampilan STNK Alert ' + (i + 1);
+    img.onerror = function () { var d = document.createElement('div'); d.className = 'kosong' + (img.classList.contains('on') ? ' on' : ''); d.textContent = 'Preview Tampilan ' + f.replace(/\D/g, ''); d.dataset.kosong = '1'; wadah.replaceChild(d, img); el[i] = d; };
+    wadah.appendChild(img); el.push(img); titik(i);
+  });
+
+  function tampil() {
+    if (vid && !el[ke].dataset.video) berhenti();
+    el.forEach(function (x, i) { x.classList.toggle('on', i === ke); });
+    [].forEach.call(dots.children, function (b, i) { b.classList.toggle('on', i === ke); });
+    if (lbBuka) isiLb();
+  }
+  function geser(n) { ke = (ke + n + el.length) % el.length; tampil(); }
+  function mulai() { clearInterval(timer); if (!lbBuka && !videoMain) timer = setInterval(function () { geser(1); }, JEDA); }
+
+  function isiLb() {
+    var s = el[ke];
+    lbVid.pause();
+    if (s.dataset.video) {
+      lbImg.classList.add('hide'); lbVid.classList.remove('hide');
+      if (lbVid.dataset.src !== vid.src) { lbVid.src = vid.src; lbVid.dataset.src = vid.src; }
+      if (vid.poster) lbVid.poster = vid.poster;
+    } else {
+      lbVid.classList.add('hide'); lbImg.classList.remove('hide');
+      if (s.dataset.kosong) { lbImg.removeAttribute('src'); lbImg.alt = 'Foto belum diunggah'; } else lbImg.src = s.src;
+    }
+    lbK.textContent = (ke + 1) + ' / ' + el.length;
+  }
+  function bukaLb() {
+    if (el[ke].dataset.video) return;               // slide video: pakai tombol Putar Video
+    lbBuka = true; clearInterval(timer); isiLb();
+    lb.classList.remove('hide'); document.body.classList.add('kunci');
+    history.pushState({ lb: 1 }, '', location.href); // tombol Back HP menutup foto
+  }
+  function tutupLb(dariBack) {
+    if (!lbBuka) return;
+    lbBuka = false; lbVid.pause(); lb.classList.add('hide'); document.body.classList.remove('kunci');
+    if (!dariBack && history.state && history.state.lb) history.back();
+    mulai();
+  }
+  wadah.addEventListener('click', function () { if (habisGeser) { habisGeser = false; return; } bukaLb(); });
+  document.getElementById('sPrev').onclick = function () { geser(-1); mulai(); };
+  document.getElementById('sNext').onclick = function () { geser(1); mulai(); };
+  document.getElementById('lbX').onclick = function () { tutupLb(false); };
+  document.getElementById('lbP').onclick = function (e) { e.stopPropagation(); geser(-1); };
+  document.getElementById('lbN').onclick = function (e) { e.stopPropagation(); geser(1); };
+  lb.addEventListener('click', function (e) { if (e.target === lb) tutupLb(false); });
+  window.addEventListener('popstate', function () { if (lbBuka) tutupLb(true); });
+  document.addEventListener('keydown', function (e) {
+    if (!lbBuka) return;
+    if (e.key === 'Escape') tutupLb(false);
+    else if (e.key === 'ArrowLeft') geser(-1);
+    else if (e.key === 'ArrowRight') geser(1);
+  });
+  // geser dengan jari di HP (tidak aktif saat video sedang diputar)
+  var x0 = null;
+  [wadah, lb].forEach(function (t) {
+    t.addEventListener('touchstart', function (e) { x0 = (videoMain && t === wadah) ? null : e.touches[0].clientX; }, { passive: true });
+    t.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { habisGeser = t === wadah; setTimeout(function () { habisGeser = false; }, 400); geser(dx < 0 ? 1 : -1); if (!lbBuka) mulai(); }
+    });
+  });
+  tampil(); mulai();
+})();
+/* ===== Jumlah download dari GitHub Releases (disimpan 15 menit di browser) ===== */
+(function () {
+  var API = 'https://api.github.com/repos/cirrusprinting/cirrusprinting.github.io/releases?per_page=100';
+  var KUNCI = 'stnk_jml_dl', SIMPAN = 15 * 60 * 1000;
+  function tampilkan(n) {
+    if (!n || n < 1) return;
+    var teks = n.toLocaleString('id-ID');
+    document.querySelectorAll('.jml-dl').forEach(function (d) { d.querySelector('.jml-n').textContent = teks; d.classList.remove('hide'); });
+  }
+  if (TEKS_DOWNLOAD_MANUAL) {
+    document.querySelectorAll('.jml-dl').forEach(function (d) { d.querySelector('span').textContent = TEKS_DOWNLOAD_MANUAL; d.classList.remove('hide'); });
+    return;
+  }
+  try { var c = JSON.parse(localStorage.getItem(KUNCI) || 'null'); if (c) { tampilkan(c.n); if (Date.now() - c.t < SIMPAN) return; } } catch (e) {}
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
+    if (!r.ok) throw new Error(r.status); return r.json();
+  }).then(function (rilis) {
+    var n = 0;
+    rilis.forEach(function (r) { (r.assets || []).forEach(function (a) { if (/stnk.*\.apk$/i.test(a.name)) n += a.download_count || 0; }); });
+    try { localStorage.setItem(KUNCI, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+    tampilkan(n);
+  }).catch(function () {});
+})();
+window.addEventListener('hashchange', buka);
+buka();
+</script>
+</body>
+</html>

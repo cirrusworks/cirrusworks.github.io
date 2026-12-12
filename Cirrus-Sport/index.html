@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analisis Aktivitas Bersepeda/Berlari — Cirrus Sport</title>
+<meta name="description" content="Analisis berkas .gpx/.fit aktivitas lari dan bersepeda. Berkas tidak disimpan di mana pun.">
+<meta name="theme-color" content="#08D3E8">
+<link rel="icon" type="image/png" href="/logo1-1.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta property="og:image" content="cirrus-sport-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&family=Unbounded:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --cyan:#08D3E8; --cyan-ink:#087A88; --cyan-soft:#E3FAFC;
+  --pink:#FF0F87; --pink-ink:#D6006F; --pink-soft:#FFF0F7; --pink-line:#FFC2DE;
+  --ink:#0D2633; --muted:#55646C; --line:#DDE7EA; --bg:#F3F8F9; --card:#fff;
+  --c-speed:#087A88; --c-hr:#E03131; --c-cad:#3B5BDB; --c-ele:#868E96; --c-temp:#E8590C;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.num{font-family:Montserrat,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+a{color:var(--pink-ink)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+.print-only{display:none}
+
+/* header */
+.top{background:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{height:38px;width:auto;display:block}
+.brand .lbl{font-size:13px;font-weight:600;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;line-height:1.3}
+.hdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hlink{font-size:13.5px;font-weight:700;color:var(--pink-ink);text-decoration:none;padding:6px 4px}
+.hlink:hover{text-decoration:underline}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#066B78;background:var(--cyan-soft);border-radius:999px;padding:6px 12px;font-weight:500}
+.stripes{display:flex;flex-direction:column;gap:3px}
+.stripes i{display:block;background:var(--pink);height:6px}
+.stripes i+i{height:2px}
+
+main{padding:24px 0 64px;display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.hero h1{margin:0;font-size:clamp(24px,4.2vw,36px)}
+.hero h1 em{color:var(--pink-ink);font-style:italic}
+.hero p.sub{margin:6px 0 18px;color:var(--muted)}
+.grid-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label,.legend-lbl{font-size:13px;font-weight:600}
+.field .hint{font-size:12px;color:var(--muted)}
+.field input[type=text],.field input[type=number]{font-size:16px;padding:11px 14px;border:1.5px solid #C9D6DA;border-radius:10px;min-height:46px;background:#fff;width:100%}
+input:focus-visible,button:focus-visible,label.drop:focus-within,.seg label:focus-within{outline:3px solid var(--cyan);outline-offset:2px}
+.seg{display:flex;gap:6px;background:#EDF3F5;border-radius:12px;padding:4px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#fff;color:var(--pink-ink);box-shadow:0 1px 4px rgba(13,38,51,.12)}
+.seg svg{width:20px;height:20px}
+details.adv{margin-top:14px;font-size:14px}
+details.adv summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid #C9D6DA;border-radius:10px;background:#F7FAFB;font-weight:600;color:var(--ink);transition:.15s;user-select:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary:hover{border-color:var(--cyan-ink);background:var(--cyan-soft)}
+details.adv summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+details.adv summary .gear{width:20px;height:20px;color:var(--cyan-ink);flex:none}
+details.adv summary .txt{flex:1;min-width:0}
+details.adv summary .opt{font-weight:500;color:var(--muted)}
+details.adv summary .tap{font-size:12.5px;font-weight:700;color:var(--cyan-ink)}
+details.adv summary .tap::before{content:"Buka"}
+details.adv[open] summary .tap::before{content:"Tutup"}
+details.adv summary .chev{width:18px;height:18px;color:var(--cyan-ink);transition:transform .2s;flex:none}
+details.adv[open] summary{border-color:var(--cyan-ink);background:var(--cyan-soft)}
+details.adv[open] summary .chev{transform:rotate(180deg)}
+details.adv .grid-form{margin-top:10px}
+label.drop{margin-top:18px;display:flex;align-items:center;gap:16px;border:2px dashed #B9C8CD;border-radius:var(--r);padding:20px;background:#FAFDFD;cursor:pointer;transition:.15s}
+label.drop.over{border-color:var(--pink);background:var(--pink-soft)}
+label.drop svg{flex:none}
+label.drop b{display:block;font-size:16px}
+label.drop span{font-size:13px;color:var(--muted)}
+.guide{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--cyan-soft);color:#06454D;text-decoration:none;font-size:14px;line-height:1.45;border:1px solid #B6EEF5}
+.guide:hover{background:#D3F6FA}
+.guide:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.guide svg{flex:none;width:22px;height:22px;color:var(--cyan-ink)}
+.guide b{color:var(--ink)}
+.guide .arr{width:18px;height:18px;margin-left:auto}
+.err{margin-top:12px;background:#FFF5F5;border:1px solid #FFC9C9;color:#A51111;border-radius:10px;padding:10px 14px;font-size:14px}
+
+/* actions */
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.actions .file{font-size:13px;color:var(--muted);min-width:0}
+.actions .file b{color:var(--ink);word-break:break-all}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:14px;cursor:pointer;background:#fff}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-pri{background:var(--pink-ink);color:#fff}
+.btn-pri:hover{background:#B8005F}
+.btn-sec{border-color:var(--cyan-ink);color:var(--cyan-ink)}
+.btn-sec:hover{background:var(--cyan-soft)}
+.btn-ghost{border-color:var(--line);color:var(--muted)}
+
+/* map */
+.mapcard{padding:0;overflow:hidden}
+.mapwrap{position:relative;height:460px;background:#EEF0E6}
+#map{position:absolute;inset:0;background:#F2F2EF}
+#map,#map *{cursor:default!important}
+#map .leaflet-control-attribution{font-size:10px}
+.maphead{padding:16px 20px 14px;border-top:5px solid var(--cyan);border-bottom:1px solid var(--line)}
+.maphead .kick{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.maphead h2{margin:3px 0 3px;font-size:clamp(20px,3.4vw,28px);word-break:break-word}
+.maphead .reg{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.maphead .reg svg{flex:none;width:15px;height:15px;color:var(--pink-ink)}
+.ov-anim{position:absolute;left:12px;bottom:12px;z-index:1000;width:120px;background:rgba(255,255,255,.88);border-radius:12px;padding:2px 4px;pointer-events:none}
+.ov-anim svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .src{margin-left:auto}
+.sw-route{width:18px;height:4px;background:var(--pink-ink);border-radius:2px}
+.sw-ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-ink)}
+.se-dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sw-max{width:14px;height:14px;border-radius:50%;background:#FFD43B;border:2px solid var(--ink)}
+.km-ic{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#fff;border:1.5px solid var(--pink-ink);font:700 8.5px Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.se-ic{width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.max-ic{display:flex;align-items:center;gap:4px;white-space:nowrap;background:#FFD43B;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:2px 8px 2px 5px;font:700 11px Inter,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25);width:max-content}
+.max-ic svg{width:12px;height:12px}
+.max-lbl{position:relative;width:0;height:0}
+.max-lbl .max-ic{position:absolute}
+.max-lbl svg.ln{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
+.tiles-gray{filter:grayscale(1) contrast(.92) brightness(1.04)}
+.leaflet-container{font-family:Inter,sans-serif}
+
+/* nav */
+.secnav{position:sticky;top:0;z-index:1500;background:rgba(243,248,249,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.secnav a{padding:12px 14px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;border-bottom:3px solid transparent}
+.secnav a.on{color:var(--pink-ink);border-color:var(--pink-ink)}
+section.sec{scroll-margin-top:56px;display:flex;flex-direction:column;gap:16px}
+.sec>h2{margin:8px 0 0;font-size:22px}
+.sec>h2 em{color:var(--pink-ink)}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.kpi .v{font-size:28px}
+.kpi .v small{font:500 13px Inter,sans-serif;color:var(--muted);letter-spacing:0}
+.kpi .s{font-size:12px;color:var(--muted);line-height:1.4}
+
+.summary{background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:var(--r);padding:16px 20px;color:#4A1030}
+.summary p{margin:0}
+.coach{background:#fff;border:1px solid var(--line);border-left:0;border-radius:var(--r);padding:18px 20px;display:flex;gap:14px;position:relative;overflow:hidden}
+.coach::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--cyan),var(--cyan)) top/100% 50% no-repeat,linear-gradient(var(--pink),var(--pink)) bottom/100% 50% no-repeat}
+.coach .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--cyan-soft);display:flex;align-items:center;justify-content:center}
+.coach h3{margin:0 0 4px;font-size:17px}
+.coach p{margin:0 0 8px}
+.coach ul{margin:0 0 8px;padding-left:20px}
+.coach li{margin-bottom:6px}
+.coach .mot{font-weight:600;color:var(--pink-ink);margin:0}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+thead th{border-top:0;color:var(--muted);font-weight:600;font-size:12.5px;background:#FAFCFC}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.best td{background:#FFF9DB}
+.kv td:first-child{white-space:normal;color:#3A4048}
+.kv td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* charts */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ch .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ch h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.ch h3 .sw{flex:none;width:10px;height:10px;border-radius:3px;display:inline-block}
+.ch h3 i{font-style:italic}
+.ch .st{font-size:13px;color:var(--muted)}
+.ch .st b{color:var(--ink)}
+.ch svg{display:block;width:100%;height:auto}
+.mean{margin:0;font-size:13px;line-height:1.5;background:#F4F7F8;border-radius:8px;padding:9px 12px;color:#3A4048}
+.mean b{color:var(--ink)}
+.zones{display:flex;flex-direction:column;gap:8px}
+.zr{display:grid;grid-template-columns:30px minmax(0,1.3fr) minmax(0,2fr) 64px 48px;gap:10px;align-items:center;font-size:13px}
+.zr .bar{height:14px;background:#EDF1F3;border-radius:7px;overflow:hidden}
+.zr .bar i{display:block;height:100%}
+.zr .t,.zr .p{text-align:right;font-variant-numeric:tabular-nums}
+.zr .p{color:var(--muted)}
+.zr small{display:block;color:var(--muted);font-size:11.5px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6}
+.note b{color:var(--ink)}
+footer{padding:24px 0 40px;font-size:12.5px;color:var(--muted);text-align:center}
+
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:2000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .2s,transform .2s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab-b{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 13px;border-radius:999px;border:0;font:700 13.5px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(13,38,51,.22)}
+.fab-b svg{width:18px;height:18px;flex:none}
+.fab-pdf{background:var(--pink-ink);color:#fff}
+.fab-pdf:hover{background:#B8005F}
+.fab-share{background:#fff;color:var(--cyan-ink);border:1.5px solid var(--cyan-ink)}
+.fab-share:hover{background:var(--cyan-soft)}
+.fab-b:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.modal{position:fixed;inset:0;z-index:2500;background:rgba(13,38,51,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet{background:#fff;border-radius:18px;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.sh-hd{display:flex;align-items:center;justify-content:space-between}
+.sh-hd h2{margin:0;font-size:22px}
+.sh-hd h2 em{color:var(--pink-ink)}
+.x{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.x svg{width:20px;height:20px}
+.prev{position:relative;align-self:center;height:min(56vh,560px);aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:repeating-conic-gradient(#D9E1E4 0 25%,#F3F6F7 0 50%) 0 0/22px 22px}
+.prev img{width:100%;height:100%;display:block}
+.prev img:not([src]){visibility:hidden}
+.busy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:14px;background:rgba(255,255,255,.7)}
+.sh-opt{display:flex;flex-direction:column;gap:6px}
+.sh-opt .seg label{font-size:13px}
+.sh-btns{display:flex;flex-direction:column;gap:8px}
+.sh-btns .btn{width:100%}
+.sh-tip{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:3000;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin-top:12px}
+.spin{width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--pink);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  main{padding-top:16px;gap:16px}
+  .card{padding:16px}
+  .brand img{height:30px}
+  .brand .lbl{font-size:12px}
+  .top .pill{font-size:11.5px}
+  .mapwrap{height:340px}
+  .maphead{padding:12px 14px}
+  .ov-anim{width:84px;left:8px;bottom:8px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:11px 12px}
+  .kpi .v{font-size:22px}
+  .secnav{margin:0 -14px;padding:0 14px}
+  .zr{grid-template-columns:26px minmax(0,1fr) 56px 42px}
+  .zr .bar{grid-column:2 / -1;grid-row:2}
+  .btns{width:100%}
+  .btns .btn{flex:1 1 auto}
+  th,td{padding:9px 10px}
+  .legend .src{margin-left:0}
+  .coach{padding:16px}
+  .coach .av{display:none}
+}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:12px}
+  .no-print,.secnav,.toast,.leaflet-control-container .leaflet-control-zoom{display:none!important}
+  .print-only{display:block}
+  .wrap{max-width:none;padding:0}
+  main{padding:0;gap:10px}
+  .card,.ch,.kpi,.summary{break-inside:avoid;box-shadow:none}
+  .coach{padding:12px 14px}.coach h3{font-size:14px}.coach li{margin-bottom:2px}
+  .summary{padding:10px 14px}
+  section.sec{gap:8px}.sec>h2{font-size:17px;margin:0}
+  .mapwrap{height:270px}
+  .legend{padding:6px 12px}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:6px}
+  .kpi .v{font-size:20px}
+  .charts{grid-template-columns:1fr 1fr;gap:8px}
+  .ch{padding:10px}
+  .mean{font-size:10.5px}
+  #grafik{break-before:page}
+  #data{break-before:page}
+  th,td{padding:5px 8px}
+  table{font-size:11px}
+  .phead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--pink);padding-bottom:6px;margin-bottom:8px}
+  .phead img{height:26px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="top no-print">
+  <div class="wrap">
+    <div class="brand">
+      <img src="cirrus-sport-logo.png" alt="Cirrus Sport">
+      <span class="lbl">Analisis Aktivitas<br>Bersepeda/Berlari</span>
+    </div>
+    <div class="hdr-r"><a class="hlink" href="faq.html">Panduan &amp; FAQ</a>
+    <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Berkas tidak disimpan</span></div>
+  </div>
+  <div class="stripes" aria-hidden="true"><i></i><i></i></div>
+</header>
+
+<div class="wrap">
+<main>
+  <div class="print-only phead"><img src="cirrus-sport-logo.png" alt="Cirrus Sport"><span>Laporan Analisis Aktivitas</span></div>
+
+  <!-- ============ INPUT ============ -->
+  <section class="card hero no-print" id="inputCard">
+    <h1>Analisis Aktivitas <em>Bersepeda/Berlari</em></h1>
+    <p class="sub">Unggah rekaman <b>.gpx</b> atau <b>.fit</b> dari <i>smartwatch</i>, <i>smartphone</i>, atau <i>bike computer</i>. Data rekaman dianalisis oleh layanan Cirrus Sport tanpa disimpan, dan akan hilang saat halaman ditutup.</p>
+
+    <div class="grid-form">
+      <div class="field">
+        <span class="legend-lbl" id="actLbl">Pilih Aktivitas</span>
+        <div class="seg" role="radiogroup" aria-labelledby="actLbl">
+          <label><input type="radio" name="act" value="ride" checked>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 10 9h6l2.5 8M10 9 8 6H6m6 11 4-8"/></svg>Bersepeda</label>
+          <label><input type="radio" name="act" value="run">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4.5" r="2"/><path d="m8 21 3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l2-5"/></svg>Berlari</label>
+        </div>
+        <span class="hint" id="actHint">Terdeteksi otomatis dari berkas jika tersedia dan dapat diubah kapan saja.</span>
+      </div>
+      <div class="field">
+        <label for="inName">Nama</label>
+        <input id="inName" type="text" maxlength="40" placeholder="misalnya Doni" autocomplete="given-name">
+        <span class="hint">Disebut dalam analisis, misalnya “Doni bersepeda santai”.</span>
+      </div>
+      <div class="field">
+        <label for="inTitle">Judul Aktivitas</label>
+        <input id="inTitle" type="text" maxlength="70" placeholder="misalnya 50 km Gowes Pertamaku!">
+        <span class="hint">Jika dikosongkan, judul menjadi “Aktivitas [Nama]”.</span>
+      </div>
+    </div>
+
+    <details class="adv">
+      <summary><svg class="gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="txt">Pengaturan Lanjutan <span class="opt">(opsional, agar lebih akurat)</span></span><span class="tap" aria-hidden="true"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="grid-form">
+        <div class="field">
+          <label for="inHrMax">Detak jantung maksimum (bpm)</label>
+          <input id="inHrMax" type="number" inputmode="numeric" min="120" max="230" placeholder="misalnya 185">
+          <span class="hint">Untuk menghitung zona detak jantung. Jika dikosongkan, dipakai perkiraan 190 bpm.</span>
+        </div>
+        <div class="field">
+          <label for="inWeight">Berat badan (kg)</label>
+          <input id="inWeight" type="number" inputmode="decimal" min="25" max="200" placeholder="misalnya 65">
+          <span class="hint">Untuk memperkirakan kalori. Jika dikosongkan, dipakai 65 kg.</span>
+        </div>
+      </div>
+    </details>
+
+    <label class="drop" id="drop" for="file">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D6006F" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <div><b>Seret berkas .gpx/.fit ke sini</b><span>atau ketuk untuk memilih berkas · .zip dari Garmin juga bisa · maks. 50 MB</span></div>
+      <input id="file" type="file" accept=".gpx,.fit,.zip,application/gpx+xml,application/octet-stream,application/zip" class="hidden">
+    </label>
+    <a class="guide" href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.5"/></svg><span><b>Belum punya berkasnya?</b> Lihat cara mengunduh .gpx/.fit dari <i>bike computer</i> dan <i>smartwatch</i>: XOSS, iGPSPORT, Garmin, Amazfit, COROS, Strava, dan lainnya.</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a>
+    <div class="loading hidden" id="loading"><span class="spin"></span>Menganalisis …</div>
+    <div class="err hidden" id="err" role="alert"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <div id="result" class="hidden" style="display:flex;flex-direction:column;gap:20px">
+
+    <div class="card actions no-print">
+      <div class="file">Berkas yang dianalisis: <b id="fName">-</b><br><span style="color:#087A88">✓ selesai · data tidak disimpan</span></div>
+      <div class="btns">
+        <button class="btn btn-pri" id="btnPdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Unduh PDF</button>
+        <button class="btn btn-sec" id="btnShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan Aktivitas</button>
+        <button class="btn btn-ghost" id="btnReset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Hapus &amp; Ganti Berkas</button>
+      </div>
+    </div>
+
+    <section class="card mapcard" aria-label="Peta rute">
+      <div class="maphead">
+        <div class="kick" id="ovKick">–</div>
+        <h2 id="ovTitle">–</h2>
+        <div class="reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="ovReg">Mencari nama daerah …</span></div>
+      </div>
+      <div class="mapwrap">
+        <div id="map" role="img" aria-label="Gambar peta rute aktivitas"></div>
+        <div class="ov-anim" aria-hidden="true">
+          <div id="animRide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true" focusable="false" fill="none">
+  <line x1="20" y1="214" x2="300" y2="214" stroke="#FF0E82" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round" />
+  <g stroke="#FF0E82" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="84" cy="168" r="44" stroke-width="5.5" />
+    <circle cx="236" cy="168" r="44" stroke-width="5.5" />
+    <g>
+      <line x1="84" y1="126" x2="84" y2="210" stroke-width="2" stroke-opacity="0.45" />
+      <line x1="42" y1="168" x2="126" y2="168" stroke-width="2" stroke-opacity="0.45" />
+      <animateTransform attributeName="transform" type="rotate" from="0 84 168" to="360 84 168" dur="1.1s" repeatCount="indefinite" />
+    </g>
+    <g>
+      <line x1="236" y1="126" x2="236" y2="210" stroke-width="2" stroke-opacity="0.45" />
+      <line x1="194" y1="168" x2="278" y2="168" stroke-width="2" stroke-opacity="0.45" />
+      <animateTransform attributeName="transform" type="rotate" from="0 236 168" to="360 236 168" dur="1.1s" repeatCount="indefinite" />
+    </g>
+    <path d="M 84 168 L 146 170 L 204 106 L 122 108 Z M 146 170 L 120 103 M 204 106 L 236 168 M 204 106 L 222 106 C 232 106 232 122 218 122" stroke-width="5" />
+    <line x1="108" y1="103" x2="134" y2="103" stroke-width="6" />
+    <path d="M 120 98 L 161.02 131.56 L 126 170" stroke-width="11" stroke-opacity="0.4">
+      <animate attributeName="d" values="M 120 98 L 161.02 131.56 L 126 170;M 120 98.75 L 163.87 128.48 L 126.68 164.82;M 120 99.3 L 166.64 124.47 L 128.68 160;M 120 99.5 L 169.07 119.53 L 131.86 155.86;M 120 99.3 L 170.89 114.12 L 136 152.68;M 120 98.75 L 171.99 109.06 L 140.82 150.68;M 120 98 L 172.5 105.26 L 146 150;M 120 97.25 L 172.65 103.32 L 151.18 150.68;M 120 96.7 L 172.58 103.39 L 156 152.68;M 120 96.5 L 172.27 105.29 L 160.14 155.86;M 120 96.7 L 171.63 108.67 L 163.32 160;M 120 97.25 L 170.58 113.09 L 165.32 164.82;M 120 98 L 169.05 118.09 L 166 170;M 120 98.75 L 167.02 123.2 L 165.32 175.18;M 120 99.3 L 164.55 128.01 L 163.32 180;M 120 99.5 L 161.74 132.17 L 160.14 184.14;M 120 99.3 L 158.81 135.4 L 156 187.32;M 120 98.75 L 156.1 137.55 L 151.18 189.32;M 120 98 L 154.04 138.63 L 146 190;M 120 97.25 L 152.96 138.75 L 140.82 189.32;M 120 96.7 L 153 138.18 L 136 187.32;M 120 96.5 L 154.05 137.12 L 131.86 184.14;M 120 96.7 L 155.9 135.69 L 128.68 180;M 120 97.25 L 158.3 133.89 L 126.68 175.18;M 120 98 L 161.02 131.56 L 126 170" dur="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M 120 98 L 185.2 66" stroke-width="14">
+      <animate attributeName="d" values="M 120 98 L 185.2 66;M 120 98.75 L 185.16 66.75;M 120 99.3 L 185.04 67.3;M 120 99.5 L 184.85 67.5;M 120 99.3 L 184.6 67.3;M 120 98.75 L 184.31 66.75;M 120 98 L 184 66;M 120 97.25 L 183.69 65.25;M 120 96.7 L 183.4 64.7;M 120 96.5 L 183.15 64.5;M 120 96.7 L 182.96 64.7;M 120 97.25 L 182.84 65.25;M 120 98 L 182.8 66;M 120 98.75 L 182.84 66.75;M 120 99.3 L 182.96 67.3;M 120 99.5 L 183.15 67.5;M 120 99.3 L 183.4 67.3;M 120 98.75 L 183.69 66.75;M 120 98 L 184 66;M 120 97.25 L 184.31 65.25;M 120 96.7 L 184.6 64.7;M 120 96.5 L 184.85 64.5;M 120 96.7 L 185.04 64.7;M 120 97.25 L 185.16 65.25;M 120 98 L 185.2 66" dur="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M 120 98 L 169.05 118.09 L 166 170" stroke-width="12">
+      <animate attributeName="d" values="M 120 98 L 169.05 118.09 L 166 170;M 120 98.75 L 167.02 123.2 L 165.32 175.18;M 120 99.3 L 164.55 128.01 L 163.32 180;M 120 99.5 L 161.74 132.17 L 160.14 184.14;M 120 99.3 L 158.81 135.4 L 156 187.32;M 120 98.75 L 156.1 137.55 L 151.18 189.32;M 120 98 L 154.04 138.63 L 146 190;M 120 97.25 L 152.96 138.75 L 140.82 189.32;M 120 96.7 L 153 138.18 L 136 187.32;M 120 96.5 L 154.05 137.12 L 131.86 184.14;M 120 96.7 L 155.9 135.69 L 128.68 180;M 120 97.25 L 158.3 133.89 L 126.68 175.18;M 120 98 L 161.02 131.56 L 126 170;M 120 98.75 L 163.87 128.48 L 126.68 164.82;M 120 99.3 L 166.64 124.47 L 128.68 160;M 120 99.5 L 169.07 119.53 L 131.86 155.86;M 120 99.3 L 170.89 114.12 L 136 152.68;M 120 98.75 L 171.99 109.06 L 140.82 150.68;M 120 98 L 172.5 105.26 L 146 150;M 120 97.25 L 172.65 103.32 L 151.18 150.68;M 120 96.7 L 172.58 103.39 L 156 152.68;M 120 96.5 L 172.27 105.29 L 160.14 155.86;M 120 96.7 L 171.63 108.67 L 163.32 160;M 120 97.25 L 170.58 113.09 L 165.32 164.82;M 120 98 L 169.05 118.09 L 166 170" dur="1.1s" repeatCount="indefinite" />
+    </path>
+    <path d="M 185.2 66 L 188.72 97.81 L 218 108" stroke-width="9.5">
+      <animate attributeName="d" values="M 185.2 66 L 188.72 97.81 L 218 108;M 185.16 66.75 L 188.47 98.58 L 218 108;M 185.04 67.3 L 188.29 99.13 L 218 108;M 184.85 67.5 L 188.24 99.32 L 218 108;M 184.6 67.3 L 188.31 99.08 L 218 108;M 184.31 66.75 L 188.5 98.47 L 218 108;M 184 66 L 188.78 97.64 L 218 108;M 183.69 65.25 L 189.1 96.79 L 218 108;M 183.4 64.7 L 189.36 96.14 L 218 108;M 183.15 64.5 L 189.47 95.87 L 218 108;M 182.96 64.7 L 189.4 96.05 L 218 108;M 182.84 65.25 L 189.16 96.62 L 218 108;M 182.8 66 L 188.86 97.42 L 218 108;M 182.84 66.75 L 188.58 98.23 L 218 108;M 182.96 67.3 L 188.39 98.84 L 218 108;M 183.15 67.5 L 188.31 99.08 L 218 108;M 183.4 67.3 L 188.36 98.91 L 218 108;M 183.69 66.75 L 188.53 98.38 L 218 108;M 184 66 L 188.78 97.64 L 218 108;M 184.31 65.25 L 189.06 96.9 L 218 108;M 184.6 64.7 L 189.27 96.36 L 218 108;M 184.85 64.5 L 189.34 96.18 L 218 108;M 185.04 64.7 L 189.24 96.42 L 218 108;M 185.16 65.25 L 189.01 97.02 L 218 108;M 185.2 66 L 188.72 97.81 L 218 108" dur="1.1s" repeatCount="indefinite" />
+    </path>
+  </g>
+  <circle cx="206.2" cy="47" r="14" fill="#FF0E82">
+    <animate attributeName="cx" values="206.2;206.16;206.04;205.85;205.6;205.31;205;204.69;204.4;204.15;203.96;203.84;203.8;203.84;203.96;204.15;204.4;204.69;205;205.31;205.6;205.85;206.04;206.16;206.2" dur="1.1s" repeatCount="indefinite" />
+    <animate attributeName="cy" values="47;47.75;48.3;48.5;48.3;47.75;47;46.25;45.7;45.5;45.7;46.25;47;47.75;48.3;48.5;48.3;47.75;47;46.25;45.7;45.5;45.7;46.25;47" dur="1.1s" repeatCount="indefinite" />
+  </circle>
+</svg></div>
+          <div id="animRun" class="hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true" focusable="false" fill="none">
+  <line x1="20" y1="215" x2="300" y2="215" stroke="#FF0E82" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round" />
+  <ellipse cx="152" cy="215" rx="41.33" ry="3.2" fill="#FF0E82" fill-opacity="0.237">
+    <animate attributeName="rx" values="41.33;42.62;42.62;42.22;41.89;41.17;39.56;35.74;31.03;28.89;31.75;37.19;41.33;42.62;42.62;42.22;41.89;41.17;39.56;35.74;31.03;28.89;31.75;37.19;41.33" dur="0.76s" repeatCount="indefinite" />
+    <animate attributeName="fill-opacity" values="0.237;0.248;0.248;0.244;0.242;0.235;0.221;0.188;0.147;0.128;0.153;0.2;0.237;0.248;0.248;0.244;0.242;0.235;0.221;0.188;0.147;0.128;0.153;0.2;0.237" dur="0.76s" repeatCount="indefinite" />
+  </ellipse>
+  <g fill="#FF0E82" opacity="0.38">
+    <path d="M 163.67 72.7 L 180.49 95.13 A 3.8 3.8 0 0 0 186.79 90.87 L 172.29 66.88 A 5.2 5.2 0 0 0 163.67 72.7 Z"><animate attributeName="d" values="M 163.67 72.7 L 180.49 95.13 A 3.8 3.8 0 0 0 186.79 90.87 L 172.29 66.88 A 5.2 5.2 0 0 0 163.67 72.7 Z;M 162.6 73.36 L 174.59 98.7 A 3.8 3.8 0 0 0 181.61 95.8 L 172.22 69.38 A 5.2 5.2 0 0 0 162.6 73.36 Z;M 161.81 72.35 L 167.1 99.89 A 3.8 3.8 0 0 0 174.62 98.83 L 172.11 70.91 A 5.2 5.2 0 0 0 161.81 72.35 Z;M 161.48 70.96 L 159.94 98.95 A 3.8 3.8 0 0 0 167.5 99.75 L 171.82 72.04 A 5.2 5.2 0 0 0 161.48 70.96 Z;M 161.79 69.87 L 153.94 96.79 A 3.8 3.8 0 0 0 161.12 99.27 L 171.61 73.27 A 5.2 5.2 0 0 0 161.79 69.87 Z;M 162.47 68.53 L 148.91 93.07 A 3.8 3.8 0 0 0 155.37 97.07 L 171.31 74.01 A 5.2 5.2 0 0 0 162.47 68.53 Z;M 162.75 66.19 L 145.05 87.94 A 3.8 3.8 0 0 0 150.69 93.02 L 170.47 73.15 A 5.2 5.2 0 0 0 162.75 66.19 Z;M 161.95 61.06 L 141.73 80.48 A 3.8 3.8 0 0 0 146.71 86.22 L 168.77 68.92 A 5.2 5.2 0 0 0 161.95 61.06 Z;M 160.55 54.85 L 138.83 72.58 A 3.8 3.8 0 0 0 143.33 78.7 L 166.71 63.23 A 5.2 5.2 0 0 0 160.55 54.85 Z;M 159.41 51.82 L 136.98 68.64 A 3.8 3.8 0 0 0 141.24 74.94 L 165.23 60.44 A 5.2 5.2 0 0 0 159.41 51.82 Z;M 158.87 54.79 L 136.32 71.43 A 3.8 3.8 0 0 0 140.52 77.77 L 164.63 63.45 A 5.2 5.2 0 0 0 158.87 54.79 Z;M 158.61 60.88 L 136.58 78.21 A 3.8 3.8 0 0 0 140.98 84.41 L 164.63 69.36 A 5.2 5.2 0 0 0 158.61 60.88 Z;M 158.64 65.81 L 138.09 84.88 A 3.8 3.8 0 0 0 142.97 90.7 L 165.32 73.77 A 5.2 5.2 0 0 0 158.64 65.81 Z;M 159.02 67.91 L 141.43 89.74 A 3.8 3.8 0 0 0 147.11 94.8 L 166.78 74.83 A 5.2 5.2 0 0 0 159.02 67.91 Z;M 159.82 68.99 L 146.81 93.82 A 3.8 3.8 0 0 0 153.35 97.68 L 168.78 74.27 A 5.2 5.2 0 0 0 159.82 68.99 Z;M 161 69.89 L 153.69 96.96 A 3.8 3.8 0 0 0 160.91 99.3 L 170.9 73.11 A 5.2 5.2 0 0 0 161 69.89 Z;M 162.95 71.26 L 162.69 99.29 A 3.8 3.8 0 0 0 170.27 99.75 L 173.33 71.88 A 5.2 5.2 0 0 0 162.95 71.26 Z;M 165.49 72.4 L 172.93 99.42 A 3.8 3.8 0 0 0 180.35 97.78 L 175.65 70.14 A 5.2 5.2 0 0 0 165.49 72.4 Z;M 167.44 71.95 L 180.96 96.51 A 3.8 3.8 0 0 0 187.8 93.17 L 176.78 67.39 A 5.2 5.2 0 0 0 167.44 71.95 Z;M 167.94 68.07 L 185.64 89.81 A 3.8 3.8 0 0 0 191.76 85.31 L 176.32 61.91 A 5.2 5.2 0 0 0 167.94 68.07 Z;M 167.53 62.66 L 188.03 81.78 A 3.8 3.8 0 0 0 193.49 76.48 L 174.99 55.42 A 5.2 5.2 0 0 0 167.53 62.66 Z;M 166.84 59.99 L 188.59 77.69 A 3.8 3.8 0 0 0 193.67 72.05 L 173.8 52.27 A 5.2 5.2 0 0 0 166.84 59.99 Z;M 165.99 62.92 L 187.42 81.01 A 3.8 3.8 0 0 0 192.6 75.45 L 173.09 55.32 A 5.2 5.2 0 0 0 165.99 62.92 Z;M 164.83 68.59 L 184.58 88.49 A 3.8 3.8 0 0 0 190.24 83.41 L 172.57 61.65 A 5.2 5.2 0 0 0 164.83 68.59 Z;M 163.67 72.7 L 180.49 95.13 A 3.8 3.8 0 0 0 186.79 90.87 L 172.29 66.88 A 5.2 5.2 0 0 0 163.67 72.7 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 186.45 95.71 L 203.22 76.47 A 2.6 2.6 0 0 0 199.48 72.85 L 180.83 90.29 A 3.9 3.9 0 0 0 186.45 95.71 Z"><animate attributeName="d" values="M 186.45 95.71 L 203.22 76.47 A 2.6 2.6 0 0 0 199.48 72.85 L 180.83 90.29 A 3.9 3.9 0 0 0 186.45 95.71 Z;M 180.05 100.63 L 201.48 86.75 A 2.6 2.6 0 0 0 198.88 82.25 L 176.15 93.87 A 3.9 3.9 0 0 0 180.05 100.63 Z;M 171.54 103.2 L 196.42 97.49 A 2.6 2.6 0 0 0 195.52 92.37 L 170.18 95.52 A 3.9 3.9 0 0 0 171.54 103.2 Z;M 163.04 103.19 L 188.38 106.34 A 2.6 2.6 0 0 0 189.28 101.22 L 164.4 95.51 A 3.9 3.9 0 0 0 163.04 103.19 Z;M 155.58 101.41 L 178.31 113.03 A 2.6 2.6 0 0 0 180.91 108.53 L 159.48 94.65 A 3.9 3.9 0 0 0 155.58 101.41 Z;M 149.15 97.58 L 166.54 116.27 A 2.6 2.6 0 0 0 170.52 112.93 L 155.13 92.56 A 3.9 3.9 0 0 0 149.15 97.58 Z;M 144.31 92.07 L 155.86 114.84 A 2.6 2.6 0 0 0 160.62 112.72 L 151.43 88.89 A 3.9 3.9 0 0 0 144.31 92.07 Z;M 140.43 84.26 L 147.67 108.75 A 2.6 2.6 0 0 0 152.73 107.53 L 148.01 82.44 A 3.9 3.9 0 0 0 140.43 84.26 Z;M 137.21 76.12 L 141.66 101.26 A 2.6 2.6 0 0 0 146.82 100.62 L 144.95 75.16 A 3.9 3.9 0 0 0 137.21 76.12 Z;M 135.22 72.06 L 138.3 97.41 A 2.6 2.6 0 0 0 143.48 97.05 L 143 71.52 A 3.9 3.9 0 0 0 135.22 72.06 Z;M 134.53 74.84 L 137.4 100.21 A 2.6 2.6 0 0 0 142.6 99.89 L 142.31 74.36 A 3.9 3.9 0 0 0 134.53 74.84 Z;M 134.9 81.75 L 139.06 106.94 A 2.6 2.6 0 0 0 144.22 106.36 L 142.66 80.87 A 3.9 3.9 0 0 0 134.9 81.75 Z;M 136.75 88.73 L 144.18 113.16 A 2.6 2.6 0 0 0 149.22 111.9 L 144.31 86.85 A 3.9 3.9 0 0 0 136.75 88.73 Z;M 140.82 94.09 L 153.88 116.03 A 2.6 2.6 0 0 0 158.48 113.61 L 147.72 90.45 A 3.9 3.9 0 0 0 140.82 94.09 Z;M 147.39 98.57 L 166.75 115.22 A 2.6 2.6 0 0 0 170.33 111.46 L 152.77 92.93 A 3.9 3.9 0 0 0 147.39 98.57 Z;M 155.71 101.69 L 179.54 110.88 A 2.6 2.6 0 0 0 181.66 106.12 L 158.89 94.57 A 3.9 3.9 0 0 0 155.71 101.69 Z;M 166.29 103.42 L 191.82 103.37 A 2.6 2.6 0 0 0 192.08 98.17 L 166.67 95.62 A 3.9 3.9 0 0 0 166.29 103.42 Z;M 177.94 102.28 L 201.55 92.55 A 2.6 2.6 0 0 0 199.81 87.65 L 175.34 94.92 A 3.9 3.9 0 0 0 177.94 102.28 Z;M 186.78 97.91 L 206.07 81.19 A 2.6 2.6 0 0 0 202.87 77.09 L 181.98 91.77 A 3.9 3.9 0 0 0 186.78 97.91 Z;M 191.76 89.98 L 206.57 69.18 A 2.6 2.6 0 0 0 202.49 65.96 L 185.64 85.14 A 3.9 3.9 0 0 0 191.76 89.98 Z;M 194.19 80.99 L 205.21 57.96 A 2.6 2.6 0 0 0 200.65 55.48 L 187.33 77.27 A 3.9 3.9 0 0 0 194.19 80.99 Z;M 194.69 76.46 L 203.88 52.63 A 2.6 2.6 0 0 0 199.12 50.51 L 187.57 73.28 A 3.9 3.9 0 0 0 194.69 76.46 Z;M 193.52 79.93 L 203.44 56.4 A 2.6 2.6 0 0 0 198.76 54.14 L 186.5 76.53 A 3.9 3.9 0 0 0 193.52 79.93 Z;M 190.68 88.07 L 203.44 65.95 A 2.6 2.6 0 0 0 199.08 63.13 L 184.14 83.83 A 3.9 3.9 0 0 0 190.68 88.07 Z;M 186.45 95.71 L 203.22 76.47 A 2.6 2.6 0 0 0 199.48 72.85 L 180.83 90.29 A 3.9 3.9 0 0 0 186.45 95.71 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 138.58 116 L 123.95 159.7 A 5.2 5.2 0 0 0 133.59 163.6 L 153.42 122 A 8 8 0 0 0 138.58 116 Z"><animate attributeName="d" values="M 138.58 116 L 123.95 159.7 A 5.2 5.2 0 0 0 133.59 163.6 L 153.42 122 A 8 8 0 0 0 138.58 116 Z;M 138.13 119.02 L 132.72 164.79 A 5.2 5.2 0 0 0 142.96 166.63 L 153.87 121.86 A 8 8 0 0 0 138.13 119.02 Z;M 138.01 120.87 L 143.31 166.65 A 5.2 5.2 0 0 0 153.69 166.09 L 153.99 120.01 A 8 8 0 0 0 138.01 120.87 Z;M 138.39 122.47 L 155.26 165.36 A 5.2 5.2 0 0 0 165.16 162.14 L 153.61 117.53 A 8 8 0 0 0 138.39 122.47 Z;M 139.67 124.52 L 170.02 159.2 A 5.2 5.2 0 0 0 178.24 152.84 L 152.33 114.74 A 8 8 0 0 0 139.67 124.52 Z;M 141.87 125.66 L 182.73 146.99 A 5.2 5.2 0 0 0 188.09 138.07 L 150.13 111.96 A 8 8 0 0 0 141.87 125.66 Z;M 143.53 124.61 L 188.14 136.16 A 5.2 5.2 0 0 0 191.36 126.26 L 148.47 109.39 A 8 8 0 0 0 143.53 124.61 Z;M 143.39 120.26 L 187.78 132.62 A 5.2 5.2 0 0 0 191.18 122.78 L 148.61 105.14 A 8 8 0 0 0 143.39 120.26 Z;M 142.21 114.45 L 184.03 133.8 A 5.2 5.2 0 0 0 188.97 124.64 L 149.79 100.37 A 8 8 0 0 0 142.21 114.45 Z;M 141.07 111.3 L 179.05 137.42 A 5.2 5.2 0 0 0 185.45 129.22 L 150.93 98.7 A 8 8 0 0 0 141.07 111.3 Z;M 140.28 113.81 L 174.45 144.74 A 5.2 5.2 0 0 0 181.89 137.46 L 151.72 102.63 A 8 8 0 0 0 140.28 113.81 Z;M 139.55 119.07 L 169.04 154.48 A 5.2 5.2 0 0 0 177.42 148.32 L 152.45 109.59 A 8 8 0 0 0 139.55 119.07 Z;M 138.94 122.76 L 163.01 162.06 A 5.2 5.2 0 0 0 172.19 157.18 L 153.06 115.24 A 8 8 0 0 0 138.94 122.76 Z;M 138.48 123.16 L 156.73 165.48 A 5.2 5.2 0 0 0 166.51 161.94 L 153.52 117.72 A 8 8 0 0 0 138.48 123.16 Z;M 138.16 122.03 L 150.06 166.56 A 5.2 5.2 0 0 0 160.26 164.48 L 153.84 118.85 A 8 8 0 0 0 138.16 122.03 Z;M 138 120.28 L 142.41 166.15 A 5.2 5.2 0 0 0 152.81 165.79 L 154 119.72 A 8 8 0 0 0 138 120.28 Z;M 138.12 118.23 L 132.83 164.01 A 5.2 5.2 0 0 0 143.07 165.83 L 153.88 121.03 A 8 8 0 0 0 138.12 118.23 Z;M 138.65 115.65 L 123.05 159.02 A 5.2 5.2 0 0 0 132.61 163.12 L 153.35 121.97 A 8 8 0 0 0 138.65 115.65 Z;M 139.37 112.53 L 115.97 152.23 A 5.2 5.2 0 0 0 124.59 158.05 L 152.63 121.47 A 8 8 0 0 0 139.37 112.53 Z;M 140.03 107.37 L 111.47 143.54 A 5.2 5.2 0 0 0 119.23 150.46 L 151.97 118.03 A 8 8 0 0 0 140.03 107.37 Z;M 140.55 101.55 L 108.76 134.91 A 5.2 5.2 0 0 0 115.84 142.53 L 151.45 113.27 A 8 8 0 0 0 140.55 101.55 Z;M 140.65 99.06 L 108.34 131.92 A 5.2 5.2 0 0 0 115.3 139.64 L 151.35 110.94 A 8 8 0 0 0 140.65 99.06 Z;M 140.13 102.78 L 110.93 138.43 A 5.2 5.2 0 0 0 118.55 145.49 L 151.87 113.66 A 8 8 0 0 0 140.13 102.78 Z;M 139.3 109.95 L 116.47 149.98 A 5.2 5.2 0 0 0 125.17 155.68 L 152.7 118.71 A 8 8 0 0 0 139.3 109.95 Z;M 138.58 116 L 123.95 159.7 A 5.2 5.2 0 0 0 133.59 163.6 L 153.42 122 A 8 8 0 0 0 138.58 116 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 132.91 158.18 L 102.37 125.06 A 3.3 3.3 0 0 0 97.31 129.3 L 124.63 165.12 A 5.4 5.4 0 0 0 132.91 158.18 Z"><animate attributeName="d" values="M 132.91 158.18 L 102.37 125.06 A 3.3 3.3 0 0 0 97.31 129.3 L 124.63 165.12 A 5.4 5.4 0 0 0 132.91 158.18 Z;M 141.49 161.73 L 106.9 132.87 A 3.3 3.3 0 0 0 102.44 137.73 L 134.19 169.69 A 5.4 5.4 0 0 0 141.49 161.73 Z;M 151.01 161.59 L 110.19 142.53 A 3.3 3.3 0 0 0 107.13 148.37 L 145.99 171.15 A 5.4 5.4 0 0 0 151.01 161.59 Z;M 160.96 158.4 L 116.11 154.22 A 3.3 3.3 0 0 0 115.19 160.76 L 159.46 169.1 A 5.4 5.4 0 0 0 160.96 158.4 Z;M 172.34 150.92 L 130.58 167.81 A 3.3 3.3 0 0 0 132.76 174.03 L 175.92 161.12 A 5.4 5.4 0 0 0 172.34 150.92 Z;M 181.18 139.17 L 154.85 175.72 A 3.3 3.3 0 0 0 160.01 179.82 L 189.64 145.89 A 5.4 5.4 0 0 0 181.18 139.17 Z;M 184.47 130.09 L 177.16 174.54 A 3.3 3.3 0 0 0 183.62 175.92 L 195.03 132.33 A 5.4 5.4 0 0 0 184.47 130.09 Z;M 184.1 128.15 L 189.91 172.82 A 3.3 3.3 0 0 0 196.49 172.28 L 194.86 127.25 A 5.4 5.4 0 0 0 184.1 128.15 Z;M 181.3 130.68 L 195.5 173.43 A 3.3 3.3 0 0 0 201.86 171.65 L 191.7 127.76 A 5.4 5.4 0 0 0 181.3 130.68 Z;M 177.24 135.34 L 196.05 176.28 A 3.3 3.3 0 0 0 202.17 173.8 L 187.26 131.3 A 5.4 5.4 0 0 0 177.24 135.34 Z;M 173.22 143.26 L 193.12 183.67 A 3.3 3.3 0 0 0 199.18 181.03 L 183.12 138.94 A 5.4 5.4 0 0 0 173.22 143.26 Z;M 168.17 153.29 L 185.86 194.72 A 3.3 3.3 0 0 0 192.04 192.42 L 178.29 149.51 A 5.4 5.4 0 0 0 168.17 153.29 Z;M 162.36 160.93 L 175.29 204.08 A 3.3 3.3 0 0 0 181.69 202.48 L 172.84 158.31 A 5.4 5.4 0 0 0 162.36 160.93 Z;M 156.23 163.98 L 160.53 208.82 A 3.3 3.3 0 0 0 167.13 208.5 L 167.01 163.44 A 5.4 5.4 0 0 0 156.23 163.98 Z;M 149.87 164.42 L 142.8 208.91 A 3.3 3.3 0 0 0 149.26 210.25 L 160.45 166.62 A 5.4 5.4 0 0 0 149.87 164.42 Z;M 142.68 163.77 L 126.3 205.74 A 3.3 3.3 0 0 0 132.32 208.42 L 152.54 168.17 A 5.4 5.4 0 0 0 142.68 163.77 Z;M 133.25 162.27 L 112.98 202.5 A 3.3 3.3 0 0 0 118.72 205.74 L 142.65 167.57 A 5.4 5.4 0 0 0 133.25 162.27 Z;M 123.28 158.16 L 100.81 197.2 A 3.3 3.3 0 0 0 106.37 200.76 L 132.38 163.98 A 5.4 5.4 0 0 0 123.28 158.16 Z;M 116.27 151.53 L 87.72 186.37 A 3.3 3.3 0 0 0 92.62 190.79 L 124.29 158.75 A 5.4 5.4 0 0 0 116.27 151.53 Z;M 113.01 142.13 L 73.35 163.48 A 3.3 3.3 0 0 0 76.21 169.44 L 117.69 151.87 A 5.4 5.4 0 0 0 113.01 142.13 Z;M 112.58 133.33 L 67.53 133.09 A 3.3 3.3 0 0 0 67.19 139.69 L 112.02 144.11 A 5.4 5.4 0 0 0 112.58 133.33 Z;M 114.19 130.93 L 72.82 113.08 A 3.3 3.3 0 0 0 69.92 119.02 L 109.45 140.63 A 5.4 5.4 0 0 0 114.19 130.93 Z;M 118.22 137.83 L 82.47 110.43 A 3.3 3.3 0 0 0 78.21 115.47 L 111.26 146.09 A 5.4 5.4 0 0 0 118.22 137.83 Z;M 124.88 149.27 L 93.62 116.82 A 3.3 3.3 0 0 0 88.66 121.18 L 116.76 156.39 A 5.4 5.4 0 0 0 124.88 149.27 Z;M 132.91 158.18 L 102.37 125.06 A 3.3 3.3 0 0 0 97.31 129.3 L 124.63 165.12 A 5.4 5.4 0 0 0 132.91 158.18 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 103 122.47 L 84.24 128.7 A 2.3 2.3 0 0 0 85.36 133.16 L 104.84 129.85 A 3.8 3.8 0 0 0 103 122.47 Z"><animate attributeName="d" values="M 103 122.47 L 84.24 128.7 A 2.3 2.3 0 0 0 85.36 133.16 L 104.84 129.85 A 3.8 3.8 0 0 0 103 122.47 Z;M 106.84 130.07 L 89.68 139.85 A 2.3 2.3 0 0 0 91.64 144.01 L 110.1 136.93 A 3.8 3.8 0 0 0 106.84 130.07 Z;M 108.98 139.8 L 96.02 154.71 A 2.3 2.3 0 0 0 99.26 157.99 L 114.32 145.2 A 3.8 3.8 0 0 0 108.98 139.8 Z;M 113.7 152.18 L 107.71 171 A 2.3 2.3 0 0 0 111.97 172.72 L 120.74 155.02 A 3.8 3.8 0 0 0 113.7 152.18 Z;M 127.4 167.21 L 131.25 186.59 A 2.3 2.3 0 0 0 135.81 186.03 L 134.94 166.29 A 3.8 3.8 0 0 0 127.4 167.21 Z;M 151.82 176.97 L 165.58 191.15 A 2.3 2.3 0 0 0 169.12 188.21 L 157.66 172.11 A 3.8 3.8 0 0 0 151.82 176.97 Z;M 175.08 177.18 L 193.9 183.17 A 2.3 2.3 0 0 0 195.62 178.91 L 177.92 170.14 A 3.8 3.8 0 0 0 175.08 177.18 Z;M 188.99 176.34 L 208.69 174.89 A 2.3 2.3 0 0 0 208.71 170.29 L 189.01 168.74 A 3.8 3.8 0 0 0 188.99 176.34 Z;M 195.77 177.4 L 214.17 170.2 A 2.3 2.3 0 0 0 212.83 165.8 L 193.55 170.14 A 3.8 3.8 0 0 0 195.77 177.4 Z;M 197.01 180.3 L 214.05 170.32 A 2.3 2.3 0 0 0 212.03 166.18 L 193.67 173.46 A 3.8 3.8 0 0 0 197.01 180.3 Z;M 193.69 187.45 L 211.37 178.66 A 2.3 2.3 0 0 0 209.65 174.4 L 190.83 180.41 A 3.8 3.8 0 0 0 193.69 187.45 Z;M 185.46 198.03 L 204.62 193.17 A 2.3 2.3 0 0 0 203.82 188.63 L 184.16 190.55 A 3.8 3.8 0 0 0 185.46 198.03 Z;M 174.29 207.08 L 193.99 205.58 A 2.3 2.3 0 0 0 193.99 200.98 L 174.29 199.48 A 3.8 3.8 0 0 0 174.29 207.08 Z;M 159.57 212.39 L 179.29 211.22 A 2.3 2.3 0 0 0 179.37 206.62 L 159.69 204.79 A 3.8 3.8 0 0 0 159.57 212.39 Z;M 141.85 213.4 L 161.54 211.8 A 2.3 2.3 0 0 0 161.52 207.2 L 141.81 205.8 A 3.8 3.8 0 0 0 141.85 213.4 Z;M 124.73 210.42 L 144.49 210.99 A 2.3 2.3 0 0 0 144.97 206.41 L 125.53 202.86 A 3.8 3.8 0 0 0 124.73 210.42 Z;M 110.41 205.71 L 128.8 212.95 A 2.3 2.3 0 0 0 130.8 208.81 L 113.73 198.87 A 3.8 3.8 0 0 0 110.41 205.71 Z;M 98.03 197.88 L 111.02 212.78 A 2.3 2.3 0 0 0 114.7 210.02 L 104.13 193.34 A 3.8 3.8 0 0 0 98.03 197.88 Z;M 85.7 185.1 L 90.59 204.24 A 2.3 2.3 0 0 0 95.13 203.44 L 93.18 183.78 A 3.8 3.8 0 0 0 85.7 185.1 Z;M 72.19 161.42 L 68.56 180.84 A 2.3 2.3 0 0 0 73 182.02 L 79.53 163.38 A 3.8 3.8 0 0 0 72.19 161.42 Z;M 67.08 130.73 L 55.77 146.93 A 2.3 2.3 0 0 0 59.33 149.85 L 72.96 135.55 A 3.8 3.8 0 0 0 67.08 130.73 Z;M 72.92 110.6 L 57.01 122.31 A 2.3 2.3 0 0 0 59.45 126.21 L 76.94 117.04 A 3.8 3.8 0 0 0 72.92 110.6 Z;M 83.02 107.96 L 64.97 115.99 A 2.3 2.3 0 0 0 66.51 120.33 L 85.58 115.12 A 3.8 3.8 0 0 0 83.02 107.96 Z;M 94.4 114.36 L 75.52 120.2 A 2.3 2.3 0 0 0 76.54 124.68 L 96.08 121.78 A 3.8 3.8 0 0 0 94.4 114.36 Z;M 103 122.47 L 84.24 128.7 A 2.3 2.3 0 0 0 85.36 133.16 L 104.84 129.85 A 3.8 3.8 0 0 0 103 122.47 Z" dur="0.76s" repeatCount="indefinite" /></path>
+  </g>
+  <g fill="#FF0E82">
+    <path d="M 153.05 121.85 L 175.49 74.84 A 10.8 10.8 0 0 0 155.47 66.74 L 138.95 116.15 A 7.6 7.6 0 0 0 153.05 121.85 Z"><animate attributeName="d" values="M 153.05 121.85 L 175.49 74.84 A 10.8 10.8 0 0 0 155.47 66.74 L 138.95 116.15 A 7.6 7.6 0 0 0 153.05 121.85 Z;M 153.03 123.34 L 175.8 76.49 A 10.8 10.8 0 0 0 155.84 68.25 L 138.97 117.54 A 7.6 7.6 0 0 0 153.03 123.34 Z;M 152.99 123.43 L 176.37 76.88 A 10.8 10.8 0 0 0 156.51 68.38 L 139.01 117.45 A 7.6 7.6 0 0 0 152.99 123.43 Z;M 152.94 123.09 L 177.02 76.89 A 10.8 10.8 0 0 0 157.28 68.11 L 139.06 116.91 A 7.6 7.6 0 0 0 152.94 123.09 Z;M 152.88 122.86 L 177.9 77.17 A 10.8 10.8 0 0 0 158.36 67.97 L 139.12 116.4 A 7.6 7.6 0 0 0 152.88 122.86 Z;M 152.8 122.2 L 178.86 77.09 A 10.8 10.8 0 0 0 159.52 67.45 L 139.2 115.42 A 7.6 7.6 0 0 0 152.8 122.2 Z;M 152.77 120.45 L 179.23 75.57 A 10.8 10.8 0 0 0 159.99 65.77 L 139.23 113.55 A 7.6 7.6 0 0 0 152.77 120.45 Z;M 152.83 116.04 L 178.56 70.74 A 10.8 10.8 0 0 0 159.16 61.24 L 139.17 109.36 A 7.6 7.6 0 0 0 152.83 116.04 Z;M 152.92 110.55 L 177.3 64.5 A 10.8 10.8 0 0 0 157.62 55.58 L 139.08 104.27 A 7.6 7.6 0 0 0 152.92 110.55 Z;M 153 107.97 L 176.26 61.35 A 10.8 10.8 0 0 0 156.38 52.91 L 139 102.03 A 7.6 7.6 0 0 0 153 107.97 Z;M 153.03 111.11 L 175.75 64.22 A 10.8 10.8 0 0 0 155.77 56.02 L 138.97 105.33 A 7.6 7.6 0 0 0 153.03 111.11 Z;M 153.05 117.18 L 175.49 70.17 A 10.8 10.8 0 0 0 155.47 62.07 L 138.95 111.48 A 7.6 7.6 0 0 0 153.05 117.18 Z;M 153.05 121.85 L 175.49 74.84 A 10.8 10.8 0 0 0 155.47 66.74 L 138.95 116.15 A 7.6 7.6 0 0 0 153.05 121.85 Z;M 153.03 123.34 L 175.8 76.49 A 10.8 10.8 0 0 0 155.84 68.25 L 138.97 117.54 A 7.6 7.6 0 0 0 153.03 123.34 Z;M 152.99 123.43 L 176.37 76.88 A 10.8 10.8 0 0 0 156.51 68.38 L 139.01 117.45 A 7.6 7.6 0 0 0 152.99 123.43 Z;M 152.94 123.09 L 177.02 76.89 A 10.8 10.8 0 0 0 157.28 68.11 L 139.06 116.91 A 7.6 7.6 0 0 0 152.94 123.09 Z;M 152.88 122.86 L 177.9 77.17 A 10.8 10.8 0 0 0 158.36 67.97 L 139.12 116.4 A 7.6 7.6 0 0 0 152.88 122.86 Z;M 152.8 122.2 L 178.86 77.09 A 10.8 10.8 0 0 0 159.52 67.45 L 139.2 115.42 A 7.6 7.6 0 0 0 152.8 122.2 Z;M 152.77 120.45 L 179.23 75.57 A 10.8 10.8 0 0 0 159.99 65.77 L 139.23 113.55 A 7.6 7.6 0 0 0 152.77 120.45 Z;M 152.83 116.04 L 178.56 70.74 A 10.8 10.8 0 0 0 159.16 61.24 L 139.17 109.36 A 7.6 7.6 0 0 0 152.83 116.04 Z;M 152.92 110.55 L 177.3 64.5 A 10.8 10.8 0 0 0 157.62 55.58 L 139.08 104.27 A 7.6 7.6 0 0 0 152.92 110.55 Z;M 153 107.97 L 176.26 61.35 A 10.8 10.8 0 0 0 156.38 52.91 L 139 102.03 A 7.6 7.6 0 0 0 153 107.97 Z;M 153.03 111.11 L 175.75 64.22 A 10.8 10.8 0 0 0 155.77 56.02 L 138.97 105.33 A 7.6 7.6 0 0 0 153.03 111.11 Z;M 153.05 117.18 L 175.49 70.17 A 10.8 10.8 0 0 0 155.47 62.07 L 138.95 111.48 A 7.6 7.6 0 0 0 153.05 117.18 Z;M 153.05 121.85 L 175.49 74.84 A 10.8 10.8 0 0 0 155.47 66.74 L 138.95 116.15 A 7.6 7.6 0 0 0 153.05 121.85 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 169.77 73.74 L 174.44 65.17 A 4.2 4.2 0 0 0 167.52 60.41 L 161.19 67.84 A 5.2 5.2 0 0 0 169.77 73.74 Z"><animate attributeName="d" values="M 169.77 73.74 L 174.44 65.17 A 4.2 4.2 0 0 0 167.52 60.41 L 161.19 67.84 A 5.2 5.2 0 0 0 169.77 73.74 Z;M 170.11 75.32 L 174.78 66.75 A 4.2 4.2 0 0 0 167.86 61.99 L 161.53 69.42 A 5.2 5.2 0 0 0 170.11 75.32 Z;M 170.73 75.58 L 175.4 67.01 A 4.2 4.2 0 0 0 168.48 62.25 L 162.15 69.68 A 5.2 5.2 0 0 0 170.73 75.58 Z;M 171.44 75.45 L 176.11 66.88 A 4.2 4.2 0 0 0 169.19 62.12 L 162.86 69.55 A 5.2 5.2 0 0 0 171.44 75.45 Z;M 172.42 75.52 L 177.09 66.95 A 4.2 4.2 0 0 0 170.17 62.19 L 163.84 69.62 A 5.2 5.2 0 0 0 172.42 75.52 Z;M 173.48 75.22 L 178.15 66.65 A 4.2 4.2 0 0 0 171.23 61.89 L 164.9 69.32 A 5.2 5.2 0 0 0 173.48 75.22 Z;M 173.9 73.62 L 178.57 65.05 A 4.2 4.2 0 0 0 171.65 60.29 L 165.32 67.72 A 5.2 5.2 0 0 0 173.9 73.62 Z;M 173.15 68.94 L 177.82 60.37 A 4.2 4.2 0 0 0 170.9 55.61 L 164.57 63.04 A 5.2 5.2 0 0 0 173.15 68.94 Z;M 171.75 62.99 L 176.42 54.42 A 4.2 4.2 0 0 0 169.5 49.66 L 163.17 57.09 A 5.2 5.2 0 0 0 171.75 62.99 Z;M 170.61 60.08 L 175.28 51.51 A 4.2 4.2 0 0 0 168.36 46.75 L 162.03 54.18 A 5.2 5.2 0 0 0 170.61 60.08 Z;M 170.05 63.07 L 174.72 54.5 A 4.2 4.2 0 0 0 167.8 49.74 L 161.47 57.17 A 5.2 5.2 0 0 0 170.05 63.07 Z;M 169.77 69.07 L 174.44 60.5 A 4.2 4.2 0 0 0 167.52 55.74 L 161.19 63.17 A 5.2 5.2 0 0 0 169.77 69.07 Z;M 169.77 73.74 L 174.44 65.17 A 4.2 4.2 0 0 0 167.52 60.41 L 161.19 67.84 A 5.2 5.2 0 0 0 169.77 73.74 Z;M 170.11 75.32 L 174.78 66.75 A 4.2 4.2 0 0 0 167.86 61.99 L 161.53 69.42 A 5.2 5.2 0 0 0 170.11 75.32 Z;M 170.73 75.58 L 175.4 67.01 A 4.2 4.2 0 0 0 168.48 62.25 L 162.15 69.68 A 5.2 5.2 0 0 0 170.73 75.58 Z;M 171.44 75.45 L 176.11 66.88 A 4.2 4.2 0 0 0 169.19 62.12 L 162.86 69.55 A 5.2 5.2 0 0 0 171.44 75.45 Z;M 172.42 75.52 L 177.09 66.95 A 4.2 4.2 0 0 0 170.17 62.19 L 163.84 69.62 A 5.2 5.2 0 0 0 172.42 75.52 Z;M 173.48 75.22 L 178.15 66.65 A 4.2 4.2 0 0 0 171.23 61.89 L 164.9 69.32 A 5.2 5.2 0 0 0 173.48 75.22 Z;M 173.9 73.62 L 178.57 65.05 A 4.2 4.2 0 0 0 171.65 60.29 L 165.32 67.72 A 5.2 5.2 0 0 0 173.9 73.62 Z;M 173.15 68.94 L 177.82 60.37 A 4.2 4.2 0 0 0 170.9 55.61 L 164.57 63.04 A 5.2 5.2 0 0 0 173.15 68.94 Z;M 171.75 62.99 L 176.42 54.42 A 4.2 4.2 0 0 0 169.5 49.66 L 163.17 57.09 A 5.2 5.2 0 0 0 171.75 62.99 Z;M 170.61 60.08 L 175.28 51.51 A 4.2 4.2 0 0 0 168.36 46.75 L 162.03 54.18 A 5.2 5.2 0 0 0 170.61 60.08 Z;M 170.05 63.07 L 174.72 54.5 A 4.2 4.2 0 0 0 167.8 49.74 L 161.47 57.17 A 5.2 5.2 0 0 0 170.05 63.07 Z;M 169.77 69.07 L 174.44 60.5 A 4.2 4.2 0 0 0 167.52 55.74 L 161.19 63.17 A 5.2 5.2 0 0 0 169.77 69.07 Z;M 169.77 73.74 L 174.44 65.17 A 4.2 4.2 0 0 0 167.52 60.41 L 161.19 67.84 A 5.2 5.2 0 0 0 169.77 73.74 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 138.94 122.76 L 163.01 162.06 A 5.2 5.2 0 0 0 172.19 157.18 L 153.06 115.24 A 8 8 0 0 0 138.94 122.76 Z"><animate attributeName="d" values="M 138.94 122.76 L 163.01 162.06 A 5.2 5.2 0 0 0 172.19 157.18 L 153.06 115.24 A 8 8 0 0 0 138.94 122.76 Z;M 138.48 123.16 L 156.73 165.48 A 5.2 5.2 0 0 0 166.51 161.94 L 153.52 117.72 A 8 8 0 0 0 138.48 123.16 Z;M 138.16 122.03 L 150.06 166.56 A 5.2 5.2 0 0 0 160.26 164.48 L 153.84 118.85 A 8 8 0 0 0 138.16 122.03 Z;M 138 120.28 L 142.41 166.15 A 5.2 5.2 0 0 0 152.81 165.79 L 154 119.72 A 8 8 0 0 0 138 120.28 Z;M 138.12 118.23 L 132.83 164.01 A 5.2 5.2 0 0 0 143.07 165.83 L 153.88 121.03 A 8 8 0 0 0 138.12 118.23 Z;M 138.65 115.65 L 123.05 159.02 A 5.2 5.2 0 0 0 132.61 163.12 L 153.35 121.97 A 8 8 0 0 0 138.65 115.65 Z;M 139.37 112.53 L 115.97 152.23 A 5.2 5.2 0 0 0 124.59 158.05 L 152.63 121.47 A 8 8 0 0 0 139.37 112.53 Z;M 140.03 107.37 L 111.47 143.54 A 5.2 5.2 0 0 0 119.23 150.46 L 151.97 118.03 A 8 8 0 0 0 140.03 107.37 Z;M 140.55 101.55 L 108.76 134.91 A 5.2 5.2 0 0 0 115.84 142.53 L 151.45 113.27 A 8 8 0 0 0 140.55 101.55 Z;M 140.65 99.06 L 108.34 131.92 A 5.2 5.2 0 0 0 115.3 139.64 L 151.35 110.94 A 8 8 0 0 0 140.65 99.06 Z;M 140.13 102.78 L 110.93 138.43 A 5.2 5.2 0 0 0 118.55 145.49 L 151.87 113.66 A 8 8 0 0 0 140.13 102.78 Z;M 139.3 109.95 L 116.47 149.98 A 5.2 5.2 0 0 0 125.17 155.68 L 152.7 118.71 A 8 8 0 0 0 139.3 109.95 Z;M 138.58 116 L 123.95 159.7 A 5.2 5.2 0 0 0 133.59 163.6 L 153.42 122 A 8 8 0 0 0 138.58 116 Z;M 138.13 119.02 L 132.72 164.79 A 5.2 5.2 0 0 0 142.96 166.63 L 153.87 121.86 A 8 8 0 0 0 138.13 119.02 Z;M 138.01 120.87 L 143.31 166.65 A 5.2 5.2 0 0 0 153.69 166.09 L 153.99 120.01 A 8 8 0 0 0 138.01 120.87 Z;M 138.39 122.47 L 155.26 165.36 A 5.2 5.2 0 0 0 165.16 162.14 L 153.61 117.53 A 8 8 0 0 0 138.39 122.47 Z;M 139.67 124.52 L 170.02 159.2 A 5.2 5.2 0 0 0 178.24 152.84 L 152.33 114.74 A 8 8 0 0 0 139.67 124.52 Z;M 141.87 125.66 L 182.73 146.99 A 5.2 5.2 0 0 0 188.09 138.07 L 150.13 111.96 A 8 8 0 0 0 141.87 125.66 Z;M 143.53 124.61 L 188.14 136.16 A 5.2 5.2 0 0 0 191.36 126.26 L 148.47 109.39 A 8 8 0 0 0 143.53 124.61 Z;M 143.39 120.26 L 187.78 132.62 A 5.2 5.2 0 0 0 191.18 122.78 L 148.61 105.14 A 8 8 0 0 0 143.39 120.26 Z;M 142.21 114.45 L 184.03 133.8 A 5.2 5.2 0 0 0 188.97 124.64 L 149.79 100.37 A 8 8 0 0 0 142.21 114.45 Z;M 141.07 111.3 L 179.05 137.42 A 5.2 5.2 0 0 0 185.45 129.22 L 150.93 98.7 A 8 8 0 0 0 141.07 111.3 Z;M 140.28 113.81 L 174.45 144.74 A 5.2 5.2 0 0 0 181.89 137.46 L 151.72 102.63 A 8 8 0 0 0 140.28 113.81 Z;M 139.55 119.07 L 169.04 154.48 A 5.2 5.2 0 0 0 177.42 148.32 L 152.45 109.59 A 8 8 0 0 0 139.55 119.07 Z;M 138.94 122.76 L 163.01 162.06 A 5.2 5.2 0 0 0 172.19 157.18 L 153.06 115.24 A 8 8 0 0 0 138.94 122.76 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 162.36 160.93 L 175.29 204.08 A 3.3 3.3 0 0 0 181.69 202.48 L 172.84 158.31 A 5.4 5.4 0 0 0 162.36 160.93 Z"><animate attributeName="d" values="M 162.36 160.93 L 175.29 204.08 A 3.3 3.3 0 0 0 181.69 202.48 L 172.84 158.31 A 5.4 5.4 0 0 0 162.36 160.93 Z;M 156.23 163.98 L 160.53 208.82 A 3.3 3.3 0 0 0 167.13 208.5 L 167.01 163.44 A 5.4 5.4 0 0 0 156.23 163.98 Z;M 149.87 164.42 L 142.8 208.91 A 3.3 3.3 0 0 0 149.26 210.25 L 160.45 166.62 A 5.4 5.4 0 0 0 149.87 164.42 Z;M 142.68 163.77 L 126.3 205.74 A 3.3 3.3 0 0 0 132.32 208.42 L 152.54 168.17 A 5.4 5.4 0 0 0 142.68 163.77 Z;M 133.25 162.27 L 112.98 202.5 A 3.3 3.3 0 0 0 118.72 205.74 L 142.65 167.57 A 5.4 5.4 0 0 0 133.25 162.27 Z;M 123.28 158.16 L 100.81 197.2 A 3.3 3.3 0 0 0 106.37 200.76 L 132.38 163.98 A 5.4 5.4 0 0 0 123.28 158.16 Z;M 116.27 151.53 L 87.72 186.37 A 3.3 3.3 0 0 0 92.62 190.79 L 124.29 158.75 A 5.4 5.4 0 0 0 116.27 151.53 Z;M 113.01 142.13 L 73.35 163.48 A 3.3 3.3 0 0 0 76.21 169.44 L 117.69 151.87 A 5.4 5.4 0 0 0 113.01 142.13 Z;M 112.58 133.33 L 67.53 133.09 A 3.3 3.3 0 0 0 67.19 139.69 L 112.02 144.11 A 5.4 5.4 0 0 0 112.58 133.33 Z;M 114.19 130.93 L 72.82 113.08 A 3.3 3.3 0 0 0 69.92 119.02 L 109.45 140.63 A 5.4 5.4 0 0 0 114.19 130.93 Z;M 118.22 137.83 L 82.47 110.43 A 3.3 3.3 0 0 0 78.21 115.47 L 111.26 146.09 A 5.4 5.4 0 0 0 118.22 137.83 Z;M 124.88 149.27 L 93.62 116.82 A 3.3 3.3 0 0 0 88.66 121.18 L 116.76 156.39 A 5.4 5.4 0 0 0 124.88 149.27 Z;M 132.91 158.18 L 102.37 125.06 A 3.3 3.3 0 0 0 97.31 129.3 L 124.63 165.12 A 5.4 5.4 0 0 0 132.91 158.18 Z;M 141.49 161.73 L 106.9 132.87 A 3.3 3.3 0 0 0 102.44 137.73 L 134.19 169.69 A 5.4 5.4 0 0 0 141.49 161.73 Z;M 151.01 161.59 L 110.19 142.53 A 3.3 3.3 0 0 0 107.13 148.37 L 145.99 171.15 A 5.4 5.4 0 0 0 151.01 161.59 Z;M 160.96 158.4 L 116.11 154.22 A 3.3 3.3 0 0 0 115.19 160.76 L 159.46 169.1 A 5.4 5.4 0 0 0 160.96 158.4 Z;M 172.34 150.92 L 130.58 167.81 A 3.3 3.3 0 0 0 132.76 174.03 L 175.92 161.12 A 5.4 5.4 0 0 0 172.34 150.92 Z;M 181.18 139.17 L 154.85 175.72 A 3.3 3.3 0 0 0 160.01 179.82 L 189.64 145.89 A 5.4 5.4 0 0 0 181.18 139.17 Z;M 184.47 130.09 L 177.16 174.54 A 3.3 3.3 0 0 0 183.62 175.92 L 195.03 132.33 A 5.4 5.4 0 0 0 184.47 130.09 Z;M 184.1 128.15 L 189.91 172.82 A 3.3 3.3 0 0 0 196.49 172.28 L 194.86 127.25 A 5.4 5.4 0 0 0 184.1 128.15 Z;M 181.3 130.68 L 195.5 173.43 A 3.3 3.3 0 0 0 201.86 171.65 L 191.7 127.76 A 5.4 5.4 0 0 0 181.3 130.68 Z;M 177.24 135.34 L 196.05 176.28 A 3.3 3.3 0 0 0 202.17 173.8 L 187.26 131.3 A 5.4 5.4 0 0 0 177.24 135.34 Z;M 173.22 143.26 L 193.12 183.67 A 3.3 3.3 0 0 0 199.18 181.03 L 183.12 138.94 A 5.4 5.4 0 0 0 173.22 143.26 Z;M 168.17 153.29 L 185.86 194.72 A 3.3 3.3 0 0 0 192.04 192.42 L 178.29 149.51 A 5.4 5.4 0 0 0 168.17 153.29 Z;M 162.36 160.93 L 175.29 204.08 A 3.3 3.3 0 0 0 181.69 202.48 L 172.84 158.31 A 5.4 5.4 0 0 0 162.36 160.93 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 174.29 207.08 L 193.99 205.58 A 2.3 2.3 0 0 0 193.99 200.98 L 174.29 199.48 A 3.8 3.8 0 0 0 174.29 207.08 Z"><animate attributeName="d" values="M 174.29 207.08 L 193.99 205.58 A 2.3 2.3 0 0 0 193.99 200.98 L 174.29 199.48 A 3.8 3.8 0 0 0 174.29 207.08 Z;M 159.57 212.39 L 179.29 211.22 A 2.3 2.3 0 0 0 179.37 206.62 L 159.69 204.79 A 3.8 3.8 0 0 0 159.57 212.39 Z;M 141.85 213.4 L 161.54 211.8 A 2.3 2.3 0 0 0 161.52 207.2 L 141.81 205.8 A 3.8 3.8 0 0 0 141.85 213.4 Z;M 124.73 210.42 L 144.49 210.99 A 2.3 2.3 0 0 0 144.97 206.41 L 125.53 202.86 A 3.8 3.8 0 0 0 124.73 210.42 Z;M 110.41 205.71 L 128.8 212.95 A 2.3 2.3 0 0 0 130.8 208.81 L 113.73 198.87 A 3.8 3.8 0 0 0 110.41 205.71 Z;M 98.03 197.88 L 111.02 212.78 A 2.3 2.3 0 0 0 114.7 210.02 L 104.13 193.34 A 3.8 3.8 0 0 0 98.03 197.88 Z;M 85.7 185.1 L 90.59 204.24 A 2.3 2.3 0 0 0 95.13 203.44 L 93.18 183.78 A 3.8 3.8 0 0 0 85.7 185.1 Z;M 72.19 161.42 L 68.56 180.84 A 2.3 2.3 0 0 0 73 182.02 L 79.53 163.38 A 3.8 3.8 0 0 0 72.19 161.42 Z;M 67.08 130.73 L 55.77 146.93 A 2.3 2.3 0 0 0 59.33 149.85 L 72.96 135.55 A 3.8 3.8 0 0 0 67.08 130.73 Z;M 72.92 110.6 L 57.01 122.31 A 2.3 2.3 0 0 0 59.45 126.21 L 76.94 117.04 A 3.8 3.8 0 0 0 72.92 110.6 Z;M 83.02 107.96 L 64.97 115.99 A 2.3 2.3 0 0 0 66.51 120.33 L 85.58 115.12 A 3.8 3.8 0 0 0 83.02 107.96 Z;M 94.4 114.36 L 75.52 120.2 A 2.3 2.3 0 0 0 76.54 124.68 L 96.08 121.78 A 3.8 3.8 0 0 0 94.4 114.36 Z;M 103 122.47 L 84.24 128.7 A 2.3 2.3 0 0 0 85.36 133.16 L 104.84 129.85 A 3.8 3.8 0 0 0 103 122.47 Z;M 106.84 130.07 L 89.68 139.85 A 2.3 2.3 0 0 0 91.64 144.01 L 110.1 136.93 A 3.8 3.8 0 0 0 106.84 130.07 Z;M 108.98 139.8 L 96.02 154.71 A 2.3 2.3 0 0 0 99.26 157.99 L 114.32 145.2 A 3.8 3.8 0 0 0 108.98 139.8 Z;M 113.7 152.18 L 107.71 171 A 2.3 2.3 0 0 0 111.97 172.72 L 120.74 155.02 A 3.8 3.8 0 0 0 113.7 152.18 Z;M 127.4 167.21 L 131.25 186.59 A 2.3 2.3 0 0 0 135.81 186.03 L 134.94 166.29 A 3.8 3.8 0 0 0 127.4 167.21 Z;M 151.82 176.97 L 165.58 191.15 A 2.3 2.3 0 0 0 169.12 188.21 L 157.66 172.11 A 3.8 3.8 0 0 0 151.82 176.97 Z;M 175.08 177.18 L 193.9 183.17 A 2.3 2.3 0 0 0 195.62 178.91 L 177.92 170.14 A 3.8 3.8 0 0 0 175.08 177.18 Z;M 188.99 176.34 L 208.69 174.89 A 2.3 2.3 0 0 0 208.71 170.29 L 189.01 168.74 A 3.8 3.8 0 0 0 188.99 176.34 Z;M 195.77 177.4 L 214.17 170.2 A 2.3 2.3 0 0 0 212.83 165.8 L 193.55 170.14 A 3.8 3.8 0 0 0 195.77 177.4 Z;M 197.01 180.3 L 214.05 170.32 A 2.3 2.3 0 0 0 212.03 166.18 L 193.67 173.46 A 3.8 3.8 0 0 0 197.01 180.3 Z;M 193.69 187.45 L 211.37 178.66 A 2.3 2.3 0 0 0 209.65 174.4 L 190.83 180.41 A 3.8 3.8 0 0 0 193.69 187.45 Z;M 185.46 198.03 L 204.62 193.17 A 2.3 2.3 0 0 0 203.82 188.63 L 184.16 190.55 A 3.8 3.8 0 0 0 185.46 198.03 Z;M 174.29 207.08 L 193.99 205.58 A 2.3 2.3 0 0 0 193.99 200.98 L 174.29 199.48 A 3.8 3.8 0 0 0 174.29 207.08 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 158.64 67.81 L 138.09 86.88 A 3.8 3.8 0 0 0 142.97 92.7 L 165.32 75.77 A 5.2 5.2 0 0 0 158.64 67.81 Z"><animate attributeName="d" values="M 158.64 67.81 L 138.09 86.88 A 3.8 3.8 0 0 0 142.97 92.7 L 165.32 75.77 A 5.2 5.2 0 0 0 158.64 67.81 Z;M 159.02 69.91 L 141.43 91.74 A 3.8 3.8 0 0 0 147.11 96.8 L 166.78 76.83 A 5.2 5.2 0 0 0 159.02 69.91 Z;M 159.82 70.99 L 146.81 95.82 A 3.8 3.8 0 0 0 153.35 99.68 L 168.78 76.27 A 5.2 5.2 0 0 0 159.82 70.99 Z;M 161 71.89 L 153.69 98.96 A 3.8 3.8 0 0 0 160.91 101.3 L 170.9 75.11 A 5.2 5.2 0 0 0 161 71.89 Z;M 162.95 73.26 L 162.69 101.29 A 3.8 3.8 0 0 0 170.27 101.75 L 173.33 73.88 A 5.2 5.2 0 0 0 162.95 73.26 Z;M 165.49 74.4 L 172.93 101.42 A 3.8 3.8 0 0 0 180.35 99.78 L 175.65 72.14 A 5.2 5.2 0 0 0 165.49 74.4 Z;M 167.44 73.95 L 180.96 98.51 A 3.8 3.8 0 0 0 187.8 95.17 L 176.78 69.39 A 5.2 5.2 0 0 0 167.44 73.95 Z;M 167.94 70.07 L 185.64 91.81 A 3.8 3.8 0 0 0 191.76 87.31 L 176.32 63.91 A 5.2 5.2 0 0 0 167.94 70.07 Z;M 167.53 64.66 L 188.03 83.78 A 3.8 3.8 0 0 0 193.49 78.48 L 174.99 57.42 A 5.2 5.2 0 0 0 167.53 64.66 Z;M 166.84 61.99 L 188.59 79.69 A 3.8 3.8 0 0 0 193.67 74.05 L 173.8 54.27 A 5.2 5.2 0 0 0 166.84 61.99 Z;M 165.99 64.92 L 187.42 83.01 A 3.8 3.8 0 0 0 192.6 77.45 L 173.09 57.32 A 5.2 5.2 0 0 0 165.99 64.92 Z;M 164.83 70.59 L 184.58 90.49 A 3.8 3.8 0 0 0 190.24 85.41 L 172.57 63.65 A 5.2 5.2 0 0 0 164.83 70.59 Z;M 163.67 74.7 L 180.49 97.13 A 3.8 3.8 0 0 0 186.79 92.87 L 172.29 68.88 A 5.2 5.2 0 0 0 163.67 74.7 Z;M 162.6 75.36 L 174.59 100.7 A 3.8 3.8 0 0 0 181.61 97.8 L 172.22 71.38 A 5.2 5.2 0 0 0 162.6 75.36 Z;M 161.81 74.35 L 167.1 101.89 A 3.8 3.8 0 0 0 174.62 100.83 L 172.11 72.91 A 5.2 5.2 0 0 0 161.81 74.35 Z;M 161.48 72.96 L 159.94 100.95 A 3.8 3.8 0 0 0 167.5 101.75 L 171.82 74.04 A 5.2 5.2 0 0 0 161.48 72.96 Z;M 161.79 71.87 L 153.94 98.79 A 3.8 3.8 0 0 0 161.12 101.27 L 171.61 75.27 A 5.2 5.2 0 0 0 161.79 71.87 Z;M 162.47 70.53 L 148.91 95.07 A 3.8 3.8 0 0 0 155.37 99.07 L 171.31 76.01 A 5.2 5.2 0 0 0 162.47 70.53 Z;M 162.75 68.19 L 145.05 89.94 A 3.8 3.8 0 0 0 150.69 95.02 L 170.47 75.15 A 5.2 5.2 0 0 0 162.75 68.19 Z;M 161.95 63.06 L 141.73 82.48 A 3.8 3.8 0 0 0 146.71 88.22 L 168.77 70.92 A 5.2 5.2 0 0 0 161.95 63.06 Z;M 160.55 56.85 L 138.83 74.58 A 3.8 3.8 0 0 0 143.33 80.7 L 166.71 65.23 A 5.2 5.2 0 0 0 160.55 56.85 Z;M 159.41 53.82 L 136.98 70.64 A 3.8 3.8 0 0 0 141.24 76.94 L 165.23 62.44 A 5.2 5.2 0 0 0 159.41 53.82 Z;M 158.87 56.79 L 136.32 73.43 A 3.8 3.8 0 0 0 140.52 79.77 L 164.63 65.45 A 5.2 5.2 0 0 0 158.87 56.79 Z;M 158.61 62.88 L 136.58 80.21 A 3.8 3.8 0 0 0 140.98 86.41 L 164.63 71.36 A 5.2 5.2 0 0 0 158.61 62.88 Z;M 158.64 67.81 L 138.09 86.88 A 3.8 3.8 0 0 0 142.97 92.7 L 165.32 75.77 A 5.2 5.2 0 0 0 158.64 67.81 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <path d="M 136.75 90.73 L 144.18 115.16 A 2.6 2.6 0 0 0 149.22 113.9 L 144.31 88.85 A 3.9 3.9 0 0 0 136.75 90.73 Z"><animate attributeName="d" values="M 136.75 90.73 L 144.18 115.16 A 2.6 2.6 0 0 0 149.22 113.9 L 144.31 88.85 A 3.9 3.9 0 0 0 136.75 90.73 Z;M 140.82 96.09 L 153.88 118.03 A 2.6 2.6 0 0 0 158.48 115.61 L 147.72 92.45 A 3.9 3.9 0 0 0 140.82 96.09 Z;M 147.39 100.57 L 166.75 117.22 A 2.6 2.6 0 0 0 170.33 113.46 L 152.77 94.93 A 3.9 3.9 0 0 0 147.39 100.57 Z;M 155.71 103.69 L 179.54 112.88 A 2.6 2.6 0 0 0 181.66 108.12 L 158.89 96.57 A 3.9 3.9 0 0 0 155.71 103.69 Z;M 166.29 105.42 L 191.82 105.37 A 2.6 2.6 0 0 0 192.08 100.17 L 166.67 97.62 A 3.9 3.9 0 0 0 166.29 105.42 Z;M 177.94 104.28 L 201.55 94.55 A 2.6 2.6 0 0 0 199.81 89.65 L 175.34 96.92 A 3.9 3.9 0 0 0 177.94 104.28 Z;M 186.78 99.91 L 206.07 83.19 A 2.6 2.6 0 0 0 202.87 79.09 L 181.98 93.77 A 3.9 3.9 0 0 0 186.78 99.91 Z;M 191.76 91.98 L 206.57 71.18 A 2.6 2.6 0 0 0 202.49 67.96 L 185.64 87.14 A 3.9 3.9 0 0 0 191.76 91.98 Z;M 194.19 82.99 L 205.21 59.96 A 2.6 2.6 0 0 0 200.65 57.48 L 187.33 79.27 A 3.9 3.9 0 0 0 194.19 82.99 Z;M 194.69 78.46 L 203.88 54.63 A 2.6 2.6 0 0 0 199.12 52.51 L 187.57 75.28 A 3.9 3.9 0 0 0 194.69 78.46 Z;M 193.52 81.93 L 203.44 58.4 A 2.6 2.6 0 0 0 198.76 56.14 L 186.5 78.53 A 3.9 3.9 0 0 0 193.52 81.93 Z;M 190.68 90.07 L 203.44 67.95 A 2.6 2.6 0 0 0 199.08 65.13 L 184.14 85.83 A 3.9 3.9 0 0 0 190.68 90.07 Z;M 186.45 97.71 L 203.22 78.47 A 2.6 2.6 0 0 0 199.48 74.85 L 180.83 92.29 A 3.9 3.9 0 0 0 186.45 97.71 Z;M 180.05 102.63 L 201.48 88.75 A 2.6 2.6 0 0 0 198.88 84.25 L 176.15 95.87 A 3.9 3.9 0 0 0 180.05 102.63 Z;M 171.54 105.2 L 196.42 99.49 A 2.6 2.6 0 0 0 195.52 94.37 L 170.18 97.52 A 3.9 3.9 0 0 0 171.54 105.2 Z;M 163.04 105.19 L 188.38 108.34 A 2.6 2.6 0 0 0 189.28 103.22 L 164.4 97.51 A 3.9 3.9 0 0 0 163.04 105.19 Z;M 155.58 103.41 L 178.31 115.03 A 2.6 2.6 0 0 0 180.91 110.53 L 159.48 96.65 A 3.9 3.9 0 0 0 155.58 103.41 Z;M 149.15 99.58 L 166.54 118.27 A 2.6 2.6 0 0 0 170.52 114.93 L 155.13 94.56 A 3.9 3.9 0 0 0 149.15 99.58 Z;M 144.31 94.07 L 155.86 116.84 A 2.6 2.6 0 0 0 160.62 114.72 L 151.43 90.89 A 3.9 3.9 0 0 0 144.31 94.07 Z;M 140.43 86.26 L 147.67 110.75 A 2.6 2.6 0 0 0 152.73 109.53 L 148.01 84.44 A 3.9 3.9 0 0 0 140.43 86.26 Z;M 137.21 78.12 L 141.66 103.26 A 2.6 2.6 0 0 0 146.82 102.62 L 144.95 77.16 A 3.9 3.9 0 0 0 137.21 78.12 Z;M 135.22 74.06 L 138.3 99.41 A 2.6 2.6 0 0 0 143.48 99.05 L 143 73.52 A 3.9 3.9 0 0 0 135.22 74.06 Z;M 134.53 76.84 L 137.4 102.21 A 2.6 2.6 0 0 0 142.6 101.89 L 142.31 76.36 A 3.9 3.9 0 0 0 134.53 76.84 Z;M 134.9 83.75 L 139.06 108.94 A 2.6 2.6 0 0 0 144.22 108.36 L 142.66 82.87 A 3.9 3.9 0 0 0 134.9 83.75 Z;M 136.75 90.73 L 144.18 115.16 A 2.6 2.6 0 0 0 149.22 113.9 L 144.31 88.85 A 3.9 3.9 0 0 0 136.75 90.73 Z" dur="0.76s" repeatCount="indefinite" /></path>
+    <circle cx="177.98" cy="50.29" r="12.5">
+      <animate attributeName="cx" values="177.98;178.32;178.94;179.65;180.63;181.69;182.11;181.36;179.96;178.82;178.26;177.98;177.98;178.32;178.94;179.65;180.63;181.69;182.11;181.36;179.96;178.82;178.26;177.98;177.98" dur="0.76s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="50.29;51.87;52.13;52;52.07;51.77;50.17;45.49;39.54;36.63;39.62;45.62;50.29;51.87;52.13;52;52.07;51.77;50.17;45.49;39.54;36.63;39.62;45.62;50.29" dur="0.76s" repeatCount="indefinite" />
+    </circle>
+  </g>
+</svg></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sw-route"></i>Rute</span>
+        <span><i class="sw-ring"></i>Penanda km</span>
+        <span><i class="sw-max"></i>Kecepatan tertinggi</span>
+        <span><i class="se-dot" style="background:#2B8A3E"></i>Mulai</span>
+        <span><i class="se-dot" style="background:#0D2633;border-radius:3px"></i>Selesai</span>
+        <span class="src" id="mapSrc">Peta © OpenStreetMap</span>
+      </div>
+    </section>
+
+    <nav class="secnav no-print" aria-label="Bagian laporan">
+      <a href="#ringkasan" class="on">Ringkasan</a><a href="#grafik">Grafik</a><a href="#data">Data</a><a href="#lap"><i>Lap</i> per Km</a>
+    </nav>
+
+    <section class="sec" id="ringkasan">
+      <div class="kpis" id="kpis"></div>
+      <div class="summary"><p id="summary"></p></div>
+      <div class="coach">
+        <div class="av" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#087A88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div id="coach"></div>
+      </div>
+    </section>
+
+
+    <section class="sec" id="grafik">
+      <h2>Grafik <em>Sepanjang Rute</em></h2>
+      <div class="charts" id="charts"></div>
+      <div class="ch" id="zoneCard">
+        <div class="hd"><h3>Zona Detak Jantung</h3><span class="st" id="zoneBasis"></span></div>
+        <div class="zones" id="zones"></div>
+        <p class="mean" id="zoneMean"></p>
+      </div>
+    </section>
+
+    <section class="sec" id="data">
+      <h2>Data <em>Lengkap</em></h2>
+      <div class="tbl-wrap"><table class="kv" id="dataTbl"></table></div>
+      <p class="note" id="calcNote"></p>
+    </section>
+
+    <section class="sec" id="lap">
+      <h2><i>Lap</i> <em>per Kilometer</em></h2>
+      <div class="tbl-wrap"><table id="lapTbl"></table></div>
+      <p class="note" id="lapNote"></p>
+    </section>
+  </div>
+</main>
+</div>
+
+<div class="fab no-print" id="fab" aria-hidden="true">
+  <button type="button" class="fab-b fab-pdf" id="fabPdf" tabindex="-1" aria-label="Unduh PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg><span>PDF</span></button>
+  <button type="button" class="fab-b fab-share" id="fabShare" tabindex="-1" aria-label="Bagikan Aktivitas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Bagikan</span></button>
+</div>
+<div class="modal hidden no-print" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTtl">
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="shareTtl">Bagikan <em>Aktivitas</em></h2><button type="button" class="x" id="shareClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="prev"><img id="shareImg" alt="Pratinjau gambar aktivitas berlatar transparan untuk Instagram Story"><div class="busy" id="shareBusy"><span class="spin"></span>Menyiapkan gambar …</div></div>
+    <div class="sh-opt">
+      <span class="legend-lbl" id="shStyLbl">Gaya huruf</span>
+      <div class="seg" role="radiogroup" aria-labelledby="shStyLbl">
+        <label><input type="radio" name="shSty" value="futur" checked>Futuristik</label>
+        <label><input type="radio" name="shSty" value="edit">Editorial</label>
+        <label><input type="radio" name="shSty" value="street">Street</label>
+      </div>
+    </div>
+    <div class="sh-opt">
+      <span class="legend-lbl" id="shTxtLbl">Warna teks</span>
+      <div class="seg" role="radiogroup" aria-labelledby="shTxtLbl">
+        <label><input type="radio" name="shTxt" value="light" checked>Putih · foto gelap</label>
+        <label><input type="radio" name="shTxt" value="dark">Gelap · foto terang</label>
+      </div>
+    </div>
+    <div class="sh-btns">
+      <button type="button" class="btn btn-pri hidden" id="shNative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan ke Instagram/Lainnya</button>
+      <button type="button" class="btn btn-sec hidden" id="shCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Salin Gambar</button>
+      <button type="button" class="btn btn-ghost" id="shDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>Unduh PNG</button>
+    </div>
+    <p class="sh-tip"><b>Cara pakai di IG Story:</b> pilih foto latar terlebih dahulu. Di iPhone, ketuk <b>Salin Gambar</b> lalu tempel di Story; gambar akan menjadi stiker yang bisa digeser dan diperbesar. Di Android, gunakan <b>Bagikan</b> atau unduh, lalu tambahkan lewat stiker galeri.</p>
+  </div>
+</div>
+
+<footer class="no-print">© Cirrus Sport · Dikembangkan oleh Cirrus Works.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* Cirrus Sport — halaman membaca berkas lalu meminta analisis ke layanan Cirrus Sport. */
+(() => {
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------------- FIT parser ---------------- */
+const FIT_EPOCH = 631065600; // 1989-12-31T00:00:00Z
+function parseFIT(buf) {
+  const dv = new DataView(buf);
+  if (buf.byteLength < 14) throw new Error("Berkas .fit terlalu kecil.");
+  const hs = dv.getUint8(0);
+  const sig = String.fromCharCode(dv.getUint8(8), dv.getUint8(9), dv.getUint8(10), dv.getUint8(11));
+  if (sig !== ".FIT") throw new Error("Berkas ini bukan berkas .fit yang valid.");
+  const end = Math.min(hs + dv.getUint32(4, true), buf.byteLength);
+  const SZ = [1, 1, 1, 2, 2, 4, 4, 1, 4, 8, 1, 2, 4, 1, 8, 8, 8];
+  const defs = {}; const recs = []; let sport = null, calories = null, lastTs = 0, p = hs;
+  function val(bt, size, le) {
+    if (bt > 16 || size < SZ[bt] || bt === 7 || bt === 13) return null;
+    let v;
+    switch (bt) {
+      case 0: case 2: v = dv.getUint8(p); return v === 0xFF ? null : v;
+      case 10: v = dv.getUint8(p); return v === 0 ? null : v;
+      case 1: v = dv.getInt8(p); return v === 0x7F ? null : v;
+      case 3: v = dv.getInt16(p, le); return v === 0x7FFF ? null : v;
+      case 4: v = dv.getUint16(p, le); return v === 0xFFFF ? null : v;
+      case 11: v = dv.getUint16(p, le); return v === 0 ? null : v;
+      case 5: v = dv.getInt32(p, le); return v === 0x7FFFFFFF ? null : v;
+      case 6: v = dv.getUint32(p, le); return v === 0xFFFFFFFF ? null : v;
+      case 12: v = dv.getUint32(p, le); return v === 0 ? null : v;
+      case 8: v = dv.getFloat32(p, le); return isFinite(v) ? v : null;
+      case 9: v = dv.getFloat64(p, le); return isFinite(v) ? v : null;
+      default: return null;
+    }
+  }
+  function readData(def, cts) {
+    if (!def) throw new Error("Berkas .fit rusak atau tidak didukung.");
+    const o = {};
+    for (const f of def.fields) { o[f.num] = val(f.bt, f.size, def.le); p += f.size; }
+    p += def.dev;
+    if (o[253] != null) lastTs = o[253]; else if (cts != null) o[253] = cts;
+    if (def.g === 20) recs.push(o);
+    else if (def.g === 18) { if (o[5] != null && sport == null) sport = o[5]; if (o[11] != null) calories = (calories || 0) + o[11]; }
+    else if (def.g === 12 && o[0] != null && sport == null) sport = o[0];
+  }
+  while (p < end) {
+    const h = dv.getUint8(p++);
+    if (h & 0x80) {
+      const off = h & 0x1F;
+      const base = lastTs - (lastTs & 0x1F);
+      const ts = off >= (lastTs & 0x1F) ? base + off : base + off + 0x20;
+      lastTs = ts;
+      readData(defs[(h >> 5) & 3], ts);
+    } else if (h & 0x40) {
+      const local = h & 0x0F, dev = h & 0x20;
+      p++; const le = dv.getUint8(p++) === 0;
+      const g = dv.getUint16(p, le); p += 2;
+      const nfld = dv.getUint8(p++); const fields = [];
+      for (let i = 0; i < nfld; i++) { fields.push({ num: dv.getUint8(p), size: dv.getUint8(p + 1), bt: dv.getUint8(p + 2) & 0x1F }); p += 3; }
+      let devSz = 0;
+      if (dev) { const nd = dv.getUint8(p++); for (let i = 0; i < nd; i++) { devSz += dv.getUint8(p + 1); p += 3; } }
+      defs[local] = { g, le, fields, dev: devSz };
+    } else {
+      readData(defs[h & 0x0F], null);
+    }
+  }
+  const SC = 180 / 2147483648;
+  const points = recs.filter((o) => o[253] != null).map((o) => ({
+    t: (o[253] + FIT_EPOCH) * 1000,
+    lat: o[0] != null && o[1] != null ? o[0] * SC : null,
+    lon: o[0] != null && o[1] != null ? o[1] * SC : null,
+    ele: o[78] != null ? o[78] / 5 - 500 : (o[2] != null ? o[2] / 5 - 500 : null),
+    hr: o[3] != null && o[3] > 0 ? o[3] : null,
+    cad: o[4] != null ? o[4] + (o[53] != null ? o[53] / 128 : 0) : null,
+    dist: o[5] != null ? o[5] / 100 : null,
+    spd: o[73] != null ? o[73] / 1000 : (o[6] != null ? o[6] / 1000 : null),
+    temp: o[13] != null ? o[13] : null,
+    pow: o[7] != null ? o[7] : null,
+  }));
+  const sp = sport === 1 || sport === 11 ? "run" : sport === 2 ? "ride" : null;
+  return { points, sport: sp, calories };
+}
+
+/* ---------------- ZIP (mis. "Ekspor Asli" Garmin) ---------------- */
+async function unzipActivity(buf) {
+  const dv = new DataView(buf);
+  let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("Berkas .zip rusak atau tidak dapat dibaca.");
+  const count = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  for (let i = 0; i < count && dv.getUint32(p, true) === 0x02014b50; i++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
+    const off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+    p += 46 + nl + xl + cl;
+    const m = name.toLowerCase().match(/\.(fit|gpx)$/);
+    if (!m || name.startsWith("__MACOSX")) continue;
+    const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+    const raw = buf.slice(start, start + csize);
+    if (method === 0) return { data: raw, ext: m[1] };
+    if (method === 8) {
+      if (typeof DecompressionStream === "undefined") throw new Error("Peramban ini belum dapat membuka .zip. Ekstrak berkasnya terlebih dahulu, lalu unggah berkas .fit/.gpx di dalamnya.");
+      const out = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+      return { data: out, ext: m[1] };
+    }
+    throw new Error("Metode kompresi .zip ini belum didukung. Ekstrak berkasnya terlebih dahulu.");
+  }
+  throw new Error("Tidak ada berkas .fit atau .gpx di dalam .zip ini.");
+}
+
+/* ---------------- GPX parser ---------------- */
+function parseGPX(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length) throw new Error("Berkas .gpx tidak dapat dibaca karena format XML-nya rusak.");
+  let nodes = [...doc.getElementsByTagNameNS("*", "trkpt")];
+  if (!nodes.length) nodes = [...doc.getElementsByTagNameNS("*", "rtept")];
+  const num = (el, name) => { const x = el.getElementsByTagNameNS("*", name)[0]; if (!x) return null; const v = parseFloat(x.textContent); return isFinite(v) ? v : null; };
+  const points = nodes.map((el) => {
+    const tEl = el.getElementsByTagNameNS("*", "time")[0];
+    return {
+      t: tEl ? Date.parse(tEl.textContent.trim()) : NaN,
+      lat: parseFloat(el.getAttribute("lat")), lon: parseFloat(el.getAttribute("lon")),
+      ele: num(el, "ele"), hr: num(el, "hr"), cad: num(el, "cad"),
+      temp: num(el, "atemp") ?? num(el, "temp"), pow: num(el, "power"),
+      spd: num(el, "speed"), dist: null,
+    };
+  });
+  const typ = (doc.getElementsByTagNameNS("*", "type")[0]?.textContent || "").toLowerCase();
+  const sport = /run|lari|jog|walk|hik/.test(typ) ? "run" : /cycl|bik|ride|sepeda|gowes|bicycl/.test(typ) ? "ride" : null;
+  return { points, sport, calories: null };
+}
+
+/* ---------------- Mesin analisis Cirrus Sport ---------------- */
+// Tempel URL Web App Apps Script Cirrus Sport di sini (berakhiran /exec)
+const API_URL = "https://script.google.com/macros/s/AKfycbx91ywhkjTf86zXdtGlcvoT2diNLGbkatu_LxcQQ1yPrgtC1SNbMALTRDbeyLx4wxsK/exec";
+async function api(name, args) {
+  if (!/^https:\/\/script\.google\.com\//.test(API_URL)) throw new Error("Layanan analisis belum terhubung.");
+  let r;
+  try { r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name, args }) }); }
+  catch (e) { throw new Error("Tidak dapat terhubung ke layanan analisis. Periksa koneksi internet lalu coba lagi."); }
+  const j = await r.json().catch(() => null);
+  if (!j) throw new Error("Layanan analisis tidak merespons. Coba lagi.");
+  if (!j.ok) throw new Error(j.error || "Analisis gagal.");
+  return JSON.parse(j.data);
+}
+// titik rekaman → kolom ringkas
+function pack(points) {
+  let P = points.filter((q) => isFinite(q.t));
+  if (P.length > 50000) { const s = Math.ceil(P.length / 50000); P = P.filter((_, i) => i % s === 0 || i === P.length - 1); }
+  const t0 = P.length ? P[0].t : 0, k = { t0, t: [] };
+  const cols = { la: ["lat", 7], lo: ["lon", 7], e: ["ele", 1], h: ["hr", 0], c: ["cad", 1], d: ["dist", 1], v: ["spd", 3], tp: ["temp", 1], w: ["pow", 0] };
+  const r = (v, d) => (v == null || !isFinite(v)) ? null : +v.toFixed(d);
+  for (const [key, [f]] of Object.entries(cols)) if (P.some((q) => q[f] != null && isFinite(q[f]))) k[key] = [];
+  for (const q of P) {
+    k.t.push(+((q.t - t0) / 1000).toFixed(3));
+    for (const [key, [f, d]] of Object.entries(cols)) if (k[key]) k[key].push(r(q[f], d));
+  }
+  return k;
+}
+
+/* ---------------- Peta ---------------- */
+let map = null, mapLayers = [];
+const MAP_STYLE = "abu";
+const OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright">Kontributor OpenStreetMap</a>';
+const MAP_STYLES = {
+  abu: { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", cls: "tiles-gray", attr: OSM_ATTR },
+  warna: { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", cls: "", attr: OSM_ATTR },
+};
+const BOLT = '<svg viewBox="0 0 24 24" fill="#0D2633" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+function drawMap(M) {
+  const el = $("#map");
+  if (!M.route.length) { el.innerHTML = '<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#55646C;padding:20px;text-align:center">Berkas ini tidak memiliki data GPS sehingga peta tidak dapat ditampilkan.</div>'; return; }
+  if (typeof L === "undefined") { fallbackMap(M, el); return; }
+  if (!map) {
+    map = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, attributionControl: true, zoomSnap: 0.25 });
+    L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
+    const st = MAP_STYLES[MAP_STYLE] || MAP_STYLES.abu;
+    L.tileLayer(st.url, { maxZoom: 19, className: st.cls, attribution: st.attr }).addTo(map);
+  }
+  mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = [];
+  const add = (l) => { l.addTo(map); mapLayers.push(l); return l; };
+  add(L.polyline(M.route, { color: "#fff", weight: 6, opacity: 0.95, lineJoin: "round", interactive: false }));
+  const line = add(L.polyline(M.route, { color: "#D6006F", weight: 3.5, lineJoin: "round", interactive: false }));
+  for (const k of M.km) add(L.marker(k.ll, { icon: L.divIcon({ className: "", html: `<div class="km-ic">${esc(k.t)}</div>`, iconSize: [18, 18], iconAnchor: [9, 9] }), keyboard: false, interactive: false }));
+  add(L.marker(M.route[0], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#2B8A3E"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }));
+  add(L.marker(M.route[M.route.length - 1], { icon: L.divIcon({ className: "", html: '<div class="se-ic" style="background:#0D2633;border-radius:3px"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }));
+  map.invalidateSize(false);
+  const sm = window.innerWidth < 640, botPad = ($(".ov-anim").offsetHeight || 70) + 18;
+  map.fitBounds(line.getBounds(), { animate: false, maxZoom: 15, paddingTopLeft: [sm ? 30 : 80, 30], paddingBottomRight: [sm ? 30 : 80, botPad] });
+  map.setZoom(map.getZoom() - 0.5, { animate: false });
+  if (M.max) addMaxLabel(M, add);
+}
+function addMaxLabel(M, add) {
+  const ll = M.max.ll;
+  add(L.circleMarker(ll, { interactive: false, radius: 5, color: "#0D2633", weight: 2, fillColor: "#FFD43B", fillOpacity: 1 }));
+  const p0 = map.latLngToContainerPoint(ll), size = map.getSize();
+  const step = Math.max(1, Math.floor(M.route.length / 600));
+  const pts = []; for (let i = 0; i < M.route.length; i += step) pts.push(map.latLngToContainerPoint(M.route[i]));
+  const mapR = $("#map").getBoundingClientRect(), r0 = $(".ov-anim").getBoundingClientRect();
+  const av = { l: r0.left - mapR.left - 6, t: r0.top - mapR.top - 6, r: r0.right - mapR.left + 6, b: r0.bottom - mapR.top + 6 };
+  const txt = M.max.t, bw = 30 + txt.length * 6.6, bh = 24;
+  let best = null;
+  for (const dist of [55, 80, 110, 140]) for (let k = 0; k < 8; k++) {
+    const ang = -Math.PI / 4 + k * Math.PI / 4, dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.8;
+    const left = dx >= 0 ? p0.x + dx : p0.x + dx - bw, top = p0.y + dy - bh / 2, rc = { l: left, t: top, r: left + bw, b: top + bh };
+    let sc = dist / 20;
+    for (const q of pts) if (q.x > rc.l - 8 && q.x < rc.r + 8 && q.y > rc.t - 8 && q.y < rc.b + 8) sc += 10;
+    for (let j = 1; j < 10; j++) { const x = p0.x + dx * j / 10, y = p0.y + dy * j / 10; for (const q of pts) if (Math.abs(q.x - x) < 4 && Math.abs(q.y - y) < 4) { sc += 2; break; } }
+    if (rc.l < 6 || rc.t < 6 || rc.r > size.x - 6 || rc.b > size.y - 22) sc += 1000;
+    if (rc.l < av.r && rc.r > av.l && rc.t < av.b && rc.b > av.t) sc += 500;
+    if (!best || sc < best.sc) best = { sc, dx, dy, left: left - p0.x, top: top - p0.y };
+  }
+  const html = `<div class="max-lbl"><svg class="ln" aria-hidden="true"><line x1="0" y1="0" x2="${best.dx.toFixed(1)}" y2="${best.dy.toFixed(1)}" stroke="#0D2633" stroke-width="1.5"/></svg><div class="max-ic" style="left:${best.left.toFixed(1)}px;top:${best.top.toFixed(1)}px">${BOLT}${esc(txt)}</div></div>`;
+  add(L.marker(ll, { zIndexOffset: 1000, interactive: false, keyboard: false, icon: L.divIcon({ className: "", html, iconSize: [0, 0], iconAnchor: [0, 0] }) }));
+}
+function fallbackMap(M, el) {
+  const W = 1000, H = 460, lats = M.route.map((q) => q[0]), lons = M.route.map((q) => q[1]);
+  const la0 = Math.min(...lats), la1 = Math.max(...lats), lo0 = Math.min(...lons), lo1 = Math.max(...lons);
+  const k = Math.cos((la0 + la1) / 2 * Math.PI / 180), sx = (lo1 - lo0) * k || 1e-6, sy = (la1 - la0) || 1e-6, s = Math.min((W - 160) / sx, (H - 120) / sy);
+  const X = (lo) => W / 2 + (lo - (lo0 + lo1) / 2) * k * s, Y = (la) => H / 2 - (la - (la0 + la1) / 2) * s;
+  const path = M.route.map((q, i) => `${i ? "L" : "M"}${X(q[1]).toFixed(1)},${Y(q[0]).toFixed(1)}`).join("");
+  const m = M.max ? `<circle cx="${X(M.max.ll[1])}" cy="${Y(M.max.ll[0])}" r="8" fill="#FFD43B" stroke="#0D2633" stroke-width="2"/><text x="${X(M.max.ll[1]) + 12}" y="${Y(M.max.ll[0]) - 10}" font-size="14" font-weight="700" fill="#0D2633">${esc(M.max.t)}</text>` : "";
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block"><path d="${path}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#D6006F" stroke-width="5" stroke-linejoin="round"/><circle cx="${X(M.route[0][1])}" cy="${Y(M.route[0][0])}" r="8" fill="#2B8A3E" stroke="#fff" stroke-width="3"/>${m}</svg>`;
+}
+async function lookupRegion(token) {
+  const el = $("#ovReg"), R = A.peta.route;
+  if (!R.length) { el.textContent = ""; return; }
+  const [lat, lon] = R[0];
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&zoom=14&accept-language=id`);
+    if (!r.ok) throw 0;
+    const j = await r.json(); if (token !== runToken) return;
+    const a = j.address || {};
+    regionTxt = [a.village || a.suburb || a.neighbourhood || a.hamlet || a.quarter, a.city_district || a.municipality || a.county, a.city || a.town || a.regency, a.state]
+      .filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(", ");
+  } catch (e) { regionTxt = ""; }
+  if (token !== runToken) return;
+  el.textContent = [regionTxt || `${lat.toFixed(4)}, ${lon.toFixed(4)}`, A.eleTxt].filter(Boolean).join(" · ");
+}
+
+/* ---------------- Tampilkan hasil dari server ---------------- */
+let RAW = null, A = null, fileName = "", runToken = 0, regionTxt = "";
+const actSel = () => document.querySelector('input[name="act"]:checked').value;
+const getName = () => $("#inName").value.trim();
+const getTitle = () => $("#inTitle").value.trim();
+function heading() {
+  const t = getTitle(), n = getName();
+  return t || (n ? `Aktivitas ${n}` : `Aktivitas ${actSel() === "ride" ? "Bersepeda" : "Berlari"}`);
+}
+const fill = (html, map) => html.replace(/\{\{(\w+)\}\}/g, (_, k) => map[k] ?? "");
+function renderText() {
+  if (!A) return;
+  const h = heading(), n = getName();
+  $("#ovTitle").textContent = h;
+  document.title = `${h} — Cirrus Sport`;
+  const dt = new Date(A.start), tf = (x) => x.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+  $("#ovKick").textContent = `${A.ride ? "Bersepeda" : "Berlari"} · ${dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" })} · ${tf(dt)}–${tf(new Date(A.end))}`;
+  $("#summary").innerHTML = `<b>Ringkasan:</b> ${fill(A.ringkasan, { SUBJ: n ? esc(n) : "Anda" })}`;
+  $("#coach").innerHTML = n ? fill(A.pelatih.nama, { NM: esc(n) }) : A.pelatih.tanpa;
+  renderData();
+}
+function renderAll() {
+  $("#animRide").classList.toggle("hidden", !A.ride);
+  $("#animRun").classList.toggle("hidden", A.ride);
+  $("#calcNote").innerHTML = A.catatan;
+  $("#kpis").innerHTML = A.kpis;
+  $("#lapTbl").innerHTML = A.lapTbl;
+  $("#lapNote").textContent = A.lapNote;
+  $("#charts").innerHTML = A.charts;
+  $("#zoneCard").classList.toggle("hidden", !A.zona.tampil);
+  if (A.zona.tampil) { $("#zones").innerHTML = A.zona.html; $("#zoneBasis").textContent = A.zona.basis; $("#zoneMean").innerHTML = A.zona.arti; }
+  renderText();
+}
+function renderData() {
+  const dt = new Date(A.start), tf = (x) => x.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const rows = [];
+  if (getName()) rows.push(["Nama", esc(getName())]);
+  rows.push(["Judul", esc(heading())], ["Jenis aktivitas", A.ride ? "Bersepeda" : "Berlari"],
+    ["Tanggal", dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })],
+    ["Mulai–selesai", `${tf(dt)}–${tf(new Date(A.end))}`]);
+  if (regionTxt) rows.push(["Lokasi start", esc(regionTxt)]);
+  rows.push(...A.rows, ["Berkas", esc(fileName)]);
+  $("#dataTbl").innerHTML = `<tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody>`;
+}
+function opts() { return { hrMax: parseFloat($("#inHrMax").value) || null, weight: parseFloat($("#inWeight").value) || null }; }
+async function run() {
+  const tok = ++runToken;
+  $("#loading").classList.remove("hidden");
+  try {
+    const res = await api("analisis", { k: RAW.k, kalori: RAW.calories, act: actSel(), opt: opts(), sm: window.innerWidth < 640 });
+    if (tok !== runToken) return false;
+    A = res; SH.cache = {};
+    $("#result").classList.remove("hidden");
+    renderAll(); drawMap(A.peta);
+    return true;
+  } finally { if (tok === runToken) $("#loading").classList.add("hidden"); }
+}
+
+/* ---------------- Input & event ---------------- */
+async function handleFile(f) {
+  if (!f) return;
+  $("#err").classList.add("hidden");
+  if (f.size > 50 * 1024 * 1024) { showErr("Berkas terlalu besar (maks. 50 MB)."); return; }
+  let ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (!["fit", "gpx", "zip"].includes(ext)) { showErr(ext === "tcx" ? "Format .tcx belum didukung. Ekspor ulang sebagai .fit atau .gpx." : "Format belum didukung. Gunakan berkas .gpx, .fit, atau .zip."); return; }
+  $("#loading").classList.remove("hidden");
+  await new Promise((r) => setTimeout(r, 20));
+  try {
+    let buf = await f.arrayBuffer();
+    if (ext === "zip") { const z = await unzipActivity(buf); buf = z.data; ext = z.ext; }
+    const raw = ext === "fit" ? parseFIT(buf) : parseGPX(new TextDecoder().decode(buf));
+    if (!raw.points.length) throw new Error("Tidak ada titik rekaman dalam berkas ini.");
+    RAW = { k: pack(raw.points), calories: raw.calories || null }; fileName = f.name;
+    if (raw.sport) { document.querySelector(`input[name="act"][value="${raw.sport}"]`).checked = true; $("#actHint").textContent = `Terdeteksi otomatis: ${raw.sport === "ride" ? "bersepeda" : "berlari"}. Ubah jika keliru.`; }
+    else $("#actHint").textContent = "Jenis aktivitas tidak tercantum dalam berkas. Pastikan pilihan di atas sudah benar.";
+    $("#fName").textContent = f.name;
+    regionTxt = ""; $("#ovReg").textContent = "Mencari nama daerah …";
+    if (!(await run())) return;
+    const tok = runToken; lookupRegion(tok).then(() => { if (tok === runToken) renderData(); });
+    $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    RAW = null; showErr(e.message || "Berkas tidak dapat dibaca.");
+    $("#loading").classList.add("hidden");
+  } finally { $("#file").value = ""; }
+}
+function showErr(m) { const e = $("#err"); e.textContent = m; e.classList.remove("hidden"); }
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2600); }
+const rerun = () => { if (RAW) run().catch((e) => toast(e.message)); };
+
+$("#file").addEventListener("change", (e) => handleFile(e.target.files[0]));
+const drop = $("#drop");
+["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
+$("#inName").addEventListener("input", renderText);
+$("#inTitle").addEventListener("input", () => { renderText(); SH.cache = {}; });
+document.querySelectorAll('input[name="act"]').forEach((r) => r.addEventListener("change", rerun));
+["#inHrMax", "#inWeight"].forEach((s) => $(s).addEventListener("change", rerun));
+$("#btnPdf").addEventListener("click", () => { toast("Pilih “Simpan sebagai PDF” pada jendela cetak."); setTimeout(() => window.print(), 300); });
+
+/* =========================================================
+   Bagikan Aktivitas: menggambar sesuai perintah dari server
+   ========================================================= */
+const SH = { dark: false, style: "futur", blob: null, url: null, logo: null, cache: {} };
+const UK_CHARS = (() => { let s = ""; for (let c = 32; c < 127; c++) s += String.fromCharCode(c); return s + "·–…°"; })();
+function ukurHuruf(fonts) {
+  // lebar tiap huruf (pada ukuran 100 px) untuk setiap jenis huruf
+  const ctx = document.createElement("canvas").getContext("2d"), out = {};
+  const chars = new Set(UK_CHARS + heading() + heading().toUpperCase());
+  for (const f of fonts) { ctx.font = f.replace("{s}", 100); const t = {}; for (const ch of chars) t[ch] = +ctx.measureText(ch).width.toFixed(2); out[f] = t; }
+  return out;
+}
+async function fontsReady(fonts) {
+  if (!document.fonts || !document.fonts.load) return;
+  const all = Promise.all(fonts.map((f) => document.fonts.load(f.replace("{s}", 60), "AaBb0123")));
+  await Promise.race([all, new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+}
+function shareLogo() {
+  if (SH.logo) return Promise.resolve(SH.logo);
+  return new Promise((res) => { const im = new Image(); im.onload = () => { SH.logo = im; res(im); }; im.onerror = () => res(null); im.src = "cirrus-sport-logo.png"; });
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function lukis(spec, imgs) {
+  const cv = document.createElement("canvas"); cv.width = spec.W; cv.height = spec.H;
+  const ctx = cv.getContext("2d"), ends = {};
+  const shadow = (s) => { ctx.shadowColor = s ? s.c : "transparent"; ctx.shadowBlur = s ? s.b : 0; ctx.shadowOffsetY = s ? s.dy : 0; };
+  const line = (pts, close) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); if (close) ctx.closePath(); };
+  for (const o of spec.ops) {
+    ctx.save(); shadow(o.sh);
+    if (o.o === "rr") { ctx.fillStyle = o.fill; rr(ctx, o.x, o.y, o.w, o.h, o.r); ctx.fill(); }
+    else if (o.o === "rect") { ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h); }
+    else if (o.o === "circle") { ctx.fillStyle = o.fill; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 7); ctx.fill(); }
+    else if (o.o === "skew") { ctx.transform(1, 0, o.k, 1, 0, 0); ctx.fillStyle = o.fill; for (const r of o.rects) ctx.fillRect(...r); }
+    else if (o.o === "path") {
+      ctx.lineJoin = o.join || "miter"; ctx.lineCap = o.cap || "butt"; if (o.dash) ctx.setLineDash(o.dash);
+      line(o.pts, o.close);
+      if (o.fill) { ctx.fillStyle = o.fill; ctx.fill(); }
+      if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.lw; ctx.stroke(); }
+    } else if (o.o === "text") {
+      ctx.font = o.font; ctx.fillStyle = o.fill; ctx.textBaseline = o.base || "alphabetic";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = (o.ls || 0) + "px";
+      const x = typeof o.x === "object" ? (ends[o.x.setelah] || 0) + o.x.tambah : o.x;
+      if (o.rot) { ctx.translate(x, o.y); ctx.rotate(o.rot); ctx.fillText(o.t, 0, 0); }
+      else { o.maxW ? ctx.fillText(o.t, x, o.y, o.maxW) : ctx.fillText(o.t, x, o.y); }
+      if (o.id) ends[o.id] = x + Math.min(ctx.measureText(o.t).width, o.maxW || Infinity);
+    } else if (o.o === "img") {
+      const im = imgs[o.key];
+      if (im) { const h = o.w * im.naturalHeight / im.naturalWidth; ctx.globalAlpha = o.alpha ?? 1; ctx.drawImage(im, o.x, o.bawah - h, o.w, h); }
+    }
+    ctx.restore();
+  }
+  return cv;
+}
+async function buildShareImage() {
+  const B = A.bagikan, key = SH.style + "|" + SH.dark;
+  await fontsReady(B.fonts);
+  if (!SH.cache[key]) {
+    const dt = new Date(A.start);
+    SH.cache[key] = await api("gambar", {
+      data: B.data, ukuran: ukurHuruf(B.fonts), gaya: SH.style, gelap: SH.dark, judul: heading(),
+      tanggal: dt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase(),
+      jam: dt.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+    });
+  }
+  return lukis(SH.cache[key], { logo: await shareLogo() });
+}
+async function openShare() {
+  if (!A) return;
+  const m = $("#shareModal"); m.classList.remove("hidden"); document.body.style.overflow = "hidden";
+  $("#shareImg").removeAttribute("src"); $("#shareBusy").classList.remove("hidden");
+  const tok = SH.tok = (SH.tok || 0) + 1;
+  let cv;
+  try { cv = await buildShareImage(); } catch (e) { if (tok === SH.tok) { $("#shareBusy").classList.add("hidden"); toast(e.message || "Gambar gagal dibuat."); } return; }
+  if (tok !== SH.tok) return;
+  const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+  if (tok !== SH.tok) return;
+  SH.blob = blob;
+  if (SH.url) URL.revokeObjectURL(SH.url);
+  SH.url = URL.createObjectURL(SH.blob);
+  $("#shareImg").src = SH.url; $("#shareBusy").classList.add("hidden");
+  const file = shareFile();
+  $("#shNative").classList.toggle("hidden", !(navigator.canShare && navigator.canShare({ files: [file] })));
+  $("#shCopy").classList.toggle("hidden", !(navigator.clipboard && window.ClipboardItem));
+  $("#shareClose").focus();
+}
+function shareName() { return "cirrus-" + (heading().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "aktivitas") + ".png"; }
+function shareFile() { return new File([SH.blob], shareName(), { type: "image/png" }); }
+function closeShare() { $("#shareModal").classList.add("hidden"); document.body.style.overflow = ""; $("#btnShare").focus(); }
+$("#btnShare").addEventListener("click", openShare);
+$("#fabPdf").addEventListener("click", () => $("#btnPdf").click());
+$("#fabShare").addEventListener("click", openShare);
+(() => {
+  const bar = document.querySelector(".card.actions"), fab = $("#fab");
+  const setFab = (on) => { fab.classList.toggle("show", on); fab.setAttribute("aria-hidden", String(!on)); fab.querySelectorAll("button").forEach((b) => b.tabIndex = on ? 0 : -1); };
+  let ticking = false;
+  const check = () => { ticking = false; const r = bar.getBoundingClientRect(); setFab(!!A && r.height > 0 && r.bottom < 0); };
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  window.addEventListener("resize", check);
+  window.__setFab = setFab;
+})();
+$("#shareClose").addEventListener("click", closeShare);
+$("#shareModal").addEventListener("click", (e) => { if (e.target.id === "shareModal") closeShare(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#shareModal").classList.contains("hidden")) closeShare(); });
+document.querySelectorAll('input[name="shSty"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { SH.style = r.value; openShare(); } }));
+document.querySelectorAll('input[name="shTxt"]').forEach((r) => r.addEventListener("change", () => { SH.dark = r.value === "dark" && r.checked; openShare(); }));
+$("#shDownload").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = SH.url; a.download = shareName(); document.body.appendChild(a); a.click(); a.remove();
+  toast("Gambar tersimpan. Buka Instagram Story lalu tambahkan dari galeri/berkas.");
+});
+$("#shNative").addEventListener("click", async () => { try { await navigator.share({ files: [shareFile()], title: heading() }); } catch (e) { /* dibatalkan */ } });
+$("#shCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": SH.blob })]); toast("Gambar disalin. Tempel di Instagram Story sebagai stiker."); }
+  catch (e) { toast("Gagal menyalin. Gunakan tombol Unduh PNG."); }
+});
+
+$("#btnReset").addEventListener("click", () => {
+  RAW = null; A = null; runToken++; SH.cache = {};
+  if (map) { mapLayers.forEach((l) => map.removeLayer(l)); mapLayers = []; }
+  ["#kpis", "#summary", "#coach", "#lapTbl", "#charts", "#zones", "#dataTbl"].forEach((s) => $(s).innerHTML = "");
+  $("#result").classList.add("hidden"); window.__setFab && window.__setFab(false);
+  $("#actHint").textContent = "Terdeteksi otomatis dari berkas jika tersedia dan dapat diubah kapan saja.";
+  document.title = "Analisis Aktivitas Bersepeda/Berlari — Cirrus Sport";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  toast("Data dihapus dari layar.");
+});
+window.addEventListener("beforeprint", () => { if (map && A && A.peta.route.length) drawMap(A.peta); });
+window.addEventListener("afterprint", () => { if (map && A) setTimeout(() => drawMap(A.peta), 50); });
+let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { if (map && A && A.peta.route.length) drawMap(A.peta); }, 250); });
+
+const links = [...document.querySelectorAll(".secnav a")];
+const obs = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+  ents.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-45% 0px -50% 0px" }) : null;
+if (obs) ["ringkasan", "grafik", "data", "lap"].forEach((id) => obs.observe(document.getElementById(id)));
+})();
+</script>
+</body>
+</html>
