@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="../logo-cetiya-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>
 body{background:#F6F1E9}
@@ -317,49 +317,170 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
     B.push(kartuInfo(c, W, [['tgl', tglPanjang(d.tanggal)], ['jam', d.jam], ['pin', d.tempat || A.nama]], t, tall));
     susun(B, atas, bawah, 26, tall ? 80 : 46);
   }
-  function duka(c, W, H, d, A) {
-    var t = TEMA.duka, tall = H > 1600, cx = W / 2, pakaiFoto = d.foto && !d.tanpaFoto;
-    latar(c, W, H, t, 'duka');
-    var atas = kepala(c, W, t, A, 'duka') + 40, bawah = kaki(c, W, H, t, A) - 40, B = [];
-    B.push({ h: 110, g: function (y) {
-      c.textAlign = 'center'; c.font = '800 26px ' + SANS; spasi(c, 8); c.fillStyle = t.emas; c.fillText('TURUT BERDUKA CITA', cx, y + 26); spasi(c, 0);
-      c.font = 'italic 500 40px ' + SERIF; c.fillStyle = t.redup; c.fillText('Aniccā vata saṅkhārā', cx, y + 92); c.textAlign = 'left';
-    } });
-    if (pakaiFoto) { var fw = tall ? 470 : 340, fh = tall ? 600 : 430; B.push({ h: fh + 20, g: function (y) { fotoOval(c, d.foto, cx, y + fh / 2 + 10, fw, fh, t.emas); } }); }
-    var besar = pakaiFoto ? (tall ? 76 : 64) : (tall ? 130 : 108);
-    var N = pas(c, d.nama || 'Nama Mendiang', function (s) { return '700 ' + s + 'px ' + SERIF; }, W - 180, pakaiFoto ? 2 : 3, besar, 46);
-    B.push({ h: N.b.length * N.s * 1.15 + (pakaiFoto ? 0 : 30), g: function (y) {
-      if (!pakaiFoto) { c.fillStyle = t.emas; c.fillRect(cx - 60, y, 120, 3); y += 30; }
-      c.font = '700 ' + N.s + 'px ' + SERIF; c.fillStyle = t.judul; tulis(c, N.b, cx, y + N.s * 0.92, N.s * 1.15);
-    } });
-    if (d.keterangan) {
-      var K = pas(c, d.keterangan, function (s) { return 'italic 500 ' + s + 'px ' + SERIF; }, W - 220, 4, pakaiFoto ? 38 : 44, 28);
-      B.push({ h: K.b.length * K.s * 1.4, g: function (y) { c.font = 'italic 500 ' + K.s + 'px ' + SERIF; c.fillStyle = t.teks; tulis(c, K.b, cx, y + K.s, K.s * 1.4); } });
+  /* ---------- KEDUKAAN: 3 versi ----------
+     Foto opsional. Tanpa foto, seluruh isi otomatis diperbesar dan diatur ulang
+     agar memenuhi ruang (lihat tataLetak). */
+  var DK = { tinta: '#263143', sub: '#3A4456', navy1: '#2A2390', navy2: '#15104F', abu1: '#A9ADB6', abu2: '#EEEFF2', coklat: '#8B3A1E', aksen: '#241C80', emas: '#C9B37E' };
+  var DOA = 'Semoga segala timbunan jasa kebajikan yang telah mendiang lakukan mengondisikan kelahiran di alam bahagia dan segera merealisasi Nibbana.';
+  var HARAP = 'Semoga sanak keluarga dan saudara\ndiberikan kekuatan dan keikhlasan.';
+  function aman(H) { return H > 1600 ? { a: 170, b: 190 } : { a: 80, b: 80 }; }
+  // coba skala dari kMaks turun sampai semua blok muat, lalu sebar rata
+  function tataLetak(buat, atas, bawah, kMaks, gapMin, gapMaks) {
+    var k = kMaks, B, tot;
+    for (; ; k -= 0.02) {
+      B = buat(k); tot = B.reduce(function (s, b) { return s + b.h; }, 0);
+      if (tot + gapMin * (B.length - 1) <= bawah - atas || k <= 0.5) break;
     }
-    B.push({ h: 96, g: function (y) {
-      c.fillStyle = t.emas; c.fillRect(cx - 40, y, 80, 2);
-      c.textAlign = 'center'; c.font = '500 30px ' + SANS; c.fillStyle = t.redup; c.fillText('Semoga mendiang terlahir di alam bahagia.', cx, y + 52);
-      c.font = 'italic 500 28px ' + SERIF; c.fillText('Sabbe sattā bhavantu sukhitattā', cx, y + 92); c.textAlign = 'left';
-    } });
-    susun(B, atas, bawah, 24, tall ? 70 : 40);
+    susun(B, atas, bawah, gapMin, gapMaks);
   }
+  function fotoKotak(c, img, cx, y, w, h, r, bingkai) {
+    c.save(); c.shadowColor = 'rgba(21,16,79,.28)'; c.shadowBlur = 34; c.shadowOffsetY = 12; c.fillStyle = bingkai; rr(c, cx - w / 2 - 9, y - 9, w + 18, h + 18, r + 9); c.fill(); c.restore();
+    c.save(); rr(c, cx - w / 2, y, w, h, r); c.clip(); cover(c, img, cx - w / 2, y, w, h); c.restore();
+  }
+  function satuBaris(c, t, font, maks, besar, kecil) { return pas(c, t, font, maks, 1, besar, kecil); }
+  // blok isi yang dipakai ketiga versi; o = gaya per versi
+  function blokDuka(c, W, d, A, k, o) {
+    var cx = W / 2, B = [], foto = d.foto, lebar = W - 150, sudahNama = false;
+    if (o.logo === 'full' && A.logoFull) {
+      var lh = 205 * k, lw = lh * A.logoFull.width / A.logoFull.height;
+      B.push({ h: lh, g: function (y) { c.drawImage(A.logoFull, cx - lw / 2, y, lw, lh); } });
+    } else if (o.logo === 'ikon') {
+      var r = 62 * k, fz = Math.round(23 * k);
+      B.push({ h: r * 2 + 18 * k + fz, g: function (y) {
+        c.save(); c.fillStyle = '#FFFFFF'; c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 20; c.beginPath(); c.arc(cx, y + r, r, 0, 7); c.fill(); c.restore();
+        if (A.logo) c.drawImage(A.logo, cx - r * 0.82, y + r * 0.18, r * 1.64, r * 1.64);
+        c.font = '800 ' + fz + 'px ' + CINZEL; spasi(c, 5 * k); c.fillStyle = o.cetiya; c.textAlign = 'center'; c.fillText((A.nama || 'Cetiya Cagadhamma').toUpperCase(), cx + 2, y + r * 2 + 18 * k + fz * 0.8); spasi(c, 0); c.textAlign = 'left';
+      } });
+    }
+    if (o.judul) {
+      var S = satuBaris(c, 'SABBE SANKHARA ANICCA', function (s) { return '800 ' + s + 'px ' + CINZEL; }, lebar - 21 * 0.05 * 52 * k, Math.round(52 * k), 24);
+      var ls = satuBaris(c, 'Semua yang berbentuk, tidaklah kekal adanya', function (s) { return 'italic 600 ' + s + 'px ' + SERIF; }, lebar, Math.round(38 * k), 22).s;
+      B.push({ h: S.s * 1.2 + 12 * k + ls * 2.6, g: function (y) {
+        c.textAlign = 'center'; c.fillStyle = o.tinta; c.font = '800 ' + S.s + 'px ' + CINZEL; spasi(c, S.s * 0.05); c.fillText(S.b[0], cx, y + S.s * 0.95); spasi(c, 0);
+        c.font = 'italic 600 ' + ls + 'px ' + SERIF; c.fillStyle = o.sub;
+        c.fillText('Semua yang berbentuk, tidaklah kekal adanya', cx, y + S.s * 1.2 + 12 * k + ls); c.fillText('Samvegacitta atas meninggalnya', cx, y + S.s * 1.2 + 12 * k + ls * 2.3); c.textAlign = 'left';
+      } });
+    } else {
+      var ls2 = Math.round(38 * k);
+      B.push({ h: ls2 * 1.3, g: function (y) { c.textAlign = 'center'; c.font = 'italic 600 ' + ls2 + 'px ' + SERIF; c.fillStyle = o.sub; c.fillText('Samvegacitta atas meninggalnya', cx, y + ls2); c.textAlign = 'left'; } });
+    }
+    if (foto) {
+      var pk = Math.min(1, k * k);
+      if (o.foto === 'oval') { var fw = 340 * pk, fh = 420 * pk; B.push({ h: fh + 20, g: function (y) { fotoOval(c, foto, cx, y + 10 + fh / 2, fw, fh, o.cincin); } }); }
+      else if (o.foto === 'kotak') {
+        // foto di kiri, nama & keterangan di kanan (hemat tinggi)
+        var kw = 300 * Math.min(1, k), kh = 375 * Math.min(1, k), x0 = 80, tx = x0 + kw + 18 + 46, tw = W - tx - 70;
+        var nmR = d.nama || 'Nama Mendiang'; if (o.kapital) nmR = nmR.toUpperCase();
+        var NR = pas(c, nmR, function (s) { return '700 ' + s + 'px ' + SERIF; }, tw, 3, Math.round(64 * k), 34);
+        var KR = d.keterangan ? pas(c, d.keterangan, function (s) { return 'italic 700 ' + s + 'px ' + SERIF; }, tw, 4, Math.round(38 * k), 24) : { s: 0, b: [] };
+        var th = 24 + NR.b.length * NR.s * 1.12 + (KR.b.length ? 18 + KR.b.length * KR.s * 1.3 : 0), rh = Math.max(kh + 18, th);
+        B.push({ h: rh, g: function (y) {
+          fotoKotak(c, foto, x0 + 9 + kw / 2, y + (rh - kh) / 2, kw, kh, 22, o.cincin);
+          var yy = y + (rh - th) / 2; c.fillStyle = o.cincin; c.fillRect(tx, yy, 90, 5); yy += 24;
+          c.font = '700 ' + NR.s + 'px ' + SERIF; c.fillStyle = o.nama; tulis(c, NR.b, tx, yy + NR.s * 0.9, NR.s * 1.12, 'left'); yy += NR.b.length * NR.s * 1.12;
+          if (KR.b.length) { c.font = 'italic 700 ' + KR.s + 'px ' + SERIF; c.fillStyle = o.ket; tulis(c, KR.b, tx, yy + 18 + KR.s * 0.95, KR.s * 1.3, 'left'); }
+        } });
+        var sudahNama = true;
+      }
+      else { var fr = 190 * pk; B.push({ h: fr * 2 + 24, g: function (y) { fotoBulat(c, foto, cx, y + 12 + fr, fr, o.cincin, 9); } }); }
+    }
+    if (!sudahNama) {
+    var nm = d.nama || 'Nama Mendiang'; if (o.kapital) nm = nm.toUpperCase();
+    var nf = function (s) { return '700 ' + s + 'px ' + SERIF; }, nb = Math.round((foto ? 78 : 100) * k);
+    var N = pas(c, nm, nf, W - 130, 1, nb, Math.round(nb * 0.68));
+    if (N.b.length > 1 || /…$/.test(N.b[0])) N = pas(c, nm, nf, W - 130, foto ? 2 : 3, nb, 38);
+    B.push({ h: N.b.length * N.s * 1.12, g: function (y) { c.font = '700 ' + N.s + 'px ' + SERIF; c.fillStyle = o.nama; tulis(c, N.b, cx, y + N.s * 0.9, N.s * 1.12); } });
+    if (d.keterangan) {
+      var K = pas(c, d.keterangan, function (s) { return 'italic 700 ' + s + 'px ' + SERIF; }, W - 160, 3, Math.round(42 * k), 24);
+      B.push({ h: K.b.length * K.s * 1.3, g: function (y) { c.font = 'italic 700 ' + K.s + 'px ' + SERIF; c.fillStyle = o.ket; tulis(c, K.b, cx, y + K.s * 0.95, K.s * 1.3); } });
+    }
+    }
+    if (A.bunga) {
+      var bw = Math.min(W - 180, 760 * (foto ? Math.min(1, k * k) : k)), bh = bw * A.bunga.height / A.bunga.width;
+      B.push({ h: bh, g: function (y) { c.drawImage(A.bunga, cx - bw / 2, y, bw, bh); } });
+    }
+    var dz = Math.round(40 * k); c.font = 'italic 700 ' + dz + 'px ' + SERIF; var DL = bungkus(c, DOA, W - 140);
+    B.push({ h: DL.length * dz * 1.38, g: function (y) { c.font = 'italic 700 ' + dz + 'px ' + SERIF; c.fillStyle = o.tinta; tulis(c, DL, cx, y + dz * 0.95, dz * 1.38); } });
+    var hz = Math.round(34 * k); c.font = '600 ' + hz + 'px ' + SERIF; var HL = bungkus(c, HARAP, W - 140);
+    B.push({ h: HL.length * hz * 1.38, g: function (y) { c.font = '600 ' + hz + 'px ' + SERIF; c.fillStyle = o.sub; tulis(c, HL, cx, y + hz * 0.95, hz * 1.38); } });
+    if (o.penutup !== false) {
+      var pz = Math.round(31 * k);
+      B.push({ h: pz * 1.2, g: function (y) { c.font = '800 ' + pz + 'px ' + CINZEL; spasi(c, pz * 0.06); c.fillStyle = o.penutup; c.textAlign = 'center'; c.fillText('Sabbe Satta Bhavantu Sukhitatta', cx, y + pz * 0.95); spasi(c, 0); c.textAlign = 'left'; } });
+    }
+    return B;
+  }
+  function segitiga(c, pts, g) { c.fillStyle = g; c.beginPath(); c.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); }
+  function grad(c, x0, x1, a, b) { var g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, a); g.addColorStop(1, b); return g; }
+
+  // Versi 1 · Klasik: putih, aksen pita miring biru & abu di empat pojok
+  function duka1(c, W, H, d, A) {
+    var s = H / 1920, z = aman(H);
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+    segitiga(c, [0, 0, 640, 0, 0, 100 * s], grad(c, 0, 640, DK.abu1, DK.abu2));
+    segitiga(c, [W - 720, 0, W, 0, W, 130 * s], grad(c, W - 720, W, DK.navy1, DK.navy2));
+    segitiga(c, [0, H - 130 * s, 720, H, 0, H], grad(c, 0, 720, DK.navy2, DK.navy1));
+    segitiga(c, [W, H - 100 * s, W, H, W - 640, H], grad(c, W - 640, W, DK.abu2, DK.abu1));
+    var o = { logo: 'full', judul: true, foto: 'oval', cincin: DK.navy1, kapital: true, tinta: DK.tinta, sub: DK.sub, nama: DK.tinta, ket: DK.tinta, penutup: DK.tinta };
+    tataLetak(function (k) { return blokDuka(c, W, d, A, k, o); }, Math.max(z.a, 150 * s), H - Math.max(z.b, 160 * s), d.foto ? 1 : 1.3, 18, H > 1600 ? 80 : 50);
+  }
+  // Versi 2 · Pita Navy: kepala biru tua bersudut miring, kaki biru berisi salam penutup
+  function duka2(c, W, H, d, A) {
+    var z = aman(H), tall = H > 1600, cx = W / 2;
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+    var top = tall ? 150 : 40, f = tall ? 1 : 0.8, hB = top + (tall ? 380 : 290);
+    segitiga(c, [0, 0, W, 0, W, hB - 40, 0, hB + 40], grad(c, 0, W, DK.navy1, DK.navy2));
+    segitiga(c, [0, hB + 40, W, hB - 40, W, hB - 22, 0, hB + 58], grad(c, 0, W, DK.abu2, DK.abu1));
+    var r = 60 * f; c.save(); c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(cx, top + r, r, 0, 7); c.fill(); c.restore();
+    if (A.logo) c.drawImage(A.logo, cx - r * 0.82, top + r * 0.18, r * 1.64, r * 1.64);
+    c.textAlign = 'center'; c.font = '800 22px ' + CINZEL; spasi(c, 5); c.fillStyle = '#FFFFFF'; c.fillText((A.nama || 'Cetiya Cagadhamma').toUpperCase(), cx + 2, top + r * 2 + 40 * f); spasi(c, 0);
+    var S = satuBaris(c, 'SABBE SANKHARA ANICCA', function (x) { return '800 ' + x + 'px ' + CINZEL; }, W - 200, 50, 24);
+    var T2 = satuBaris(c, 'Semua yang berbentuk, tidaklah kekal adanya', function (x) { return 'italic 600 ' + x + 'px ' + SERIF; }, W - 150, 36, 22);
+    c.font = '800 ' + S.s + 'px ' + CINZEL; spasi(c, S.s * 0.05); c.fillText(S.b[0], cx, top + r * 2 + 112 * f); spasi(c, 0);
+    c.font = 'italic 600 ' + T2.s + 'px ' + SERIF; c.fillStyle = '#D9DCF0'; c.fillText('Semua yang berbentuk, tidaklah kekal adanya', cx, top + r * 2 + 166 * f); c.textAlign = 'left';
+    var hF = tall ? 300 : 130;
+    segitiga(c, [0, H - hF + 46, W, H - hF, W, H, 0, H], grad(c, 0, W, DK.navy2, DK.navy1));
+    c.textAlign = 'center'; c.font = '800 31px ' + CINZEL; spasi(c, 2); c.fillStyle = '#FFFFFF'; c.fillText('Sabbe Satta Bhavantu Sukhitatta', cx, H - hF + (tall ? 130 : 100)); spasi(c, 0); c.textAlign = 'left';
+    var o = { logo: null, judul: false, foto: 'kotak', cincin: DK.navy1, kapital: true, tinta: DK.tinta, sub: DK.sub, nama: DK.tinta, ket: DK.aksen, penutup: false };
+    tataLetak(function (k) { return blokDuka(c, W, d, A, k, o); }, hB + (tall ? 90 : 70), H - hF - 24, d.foto ? 1 : 1.3, 16, tall ? 70 : 40);
+  }
+  // Versi 3 · Malam Teduh: latar biru malam, bingkai garis emas lembut
+  function duka3(c, W, H, d, A) {
+    var z = aman(H);
+    var g = c.createRadialGradient(W / 2, H * 0.4, 60, W / 2, H * 0.45, H * 0.75); g.addColorStop(0, '#24206A'); g.addColorStop(1, '#0C0A2C'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(201,179,126,.75)'; c.lineWidth = 2; c.strokeRect(40, 40, W - 80, H - 80);
+    c.strokeStyle = 'rgba(201,179,126,.35)'; c.lineWidth = 1.5; c.strokeRect(54, 54, W - 108, H - 108);
+    var o = { logo: 'ikon', cetiya: DK.emas, judul: true, foto: 'bulat', cincin: DK.emas, kapital: false, tinta: '#FFFFFF', sub: '#C9CCE8', nama: '#FFFFFF', ket: DK.emas, penutup: DK.emas };
+    tataLetak(function (k) { return blokDuka(c, W, d, A, k, o); }, Math.max(z.a, 110), H - Math.max(z.b, 110), d.foto ? 1 : 1.3, 18, H > 1600 ? 80 : 50);
+  }
+  function duka(c, W, H, d, A) { [duka1, duka2, duka3][Math.min(2, Math.max(0, (+d.versi || 1) - 1))](c, W, H, d, A); }
+
+  /* ---------- DONOR DARAH: template asli, hanya teks isian yang diganti ---------- */
+  var HARI_D = HARI, BULAN_D = BULAN;
+  function tglDonor(s) { if (!s) return null; var t = new Date(s + 'T00:00:00'); if (isNaN(t)) return null; return { hari: HARI_D[t.getDay()], tgl: String(t.getDate()).padStart(2, '0') + ' ' + BULAN_D[t.getMonth()] + ' ' + t.getFullYear() }; }
+  var KONTAK_AWAL = [['Hera', '0882-8964-8536'], ['Nicky', '0812-8832-0531'], ['Aldi', '0877-8078-8924']];
+  function teksMuat(c, t, berat, besar, kecil, maks, keluarga) { var s = besar; for (; s > kecil; s -= 0.5) { c.font = berat + ' ' + s + 'px ' + keluarga; if (c.measureText(t).width <= maks) break; } c.font = berat + ' ' + s + 'px ' + keluarga; }
   function donor(c, W, H, d, A) {
-    var t = TEMA.donor, tall = H > 1600, cx = W / 2;
-    latar(c, W, H, t, 'donor');
-    var atas = kepala(c, W, t, A, 'donor') + 90, bawah = kaki(c, W, H, t, A) - 40, B = [];
-    var th = tall ? 240 : 170;
-    B.push({ h: th, g: function (y) { tetes(c, cx, y + th / 2, th, '#C8102E'); c.save(); c.strokeStyle = '#fff'; c.lineWidth = th * 0.07; c.lineCap = 'round'; var py = y + th * 0.62, s = th * 0.14; c.beginPath(); c.moveTo(cx - s, py); c.lineTo(cx + s, py); c.moveTo(cx, py - s); c.lineTo(cx, py + s); c.stroke(); c.restore(); } });
-    B.push({ h: tall ? 250 : 200, g: function (y) {
-      c.textAlign = 'center'; c.fillStyle = t.judul; c.font = '800 ' + (tall ? 132 : 112) + 'px ' + SANS; spasi(c, 2);
-      c.fillText('DONOR', cx, y + (tall ? 112 : 96)); c.fillText('DARAH', cx, y + (tall ? 238 : 196)); spasi(c, 0); c.textAlign = 'left';
-    } });
-    B.push({ h: 60, g: function (y) { c.textAlign = 'center'; c.font = 'italic 500 38px ' + SERIF; c.fillStyle = t.teks; c.fillText('Setetes darah Anda, harapan hidup bagi sesama', cx, y + 40); c.textAlign = 'left'; } });
-    B.push(kartuInfo(c, W, [['tgl', tglPanjang(d.tanggal)], ['jam', d.jam], ['pin', d.tempat || A.nama]], t, tall));
-    B.push({ h: 90, g: function (y) {
-      c.textAlign = 'center'; c.font = '500 27px ' + SANS; c.fillStyle = t.redup;
-      tulis(c, potong(bungkus(c, 'Terbuka untuk umum. Pastikan tubuh sehat, cukup istirahat, dan sudah makan sebelum mendonor.', W - 220), 2), cx, y + 32, 40);
-    } });
-    susun(B, atas, bawah, 22, tall ? 70 : 34);
+    var bg = A.donorBg, oy = 0;
+    if (H !== 1350) {
+      // Story 9:16: poster utuh di tengah, latar diperluas dari poster yang diburamkan
+      c.fillStyle = '#F3E9E9'; c.fillRect(0, 0, W, H);
+      if (bg) { c.save(); if ('filter' in c) c.filter = 'blur(28px)'; c.drawImage(bg, -80, -80, W + 160, H + 160); c.restore(); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 0, W, H); }
+      oy = Math.round((H - 1350) / 2);
+    }
+    if (bg) c.drawImage(bg, 0, oy, 1080, 1350);
+    var JK = '"Plus Jakarta Sans", Arial, sans-serif', RC = '"Roboto Condensed", "Arial Narrow", Arial, sans-serif';
+    var T = tglDonor(d.tanggal);
+    c.fillStyle = '#D8161F'; c.textAlign = 'left';
+    var isi = [[T ? T.hari + ', ' + T.tgl : '', 769], [d.jam || '', 862], [d.tempat || '', 948]];
+    isi.forEach(function (r) { if (!r[0]) return; teksMuat(c, r[0], '700', 30.5, 20, 352, JK); spasi(c, -0.3); c.fillText(r[0], 660, oy + r[1]); spasi(c, 0); });
+    var K = (A.kontak && A.kontak.length ? A.kontak : KONTAK_AWAL).slice(0, 3), kol = [[137, 190], [358, 182], [567, 182]];
+    c.fillStyle = '#1E1E1E'; c.textAlign = 'center';
+    K.forEach(function (p, i) {
+      if (!p) return; var x = kol[i][0], m = kol[i][1];
+      if (p[0]) { teksMuat(c, p[0], '500', 25, 16, m, RC); c.fillText(p[0], x, oy + 1240); }
+      if (p[1]) { teksMuat(c, p[1], '500', 26.5, 16, m, RC); c.fillText(p[1], x, oy + 1267); }
+    });
+    c.textAlign = 'left';
   }
   function bazar(c, W, H, d, A) {
     var t = TEMA.smb, tall = H > 1600, cx = W / 2;
@@ -397,7 +518,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
   };
 
   function render(jenis, d, rasio, A) {
-    var W = 1080, H = rasio === '3:4' ? 1440 : 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var W = 1080, H = rasio === '3:4' ? 1440 : rasio === '4:5' ? 1350 : 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'); A.tinggi = H > 1600; JENIS[jenis].f(c, W, H, d, A); return cv;
   }
 
@@ -418,15 +539,18 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
       s.push(smb ? 'Ajak teman-temanmu juga, ya! Belajar Dhamma itu menyenangkan. 😊' : 'Ajak keluarga dan sahabat untuk bersama-sama mendengarkan Dhamma dan menanam kebajikan.');
       s.push('', 'Sabbe sattā bhavantu sukhitattā 🪷' + web, '', '#CetiyaCagadhamma ' + (smb ? '#SekolahMingguBuddha #SMB' : '#PujaBakti #Dhammadesana') + ' #Buddhis');
     } else if (jenis === 'duka') {
-      s.push('🕯️ Turut Berduka Cita', '', 'Aniccā vata saṅkhārā — sungguh tidak kekal segala sesuatu yang berkondisi.', '');
-      s.push('Keluarga besar ' + nm + ' turut berduka cita atas berpulangnya:', '', (d.nama || '[Nama Mendiang]'));
+      s.push('🕯️ Berita Duka Cita', '', 'Sabbe Sankhara Anicca', 'Semua yang berbentuk, tidaklah kekal adanya.', '', 'Samvegacitta atas meninggalnya:', '', (d.nama || '[Nama Mendiang]'));
       if (d.keterangan) s.push(d.keterangan);
-      s.push('', 'Semoga mendiang terlahir di alam bahagia, dan keluarga yang ditinggalkan diberi ketabahan serta ketenangan batin.', '', 'Sabbe sattā bhavantu sukhitattā 🙏', '', '#CetiyaCagadhamma #TurutBerdukaCita');
+      s.push('', 'Semoga segala timbunan jasa kebajikan yang telah mendiang lakukan mengondisikan kelahiran di alam bahagia dan segera merealisasi Nibbana.', '', 'Semoga sanak keluarga dan saudara diberikan kekuatan dan keikhlasan.', '', 'Sabbe Satta Bhavantu Sukhitatta 🙏', '', '#CetiyaCagadhamma #TurutBerdukaCita');
     } else if (jenis === 'donor') {
-      s.push('🩸 Donor Darah Bersama ' + nm, '', 'Setetes darah Anda adalah harapan hidup bagi sesama. Mari berdana darah sebagai wujud cinta kasih (mettā) dan kepedulian.', '');
-      if (tg) s.push('🗓️ ' + tg);
-      if (d.jam) s.push('⏰ ' + d.jam);
-      s.push('📍 ' + tempat, '', 'Terbuka untuk umum. Pastikan tubuh sehat, cukup istirahat, dan sudah makan sebelum mendonor.', '', 'Info lebih lanjut: ' + ig + web, '', '#CetiyaCagadhamma #DonorDarah #BerbagiKehidupan');
+      var T = tglDonor(d.tanggal) || { hari: '[Hari]', tgl: '[Tanggal]' };
+      var KK = (A.kontak && A.kontak.length ? A.kontak : KONTAK_AWAL).filter(function (p) { return p && (p[0] || p[1]); });
+      s.push('🩸YUK DONOR DARAH🩸', 'Jangan lewatkan kesempatan berharga. Kegiatan donor darah ini didukung oleh PMI Kabupaten Tangerang. Siapkan dirimu dan unduh aplikasi SiDoni untuk pendaftaran. Kegiatan donor darah dilaksanakan pada:', '');
+      s.push('Hari          : ' + T.hari, 'Tanggal    : ' + T.tgl, 'Pukul       : ' + (d.jam || '[Jam]'), 'Tempat    : ' + (d.tempat || nm));
+      if (A.maps) s.push(A.maps);
+      s.push('', 'Kami mengajak Bapak, Ibu serta saudara/i untuk ikut serta dalam kegiatan Donor Darah untuk membantu saudara-saudari kita yang membutuhkan pertolongan. ', '', 'Donor darah bermanfaat menjaga kesehatan jantung, meningkatkan produksi sel darah merah, dan manfaat baik lainnya bagi tubuh. Jangan lewatkan kesempatan ini ya! 😇', '', 'Informasi kegiatan Donor Darah dapat menghubungi :');
+      KK.forEach(function (p) { s.push('📞' + [p[0], p[1]].filter(Boolean).join(' ')); });
+      s.push('', 'Mettācittena,', 'Cetiya Caga Dhamma & panitia');
     } else if (jenis === 'bazar') {
       s.push('🎪 BAZAR SMB ' + nm + '! 🎉', '', 'Belanja, berbagi, dan bergembira bersama adik-adik Sekolah Minggu Buddha!', '');
       if (tg) s.push('🗓️ ' + tg);
@@ -502,7 +626,7 @@ function pasang(id, rows, kolom, ph) {
 }
 function ambilPasang(id) { return [].map.call(document.querySelectorAll('#' + id + ' .r'), function (r) { return [].map.call(r.querySelectorAll('input'), function (i) { return i.value.trim(); }); }).filter(function (r) { return r.some(Boolean); }); }
 document.addEventListener('click', function (e) {
-  var x = e.target.closest('.pasang .x'); if (x) { x.parentNode.remove(); return; }
+  var x = e.target.closest('.pasang .x'); if (x) { var dk = x.closest('#pKontak'); x.parentNode.remove(); if (dk) gambarPoster(false); return; }
   var t = e.target.closest('[data-tambah]'); if (!t) return;
   var p = $('#' + t.getAttribute('data-tambah')), k = +p.getAttribute('data-k'), ph = JSON.parse(p.getAttribute('data-ph'));
   var d = document.createElement('div'); d.className = 'r' + (k === 3 ? ' tiga' : '');
@@ -602,6 +726,7 @@ document.addEventListener('click', function (e) {
   if (s === 'visi') d = { visi: v('kVisi'), misi: v('kMisi').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), nilai: ambilPasang('pNilai') };
   if (s === 'donasi') d = { rekening: ambilPasang('pRek').map(function (r) { return { bank: r[0], nomor: r[1], atasNama: r[2] }; }), tujuanDonasi: ambilPasang('pTujuan') };
   if (s === 'periode') d = { periode: v('kPeriode') };
+  if (s === 'donor') { d = { donorKontak: ambilPasang('pKontak').slice(0, 3), donorMaps: v('kDMaps') }; }
   if (s === 'dana') { d = { danaPeriode: v('kDPer'), danaKeperluan: v('kDKep'), danaMulai: v('kDMul'), danaSelesai: v('kDSel') }; if (d.danaMulai && d.danaSelesai && d.danaMulai > d.danaSelesai) return toast('Tanggal mulai harus sebelum tanggal selesai.', true); }
   kirim('simpanKonten', { data: d });
 });
@@ -725,22 +850,34 @@ document.addEventListener('click', function (e) {
 var PS = { jenis: 'kebaktian', rasio: '9:16', data: {}, logo: null };
 var FPOSTER = {
   kebaktian: [['judul', 'Judul', 'text', 'Kebaktian Umum'], ['tema', 'Tema', 'text'], ['tanggal', 'Hari & tanggal', 'date'], ['jam', 'Jam', 'text', '', 'mis. 08.00 – 10.00 WIB'], ['penceramah', 'Nama penceramah', 'text'], ['tempat', 'Tempat (opsional)', 'text', '', 'Bila kosong: nama cetiya'], ['foto', 'Foto penceramah', 'file']],
-  duka: [['foto', 'Foto mendiang', 'file'], ['tanpaFoto', 'Tanpa foto (nama mendiang diperbesar)', 'cek'], ['nama', 'Nama mendiang', 'text'], ['keterangan', 'Keterangan', 'area', '', 'mis. Ibu dari Bapak ...']],
-  donor: [['tanggal', 'Tanggal pelaksanaan', 'date'], ['jam', 'Jam pelaksanaan', 'text', '', 'mis. 08.00 – 12.00 WIB'], ['tempat', 'Tempat pelaksanaan', 'text']],
+  duka: [['versi', 'Pilih desain', 'versi', '1'], ['foto', 'Foto mendiang (opsional)', 'file'], ['nama', 'Nama mendiang', 'text', '', 'mis. Bpk. Tan Tjui Liong'], ['keterangan', 'Keterangan', 'area', '', 'mis. Iyong (Papa dari Sdr. Surya/Uya)']],
+  donor: [['tanggal', 'Tanggal pelaksanaan', 'date'], ['jam', 'Pukul', 'text', '09.00 - 12.00 WIB', 'mis. 09.00 - 12.00 WIB'], ['tempat', 'Tempat', 'text', 'Cetiya Caga Dhamma']],
   bazar: [['tanggal', 'Tanggal', 'date']],
   smb: [['judul', 'Judul kegiatan', 'text'], ['tema', 'Tema', 'text'], ['tanggal', 'Hari & tanggal', 'date'], ['jam', 'Jam', 'text'], ['penceramah', 'Nama pembicara', 'text'], ['tempat', 'Tempat (opsional)', 'text', '', 'Bila kosong: nama cetiya'], ['foto', 'Foto pembicara', 'file']],
 };
 var IKON_P = { kebaktian: '🙏', duka: '🕯️', donor: '🩸', bazar: '🎪', smb: '🌈' };
 function asetPoster(K) {
   var wa = String(K.whatsapp || '').replace(/^62/, '0');
-  return { logo: PS.logo, nama: K.nama || 'Cetiya Cagadhamma', slogan: K.slogan || '', ig: K.instagram || '', wa: wa, web: location.host + location.pathname.replace(/\/admin\/.*$/, '').replace(/\/$/, '') };
+  var kontak = document.getElementById('pKontak') ? ambilPasang('pKontak').slice(0, 3) : ((K.donorKontak && K.donorKontak.length) ? K.donorKontak : null);
+  var mapsEl = document.getElementById('kDMaps'); if (mapsEl) K = Object.assign({}, K, { donorMaps: mapsEl.value.trim() });
+  return { logo: PS.logo, logoFull: PS.logoFull, bunga: PS.bunga, donorBg: PS.donorBg, kontak: kontak, maps: K.donorMaps != null && K.donorMaps !== '' ? K.donorMaps : 'https://maps.app.goo.gl/WxYKGJQ38Adst5dJ6', nama: K.nama || 'Cetiya Cagadhamma', slogan: K.slogan || '', ig: K.instagram || '', wa: wa, web: location.host + location.pathname.replace(/\/admin\/.*$/, '').replace(/\/$/, '') };
+}
+function rasioDaftar() { return PS.jenis === 'donor' ? [['4:5', 'Feed 4:5 (asli)'], ['9:16', 'Story / Status 9:16']] : [['9:16', 'Story / Status 9:16'], ['3:4', 'Feed 3:4']]; }
+function kontakDonorHtml(K) {
+  var kk = (K.donorKontak && K.donorKontak.length) ? K.donorKontak : [['Hera', '0882-8964-8536'], ['Nicky', '0812-8832-0531'], ['Aldi', '0877-8078-8924']];
+  return '<section class="kartu"><h2>Kontak Person Donor Darah</h2><p class="kosong-k" style="padding-top:0">Tersimpan untuk poster dan caption berikutnya. Poster memuat 3 kontak (sesuai kolom di desain).</p>' +
+    '<div class="fld"><label>Kontak</label>' + pasang('pKontak', kk, 2, ['Nama', 'Nomor HP, mis. 0812-3456-7890']) + '</div>' +
+    fld('kDMaps', 'Link Google Maps lokasi (untuk caption)', K.donorMaps != null ? K.donorMaps : 'https://maps.app.goo.gl/WxYKGJQ38Adst5dJ6', { ph: 'https://maps.app.goo.gl/...' }) +
+    '<div class="simpan-bar"><button class="btn btn-1" type="button" data-simpan="donor">Simpan Kontak</button></div></section>';
 }
 function tampilPoster(P, K) {
+  if (!rasioDaftar().some(function (r) { return r[0] === PS.rasio; })) PS.rasio = rasioDaftar()[0][0];
   var d = PS.data[PS.jenis] = PS.data[PS.jenis] || {};
   FPOSTER[PS.jenis].forEach(function (f) { if (d[f[0]] == null && f[3]) d[f[0]] = f[3]; });
   var form = FPOSTER[PS.jenis].map(function (f) {
     var k = f[0], id = 'p_' + k;
     if (f[2] === 'file') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="file" accept="image/jpeg,image/png,image/webp">' + (d[k] ? '<div class="pv"><img src="' + d[k].src + '" alt=""><label><input type="checkbox" id="p_hapusFoto"> Hapus foto</label></div>' : '') + '</div>';
+    if (f[2] === 'versi') return '<div class="fld"><label>' + f[1] + '</label><div class="rasio" style="margin-bottom:4px">' + [['1', 'Klasik'], ['2', 'Pita Navy'], ['3', 'Malam Teduh']].map(function (v) { return '<button type="button" data-pv="' + v[0] + '" class="' + (String(d.versi || '1') === v[0] ? 'on' : '') + '">' + v[0] + ' · ' + v[1] + '</button>'; }).join('') + '</div><small>Tanpa foto, nama dan teks otomatis diperbesar agar memenuhi poster.</small></div>';
     if (f[2] === 'cek') return '<label class="cek"><input type="checkbox" id="' + id + '"' + (d[k] ? ' checked' : '') + '> ' + f[1] + '</label>';
     if (f[2] === 'area') return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><textarea id="' + id + '" rows="3" placeholder="' + esc(f[4] || '') + '">' + esc(d[k] || '') + '</textarea></div>';
     return '<div class="fld"><label for="' + id + '">' + f[1] + '</label><input id="' + id + '" type="' + f[2] + '" value="' + esc(d[k] || '') + '" placeholder="' + esc(f[4] || '') + '"></div>';
@@ -748,8 +885,8 @@ function tampilPoster(P, K) {
   if (PS.jenis === 'bazar') form += '<p class="kosong-k" style="padding-top:0">Catatan tetap di poster: "Wajib membawa alat makan (botol, kotak makan, dan sendok), serta Absensi untuk penukaran kupon".</p>';
   P.innerHTML = '<div class="ps"><div>' +
     '<section class="kartu"><h2>Pilih Poster</h2><div class="jenis">' + Object.keys(Poster.JENIS).map(function (j) { return '<button type="button" data-pj="' + j + '" class="' + (PS.jenis === j ? 'on' : '') + '"><span>' + IKON_P[j] + '</span>' + Poster.JENIS[j].nama + '</button>'; }).join('') + '</div>' +
-    '<div class="rasio">' + [['9:16', 'Story / Status 9:16'], ['3:4', 'Feed 3:4']].map(function (r) { return '<button type="button" data-pr="' + r[0] + '" class="' + (PS.rasio === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div>' +
-    '<div id="pForm">' + form + '</div></section>' +
+    '<div class="rasio">' + rasioDaftar().map(function (r) { return '<button type="button" data-pr="' + r[0] + '" class="' + (PS.rasio === r[0] ? 'on' : '') + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+    '<div id="pForm">' + form + '</div></section>' + (PS.jenis === 'donor' ? kontakDonorHtml(K) : '') +
     '<section class="kartu cap"><h2>Caption <button type="button" class="btn btn-2 kecil" id="pSalin">Salin Caption</button></h2><textarea id="pCap"></textarea><small class="kosong-k">Caption dibuat otomatis dari isian, boleh diubah sebelum disalin.</small></section>' +
     '</div><aside class="pratinjau"><div class="bingkai"><img id="pImg" alt="Pratinjau poster"></div><div class="tombol"><button type="button" class="btn btn-1" id="pUnduh">Unduh Poster</button><button type="button" class="btn btn-2 hidden" id="pBagi">Bagikan</button></div></aside></div>';
   gambarPoster(true);
@@ -757,7 +894,7 @@ function tampilPoster(P, K) {
 function bacaPosterForm() {
   var d = PS.data[PS.jenis];
   FPOSTER[PS.jenis].forEach(function (f) {
-    var el = document.getElementById('p_' + f[0]); if (!el || f[2] === 'file') return;
+    var el = document.getElementById('p_' + f[0]); if (!el || f[2] === 'file' || f[2] === 'versi') return;
     d[f[0]] = f[2] === 'cek' ? el.checked : el.value;
   });
   var hf = document.getElementById('p_hapusFoto'); if (hf && hf.checked) { delete d.foto; tampil(); }
@@ -766,8 +903,9 @@ var tPoster;
 function gambarPoster(capBaru) {
   clearTimeout(tPoster);
   tPoster = setTimeout(function () {
-    var muatLogo = PS.logo ? Promise.resolve() : new Promise(function (r) { var i = new Image(); i.onload = function () { PS.logo = i; r(); }; i.onerror = r; i.src = '../logo-cetiya-icon.png'; });
-    var huruf = document.fonts ? Promise.race([Promise.all(['700 40px "Cinzel"', '700 60px "Lora"', 'italic 500 40px "Lora"', '800 40px "Plus Jakarta Sans"', '500 30px "Plus Jakarta Sans"'].map(function (f) { return document.fonts.load(f); })), new Promise(function (r) { setTimeout(r, 2500); })]) : null;
+    var muat = function (k, src) { return PS[k] ? Promise.resolve() : new Promise(function (r) { var i = new Image(); i.onload = function () { PS[k] = i; r(); }; i.onerror = r; i.src = src; }); };
+    var muatLogo = Promise.all([muat('logo', '../logo-cetiya-icon.png'), muat('logoFull', '../logo-cetiya.png'), muat('bunga', '../poster-bunga.png'), PS.jenis === 'donor' ? muat('donorBg', '../poster-donor-template.jpg') : null]);
+    var huruf = document.fonts ? Promise.race([Promise.all(['700 40px "Cinzel"', '700 60px "Lora"', 'italic 500 40px "Lora"', '800 40px "Plus Jakarta Sans"', '500 30px "Plus Jakarta Sans"', '700 30px "Plus Jakarta Sans"', '800 40px "Cinzel"', 'italic 600 40px "Lora"', 'italic 700 40px "Lora"', '600 34px "Lora"', '500 26px "Roboto Condensed"'].map(function (f) { return document.fonts.load(f); })), new Promise(function (r) { setTimeout(r, 2500); })]) : null;
     Promise.all([muatLogo, huruf]).then(function () {
       var A = asetPoster(S.konten || {}), d = PS.data[PS.jenis], img = $('#pImg'); if (!img) return;
       var cv = Poster.render(PS.jenis, d, PS.rasio, A);
@@ -779,7 +917,8 @@ function gambarPoster(capBaru) {
 }
 function namaPoster() { var d = PS.data[PS.jenis] || {}; return 'poster-' + PS.jenis + '-' + (d.tanggal || d.nama || 'cetiya').toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 30) + '-' + PS.rasio.replace(':', 'x') + '.png'; }
 document.addEventListener('click', function (e) {
-  var b = e.target.closest('[data-pj]'); if (b) { bacaPosterForm(); PS.jenis = b.getAttribute('data-pj'); PS.capUbah = false; tampil(); return; }
+  var b = e.target.closest('[data-pj]'); if (b) { bacaPosterForm(); PS.jenis = b.getAttribute('data-pj'); if (PS.jenis === 'donor') PS.rasio = '4:5'; PS.capUbah = false; tampil(); return; }
+  b = e.target.closest('[data-pv]'); if (b) { bacaPosterForm(); PS.data[PS.jenis].versi = b.getAttribute('data-pv'); document.querySelectorAll('[data-pv]').forEach(function (x) { x.classList.toggle('on', x === b); }); gambarPoster(false); return; }
   b = e.target.closest('[data-pr]'); if (b) { PS.rasio = b.getAttribute('data-pr'); document.querySelectorAll('[data-pr]').forEach(function (x) { x.classList.toggle('on', x === b); }); gambarPoster(false); return; }
   if (e.target.closest('#pUnduh') && PS.blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(PS.blob); a.download = namaPoster(); document.body.appendChild(a); a.click(); a.remove(); toast('Poster diunduh.'); return; }
   if (e.target.closest('#pBagi') && PS.blob) { navigator.share({ files: [new File([PS.blob], namaPoster(), { type: 'image/png' })], text: $('#pCap').value }).catch(function () { }); return; }
@@ -788,6 +927,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener('input', function (e) {
   if (e.target.id === 'pCap') { PS.capUbah = true; return; }
   if (e.target.closest && e.target.closest('#pForm') && e.target.type !== 'file') { bacaPosterForm(); gambarPoster(false); }
+  if (e.target.closest && (e.target.closest('#pKontak') || e.target.id === 'kDMaps')) gambarPoster(false);
 });
 document.addEventListener('change', function (e) {
   if (e.target.id === 'p_hapusFoto' || e.target.id === 'p_tanpaFoto') { bacaPosterForm(); gambarPoster(false); return; }
