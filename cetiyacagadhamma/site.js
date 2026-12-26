@@ -42,15 +42,21 @@
   function $(s) { return document.querySelector(s); }
   var BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   function bulan(s) { var p = String(s).split('-'); return BLN[+p[1] - 1] + ' ' + p[0]; }
+  // tautan dari Sheet hanya boleh https/http, supaya "javascript:" tidak bisa disisipkan
+  function aman(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+  // tanggal TAHUN-BULAN-HARI; isi yang salah format tidak merusak halaman
+  function tanggal(s) { var d = new Date(String(s || '').slice(0, 10) + 'T00:00:00'); return isNaN(d) ? null : d; }
+  function tglTeks(s, pendek) { var d = tanggal(s); return d ? d.getDate() + ' ' + (pendek ? BLN[d.getMonth()].slice(0, 3) : BLN[d.getMonth()]) + ' ' + d.getFullYear() : '-'; }
+  function contoh(x) { return /\[[^\]]*\]/.test(JSON.stringify(x).slice(1, -1).replace(/^\[|\]$/g, '')) ? '<span class="contoh-tag">Contoh</span>' : ''; }
   // berkas: id Google Drive (dari admin) atau nama file di folder website
   function driveId(v) { return /^[\w-]{25,}$/.test(String(v || '')); }
   function gambar(v, w) { return driveId(v) ? 'https://drive.google.com/thumbnail?id=' + v + '&sz=w' + (w || 1000) : B + v; }
   function berkasUrl(v) { return driveId(v) ? 'https://drive.google.com/file/d/' + v + '/view' : B + v; }
   function ytId(u) { var m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; }
-  function waLink(pesan) { return D.whatsapp ? 'https://wa.me/' + D.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(pesan) : ''; }
+  function waLink(pesan) { return D.whatsapp ? 'https://wa.me/' + String(D.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent(pesan) : ''; }
 
   /* ---------- header & footer ---------- */
-  function link(m) { return '<a href="' + B + m[2] + '" class="' + (m[0] === HAL ? 'on ' : '') + (m[0] === 'donasi' ? 'don' : '') + '"' + (m[0] === HAL ? ' aria-current="page"' : '') + '>' + m[1] + '</a>'; }
+  function link(m) { return '<a href="' + B + m[2] + '" class="' + (m[0] === HAL ? 'on ' : '') + (m[0] === 'donasi' ? 'don' : '') + '"' + (m[0] === HAL ? ' aria-current="page"' : '') + '>' + (m[0] === 'donasi' ? 'Berdana' : m[1]) + '</a>'; }
   function menuHTML() {
     var out = '', grupDone = false;
     MENU.forEach(function (m) {
@@ -75,15 +81,34 @@
     document.addEventListener('click', function (e) { if (!grup.contains(e.target)) { grup.classList.remove('buka'); gb.setAttribute('aria-expanded', 'false'); } });
   }
 
+  // jejak halaman, dan pilihan Profil / Visi & Misi / Struktur di bawah judul
+  var judul = $('.judul .wrap');
+  if (judul) {
+    var hal = MENU.filter(function (m) { return m[0] === HAL; })[0], tentang = hal && hal[3] === 'tentang';
+    var jejak = document.createElement('div'); jejak.className = 'jejak';
+    jejak.innerHTML = '<a href="' + B + '">Beranda</a> / ' + (tentang ? 'Tentang Kami' : esc(hal ? hal[1] : ''));
+    judul.insertBefore(jejak, judul.firstChild);
+    if (tentang) {
+      var sub = document.createElement('nav'); sub.className = 'subnav'; sub.setAttribute('aria-label', 'Tentang Kami');
+      sub.innerHTML = MENU.filter(function (m) { return m[3] === 'tentang'; }).map(link).join('');
+      judul.appendChild(sub);
+    }
+  }
+
   function buatKaki() {
-  var lama = document.querySelector('footer.kaki'); if (lama) lama.remove();
-  var sos = [];
-  if (D.whatsapp) sos.push('<a href="' + waLink('Namo Buddhaya, saya ingin bertanya tentang ' + D.nama + '.') + '" target="_blank" rel="noopener">WhatsApp</a>');
-  if (D.instagram) sos.push('<a href="https://instagram.com/' + esc(D.instagram) + '" target="_blank" rel="noopener">Instagram</a>');
-  if (D.email) sos.push('<a href="mailto:' + esc(D.email) + '">Email</a>');
-  var foot = document.createElement('footer'); foot.className = 'kaki';
-  foot.innerHTML = '<div class="wrap"><span>© ' + new Date().getFullYear() + ' ' + esc(D.nama) + ' · Sabbe sattā bhavantu sukhitattā</span><span class="sos">' + sos.join('') + '<a href="https://cirrusworks.my.id/" target="_blank" rel="noopener">Dibuat oleh Cirrus Works</a><a class="gembok" href="' + B + 'admin/" aria-label="Admin" title="Admin">' + svg('kunci') + '</a></span></div>';
-  var wmEl = document.querySelector('.wm'); wmEl ? document.body.insertBefore(foot, wmEl) : document.body.appendChild(foot);
+    var lama = document.querySelector('footer.kaki'), LUAR = ' target="_blank" rel="noopener">', kontak = [];
+    if (lama) lama.remove();
+    if (D.whatsapp) kontak.push('<a href="' + waLink('Namo Buddhaya, saya ingin bertanya tentang ' + D.nama + '.') + '"' + LUAR + 'WhatsApp</a>');
+    if (D.instagram) kontak.push('<a href="https://instagram.com/' + encodeURIComponent(String(D.instagram).replace(/^@/, '')) + '"' + LUAR + 'Instagram</a>');
+    if (D.email) kontak.push('<a href="mailto:' + esc(D.email) + '">' + esc(D.email) + '</a>');
+    var foot = document.createElement('footer'); foot.className = 'kaki';
+    foot.innerHTML = '<div class="wrap"><div class="kaki-isi' + (kontak.length ? '' : ' dua') + '">' +
+      '<div><b>' + esc(D.nama) + '</b><p>' + esc(D.slogan) + '</p>' + (D.alamat && !contoh([D.alamat]) ? '<p>' + esc(D.alamat) + '</p>' : '') + '</div>' +
+      '<div><b>Halaman</b><nav aria-label="Halaman">' + MENU.slice(1).map(function (m) { return '<a href="' + B + m[2] + '">' + esc(m[1]) + '</a>'; }).join('') + '</nav></div>' +
+      (kontak.length ? '<div><b>Kontak</b>' + kontak.join('') + '</div>' : '') + '</div>' +
+      '<div class="salin"><span>© ' + new Date().getFullYear() + ' ' + esc(D.nama) + ' · Sabbe sattā bhavantu sukhitattā</span>' +
+      '<span class="sos"><a href="https://cirrusworks.my.id/"' + LUAR + 'Dibuat oleh Cirrus Works</a><a class="gembok" href="' + B + 'admin/" aria-label="Admin" title="Admin" rel="nofollow">' + svg('kunci') + '</a></span></div></div>';
+    document.body.insertBefore(foot, document.querySelector('.wm'));
   }
   buatKaki();
 
@@ -176,9 +201,11 @@
   var isi = $('#isi'); if (!isi) return;
 
   /* ---------- muat data dari Google Sheet (bila api diisi di data.js) ---------- */
+  // hanya isian yang dikenal; pengaturan inti seperti alamat API tidak bisa ditimpa dari Sheet
+  var ISIAN = 'nama slogan watermark alamat linkMaps whatsapp instagram email sambutan profil infoSingkat jadwal visi misi nilai periode rekening qris tujuanDonasi danaPeriode danaKeperluan danaMulai danaSelesai'.split(' ');
   function gabung(d) {
     var k = d.konten || {};
-    Object.keys(k).forEach(function (x) { D[x] = k[x]; });
+    ISIAN.forEach(function (x) { if (Object.prototype.hasOwnProperty.call(k, x)) D[x] = k[x]; });
     D.struktur = d.struktur || []; D.artikel = d.artikel || []; D.agenda = d.agenda || [];
     D.dana = d.dana || []; D.lampiran = d.lampiran || []; D.CONTOH = false;
     var bb = document.querySelector('.brand b'), bs = document.querySelector('.brand small');
@@ -199,23 +226,45 @@
       gabung(d); isi.innerHTML = ''; lanjut();
     }).catch(function () {
       if (c) { gabung(c.d); isi.innerHTML = ''; lanjut(); return; }
-      isi.innerHTML = '<div class="kosong">' + svg('artikel') + '<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu muat ulang halaman.</p></div>';
+      isi.innerHTML = '<div class="kosong">' + svg('artikel') + '<h2>Data belum dapat dimuat</h2><p>Periksa koneksi internet lalu coba lagi.</p><button type="button" class="btn btn-1 kecil" id="cobaLagi">Coba Lagi</button></div>';
+      if (sambut) sambut.innerHTML = t(D.sambutan);
+      $('#cobaLagi').addEventListener('click', function () { muat(lanjut); });
     });
   }
+  var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  function agendaMendatang() {
+    var hari = new Date(); hari.setHours(0, 0, 0, 0);
+    return (D.agenda || []).filter(function (k) { var d = tanggal(k.tanggal); return d && d >= hari; })
+      .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; });
+  }
+  function kotakTanggal(s) {
+    var d = tanggal(s);
+    return '<div class="tgl"><small>' + BLN[d.getMonth()].slice(0, 3) + '</small><b>' + d.getDate() + '</b><small>' + d.getFullYear() + '</small></div>';
+  }
+  // pintasan beranda tidak bergantung pada Sheet, jadi selalu tampil
+  function pintasan() {
+    var KET = { profil: 'Sejarah, kegiatan, dan jadwal', 'visi-misi': 'Arah dan tujuan kami', struktur: 'Pengurus periode ini', agenda: 'Acara yang akan datang', artikel: 'Bacaan dan renungan Dhamma', paritta: 'Kumpulan paritta', 'laporan-dana': 'Transparansi keuangan', donasi: 'Dukung kegiatan Dhamma' };
+    $('#pintas').innerHTML = MENU.slice(1).map(function (m) {
+      return '<a href="' + B + m[2] + '"><span class="ik">' + svg(m[0]) + '</span><span><b>' + esc(m[1]) + '</b><small>' + KET[m[0]] + '</small></span></a>';
+    }).join('');
+  }
+  if (HAL === 'beranda') pintasan();
+
   var R = {
     beranda: function () {
       $('#sambut').innerHTML = t(D.sambutan);
-      var ket = { profil: 'Sejarah, kegiatan, dan jadwal', 'visi-misi': 'Arah dan tujuan kami', struktur: 'Pengurus periode ini', agenda: 'Acara yang akan datang', artikel: 'Bacaan dan renungan Dhamma', paritta: 'Kumpulan paritta', 'laporan-dana': 'Transparansi keuangan', donasi: 'Dukung kegiatan Dhamma' };
-      var warna = { profil: ['#FFF3D6', '#8E3200'], 'visi-misi': ['#EEF6E4', '#4F7F17'], struktur: ['#FFE9E2', '#C2410C'], agenda: ['#F3E8FF', '#7A3DB8'], artikel: ['#E6F6F4', '#0F7A6C'], paritta: ['#FFF0E0', '#B4541A'], 'laporan-dana': ['#E8F1FF', '#2B5BB5'], donasi: ['#FFE5E5', '#D93A3A'] };
-      isi.innerHTML = MENU.slice(1).map(function (m, i) {
-        return '<a class="muncul" style="animation-delay:' + (i * 60) + 'ms" href="' + B + m[2] + '"><span class="ik" style="background:' + warna[m[0]][0] + ';color:' + warna[m[0]][1] + '">' + svg(m[0]) + '</span><b>' + m[1] + '</b><small>' + ket[m[0]] + '</small></a>';
-      }).join('');
+      var a = agendaMendatang()[0], J = D.jadwal || [];
+      isi.innerHTML =
+        (J.length ? '<section class="kartu muncul"><h2>Jadwal Rutin' + contoh(J) + '</h2><ul class="daftar rapat">' + J.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + t(r[1]) + '</b></li>'; }).join('') + '</ul></section>' : '') +
+        '<section class="kartu muncul"><h2>Agenda Terdekat' + (a ? contoh([a.judul, a.tempat]) : '') + '</h2>' + (a
+          ? '<div class="ag-dekat">' + kotakTanggal(a.tanggal) + '<div><h3>' + t(a.judul) + '</h3><p>' + HARI[tanggal(a.tanggal).getDay()] + ', ' + tglTeks(a.tanggal) + (a.jam ? ' · ' + t(a.jam) : '') + '</p>' + (a.tempat ? '<p>' + t(a.tempat) + '</p>' : '') + '</div></div><a class="lihat" href="agenda/">Lihat semua agenda →</a>'
+          : '<p class="ket-kosong">Belum ada agenda terjadwal. Agenda berikutnya akan diumumkan di sini.</p>') + '</section>';
     },
     profil: function () {
       var info = (D.infoSingkat || []).concat([['Alamat', D.alamat]]);
       isi.innerHTML = '<div class="grid2"><div class="kartu muncul"><h2>Tentang Kami</h2>' + (D.profil || []).map(function (p) { return '<p class="isian">' + t(p) + '</p>'; }).join('') +
         '<ul class="daftar">' + info.map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + t(r[1]) + '</b></li>'; }).join('') + '</ul>' +
-        (D.linkMaps ? '<p style="margin:16px 0 0"><a class="btn btn-2" href="' + esc(D.linkMaps) + '" target="_blank" rel="noopener">Buka di Google Maps</a></p>' : '') + '</div>' +
+        (aman(D.linkMaps) ? '<p style="margin:16px 0 0"><a class="btn btn-2" href="' + esc(aman(D.linkMaps)) + '" target="_blank" rel="noopener">Buka di Google Maps</a></p>' : '') + '</div>' +
         '<div class="kartu muncul" style="animation-delay:80ms"><h2>Jadwal Kegiatan</h2><ul class="daftar">' + (D.jadwal || []).map(function (r) { return '<li><span>' + esc(r[0]) + '</span><b>' + t(r[1]) + '</b></li>'; }).join('') + '</ul>' +
         (D.whatsapp ? '<p style="margin:18px 0 0"><a class="btn btn-wa" href="' + waLink('Namo Buddhaya, saya ingin mengikuti kegiatan di ' + D.nama + '.') + '" target="_blank" rel="noopener">' + svg('wa') + 'Tanya Jadwal</a></p>' : '') + '</div></div>';
     },
@@ -225,7 +274,7 @@
         '<div class="kartu muncul" style="animation-delay:140ms"><h2>Nilai yang Kami Jaga</h2><div class="nilai">' + (D.nilai || []).map(function (n) { return '<div><b>' + esc(n[0]) + '</b><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div></div></div>';
     },
     struktur: function () {
-      var tk = {}; (D.struktur || []).forEach(function (s) { (tk[s.tingkat] = tk[s.tingkat] || []).push(s); });
+      var tk = {}; (D.struktur || []).forEach(function (s) { var n = parseInt(s.tingkat, 10) || 9; (tk[n] = tk[n] || []).push(s); });
       var ini = function (n) { var w = String(n).replace(/[\[\]]/g, '').trim().split(/\s+/); return esc(((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase()); };
       $('#periode').innerHTML = 'Susunan pengurus periode ' + t(D.periode) + '.';
       isi.innerHTML = '<div class="bagan">' + Object.keys(tk).sort(function (a, b) { return a - b; }).map(function (k, i) {
@@ -258,7 +307,7 @@
       var M = DN.filter(function (x) { return x.jenis === 'Masuk'; }), K = DN.filter(function (x) { return x.jenis === 'Keluar'; });
       var jml = function (a) { return a.reduce(function (s, x) { return s + (+x.nominal || 0); }, 0); };
       var tin = jml(M), tout = jml(K), sisa = tin - tout;
-      var tg = function (s) { var d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + BLN[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear(); };
+      var tg = function (s) { return tglTeks(s, true); };
       var ket = [];
       if (D.danaPeriode) ket.push('periode <b>' + t(D.danaPeriode) + '</b>');
       if (D.danaKeperluan) ket.push('untuk keperluan <b>' + t(D.danaKeperluan) + '</b>');
@@ -284,16 +333,13 @@
       });
     },
     agenda: function () {
-      var hari = new Date(); hari.setHours(0, 0, 0, 0);
-      var HR = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-      var K = (D.agenda || []).filter(function (k) { return new Date(k.tanggal + 'T00:00:00') >= hari; })
-        .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; });
+      var K = agendaMendatang();
       if (!K.length) { isi.innerHTML = '<div class="kosong muncul">' + svg('agenda') + '<h2>Belum Ada Agenda Terjadwal</h2><p>Agenda berikutnya akan diumumkan di halaman ini.</p></div>'; return; }
-      var lengkap = function (d) { return HR[d.getDay()] + ', ' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); };
+      var lengkap = function (d) { return HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); };
       isi.innerHTML = '<div class="acara">' + K.map(function (k, i) {
-        var d = new Date(k.tanggal + 'T00:00:00');
+        var d = tanggal(k.tanggal);
         var wa = waLink('Namo Buddhaya, saya ingin mendaftar/bertanya tentang agenda "' + k.judul + '" (' + d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear() + ').');
-        return '<article class="kartu ac muncul" style="animation-delay:' + (i * 70) + 'ms"><div class="tgl"><small>' + BLN[d.getMonth()].slice(0, 3) + '</small><b>' + d.getDate() + '</b><small>' + d.getFullYear() + '</small></div>' +
+        return '<article class="kartu ac muncul" style="animation-delay:' + (i * 70) + 'ms">' + kotakTanggal(k.tanggal) +
           '<div class="ad"><span class="kat">' + esc(k.kategori || 'Agenda') + '</span><h3>' + t(k.judul) + '</h3>' + (k.keterangan ? '<p>' + t(k.keterangan) + '</p>' : '') +
           '<div class="meta"><span>' + svg('agenda') + lengkap(d) + '</span>' + (k.jam ? '<span>' + svg('jam') + t(k.jam) + '</span>' : '') + (k.tempat ? '<span>' + svg('pin') + t(k.tempat) + '</span>' : '') + (k.penceramah && !k.foto ? '<span>' + svg('profil') + 'Penceramah: ' + t(k.penceramah) + '</span>' : '') + '</div>' +
           (k.foto ? '<div class="pcr"><img src="' + esc(gambar(k.foto, 200)) + '" alt="" loading="lazy"><span><small>Penceramah</small><b>' + t(k.penceramah || '') + '</b></span></div>' : '') +
@@ -305,8 +351,8 @@
       });
     },
     artikel: function () {
-      var A = (D.artikel || []).slice().sort(function (a, b) { return a.tanggal < b.tanggal ? 1 : -1; });
-      var tg = function (s) { var d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); };
+      var A = (D.artikel || []).filter(function (x) { return x.tampil !== 'Tidak'; }).sort(function (a, b) { return a.tanggal < b.tanggal ? 1 : -1; });
+      var tg = function (s) { return tglTeks(s); };
       var par = function (x) { return Array.isArray(x.isi) ? x.isi : String(x.isi || '').split(/\n\s*\n|\r\n\s*\r\n/).map(function (p) { return p.trim(); }).filter(Boolean); };
       var ringkas = function (x) { if (x.ringkas) return x.ringkas; var s = par(x).join(' '); return s.length > 150 ? s.slice(0, 150).replace(/\s+\S*$/, '') + '…' : s; };
       var id = new URLSearchParams(location.search).get('baca');
