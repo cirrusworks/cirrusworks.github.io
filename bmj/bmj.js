@@ -1,17 +1,10 @@
-/* Toko Sembako BMJ: menu, animasi muncul, status buka/tutup (WIB), tombol WA melayang. */
+/* Toko Sembako BMJ: menu, status buka/tutup (WIB), tombol WA melayang. */
 (function () {
   'use strict';
-  document.body.classList.remove('no-js');
-
-  // Header: garis bawah saat discroll, menu HP (burger)
+  // Header: menu HP (burger)
   var hdr = document.getElementById('hdr');
   var burger = document.getElementById('burger');
   var menu = document.getElementById('menu');
-  if (hdr) {
-    var cekScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 10); };
-    window.addEventListener('scroll', cekScroll, { passive: true });
-    cekScroll();
-  }
   if (hdr && burger && menu) {
     burger.addEventListener('click', function () {
       var buka = hdr.classList.toggle('menu-buka');
@@ -32,22 +25,6 @@
         burger.focus();
       }
     });
-  }
-
-  // Animasi muncul saat discroll
-  var el = document.querySelectorAll('.muncul');
-  if (!('IntersectionObserver' in window)) {
-    for (var a = 0; a < el.length; a++) el[a].classList.add('on');
-  } else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    for (var b = 0; b < el.length; b++) {
-      el[b].style.transitionDelay = (b % 4) * 70 + 'ms';
-      io.observe(el[b]);
-    }
   }
 
   // Status buka/tutup berdasarkan jam WIB (buka 08.00, tutup 17.30)
